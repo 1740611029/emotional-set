@@ -125,6 +125,9 @@ export function buildShareFlowOption(view: ShareFlowView, palette: ShareFlowPale
         yAxisIndex: 0,
         data: bars,
         barMaxWidth: 12,
+        // 悬停只弹 tooltip：关掉高亮，避免非高亮系列被压到看不见（上证指数线曾被隐藏）
+        emphasis: { disabled: true },
+        blur: { itemStyle: { opacity: 1 } },
       },
       {
         name: '上证指数',
@@ -135,6 +138,8 @@ export function buildShareFlowOption(view: ShareFlowView, palette: ShareFlowPale
         connectNulls: false,
         lineStyle: { width: 1.4, color: palette.index },
         itemStyle: { color: palette.index },
+        emphasis: { disabled: true },
+        blur: { lineStyle: { opacity: 1, width: 1.4 }, itemStyle: { opacity: 1 } },
       },
     ],
   };

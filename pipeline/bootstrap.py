@@ -395,24 +395,32 @@ def update_sectors(progress: Progress | None = None) -> int:
     return changed
 
 
-def update_institutions(progress: Progress | None = None) -> dict:
-    """机构持仓增量更新：独立产物，失败只记录日志，不阻断指数与板块刷新。"""
+def update_institutions(
+    progress: Progress | None = None, *, force: bool = False
+) -> dict:
+    """机构持仓增量更新：独立产物，失败只记录日志，不阻断指数与板块刷新。
+
+    两段式：先只抓缓存缺的交易日（秒级），源尚未发布就如实返回 `pending_source`
+    并在下一轮再试；真抓到新交易日才做整包重算（727 天约 4-6 分钟纯 CPU）。
+    `force` 只跳过复用判决，不会重抓历史缓存。
+    """
     progress = progress or Progress()
     try:
         from institution_positions import (  # noqa: PLC0415
+            backfill_missing,
             build_payload,
+            latest_cached_day,
             reusable_payload,
         )
         from io_utils import protected_write  # noqa: PLC0415
 
-        # 机构数据每交易日只多一行，而整包重建要逐日重算 6 年窗口（727 天，约 4-6
-        # 分钟纯 CPU）。源尚未发布新交易日时没有新增数据，直接复用现有产物，避免
-        # 每次启动/每轮补齐都白花这几分钟（2026-11-27 启动长时间卡住的直接原因之一）。
-        cached = reusable_payload()
+        expected, _basis = last_completed_trading_day()
+        tail = latest_cached_day()
+        # 复用前提：口径版本一致、缓存无新增日，且产物已覆盖最近已完成交易日
+        cached = None if force else reusable_payload(expected)
         if cached is not None:
             progress.update(
-                "institutions",
-                f"机构持仓无新增交易日（缓存到 {cached['as_of']}），复用现有产物",
+                "institutions", f"机构持仓已覆盖 {cached['as_of']}，复用现有产物"
             )
             return {
                 "status": "ok",
@@ -420,12 +428,53 @@ def update_institutions(progress: Progress | None = None) -> dict:
                 "missing": len(cached["quality"]["missing_dates"]),
                 "reused": True,
             }
-        progress.update("institutions", "更新机构持仓")
+
+        # 缓存已覆盖最近已完成交易日时不必探源（省掉一次无意义请求）；否则只抓缺的
+        # 那几天，抓不到就是源还没发布，如实返回 pending_source 供下一轮重试。
+        covered = bool(tail and expected and tail >= expected)
+        gained: list[str] = []
+        if not covered:
+            progress.update(
+                "institutions", f"检查机构持仓：缓存到 {tail or '—'}，应为 {expected}"
+            )
+            gained = backfill_missing(expected)
+            tail = latest_cached_day()
+            if not gained:
+                progress.update(
+                    "institutions",
+                    f"中金所 {expected} 持仓排名尚未发布（缓存仍到 {tail or '—'}），稍后重试",
+                )
+                return {
+                    "status": "pending_source",
+                    "as_of": tail,
+                    "expected": expected,
+                }
+
+        progress.update(
+            "institutions",
+            "更新机构持仓"
+            + (
+                f"（新增 {len(gained)} 个交易日）"
+                if gained
+                else "（产物落后或口径版本变更，重算）"
+            ),
+        )
         payload = build_payload()
         protected_write("institution-positions.json", payload, compact_arrays=True)
+        as_of = payload.get("as_of")
+        if expected and (as_of or "") < expected:
+            progress.update(
+                "institutions", f"产物停在 {as_of}（基准日线未到 {expected}），稍后重试"
+            )
+            return {
+                "status": "pending_benchmark",
+                "as_of": as_of,
+                "expected": expected,
+                "missing": len(payload["quality"]["missing_dates"]),
+            }
         return {
             "status": "ok",
-            "as_of": payload["as_of"],
+            "as_of": as_of,
             "missing": len(payload["quality"]["missing_dates"]),
         }
     except Exception as exc:  # 机构数据缺失不应影响既有页面
@@ -778,7 +827,7 @@ def _ensure_fresh_data_core(
             )
         _record_attempt(state, day, "sectors")
     if "institutions" in targets:
-        refreshed["institutions"] = update_institutions(progress)
+        refreshed["institutions"] = update_institutions(progress, force=force)
         _record_attempt(state, day, "institutions")
     if "etf" in targets:
         refreshed["etf"] = update_etf(progress)

@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import bisect
 import inspect
 import json
 import re
@@ -26,6 +27,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from io_utils import protected_write
+from trading_calendar import trading_days as calendar_trading_days
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -464,13 +466,53 @@ def existing_payload() -> dict | None:
     return payload if isinstance(payload, dict) else None
 
 
-def reusable_payload() -> dict | None:
-    """现有产物能否直接复用：口径版本一致，且机构缓存没有新增交易日。
+def cache_gap(expected: str | None) -> list[str]:
+    """缓存之后、expected（含）之前还缺的交易日：只抓这几天，不必整包重算。
 
-    机构数据每个交易日只多一行，而整包重建要把 6 年窗口逐日聚合重算（727 天约
-    4-6 分钟纯 CPU）。源尚未发布新交易日时（盘后当天还没定稿），每轮补齐都重算
-    一遍纯属浪费，会拖慢启动与后续调度。这里以「缓存最新日 == 产物 as_of」判定
-    没有新增数据；口径版本变了则照常重建。
+    机构原始表一个交易日一个 CSV、源一天只多一行，所以「要不要重建」应先看这一
+    小段缺口，而不是拿产物和缓存互相比：那种比法在源发布前抓空时会把整条线永久
+    冻结在缓存尾日（2026-11-27 的真实成因）。
+    """
+    if not expected:
+        return []
+    tail = latest_cached_day()
+    names = [day.strftime("%Y-%m-%d") for day in (calendar_trading_days() or [])]
+    if names:
+        lo = bisect.bisect_right(names, tail) if tail else 0
+        hi = bisect.bisect_right(names, expected)
+        return names[lo:hi] if hi > lo else []
+    # 日历不可用：退回工作日近似，与 trading_calendar 的 workday 口径一致
+    end = datetime.strptime(expected, "%Y-%m-%d").date()
+    cursor = (
+        datetime.strptime(tail, "%Y-%m-%d").date() + timedelta(days=1) if tail else end
+    )
+    pending: list[str] = []
+    while cursor <= end:
+        if cursor.weekday() < 5:
+            pending.append(cursor.strftime("%Y-%m-%d"))
+        cursor += timedelta(days=1)
+    return pending
+
+
+def backfill_missing(expected: str | None, *, fetcher=None) -> list[str]:
+    """把缓存缺的交易日抓回来；源还没发布时返回空（不写空缓存、不谎报成功）。"""
+    gained: list[str] = []
+    for day in cache_gap(expected):
+        frame = ensure_day(day, fetcher=fetcher)
+        if frame is None or frame.empty:
+            break  # 更晚的交易日只会更晚发布，本轮不再逐日试
+        gained.append(day)
+    return gained
+
+
+def reusable_payload(expected: str | None = None) -> dict | None:
+    """现有产物能否直接复用：版本一致、缓存无新增日，且已覆盖 expected。
+
+    机构数据每交易日只多一行，而整包重建要逐日重算 6 年窗口（727 天约 4-6 分钟
+    纯 CPU）。源尚未发布新交易日时不重算，避免每轮补齐白花这几分钟。
+
+    关键：`expected`（最近已完成交易日）必须参与判定。只比「缓存最新日 == 产物
+    as_of」会让源发布前抓空的那一交易日被永久跳过。
     """
     payload = existing_payload()
     if not payload:
@@ -478,6 +520,8 @@ def reusable_payload() -> dict | None:
     if payload.get("algorithm_version") != ALGORITHM_VERSION:
         return None
     if payload.get("as_of") != latest_cached_day():
+        return None
+    if expected and (payload.get("as_of") or "") < expected:
         return None
     return payload
 

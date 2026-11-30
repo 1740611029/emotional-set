@@ -143,35 +143,20 @@ export function EtfVolume() {
         </div>
       )}
 
-      {data && hasData && view && view.dates.length > 0 && (
-        <>
-          <div className="glass-card rounded-2xl p-6 mb-8">
-            <h3 className="text-lg font-bold text-slate-800 mb-1">合计成交额与上证指数</h3>
-            <p className="text-xs text-slate-400 mb-4">左轴合计成交额（亿元），右轴上证指数点位；拖动图表下方横向滑块筛选时间范围，标记为全池爆量日（L3），缺失指数日保持断点不插值</p>
-            <TotalVolumeIndexChart view={view} loading={isLoading} />
-          </div>
-          <div className="glass-card rounded-2xl p-6">
-            <h3 className="text-lg font-bold text-slate-800 mb-1">6 只 ETF 单只成交额</h3>
-            <p className="text-xs text-slate-400 mb-4">共用同一亿元纵轴，体量按真实金额呈现；拖动图表下方横向滑块筛选时间范围，点击图例可隐藏单只，需要单看某只时隐藏其余</p>
-            <EtfAmountLinesChart view={view} loading={isLoading} />
-          </div>
-        </>
-      )}
-
-      {/* 页尾：宽基 ETF 申购净流入·近 6 年（逐日动态池，累计 + 日频双面板折线）
-          独立数据线与独立产物，与上方柱状图互不影响 */}
+      {/* 第二张图：宽基 ETF 申购净流入·近 6 年（逐日动态池，累计 + 日频双面板折线），
+          紧跟柱状图便于与上方柱状图对照；独立数据线与独立产物，互不影响 */}
       {broad6yError && (
-        <div className="mt-8">
+        <div className="mb-8">
           <Notice tone="warn">6 年净流入刷新失败：{broad6yError}。{broad6y ? '当前保留最近一次成功数据。' : '暂无可展示数据，请重试。'}</Notice>
         </div>
       )}
       {broad6y?.data_state === 'preparing' && (
-        <div className="glass-card rounded-2xl p-6 mt-8">
+        <div className="glass-card rounded-2xl p-6 mb-8">
           <EmptyState text="6 年宽基申购净流入数据准备中" hint={broad6y.stale_reason ?? '份额与单位净值落盘完成后将在此展示，页面不会以占位数值替代'} />
         </div>
       )}
       {hasBroad6y && broad6y && broad6yView && (
-        <div className="glass-card rounded-2xl p-6 mt-8">
+        <div className="glass-card rounded-2xl p-6 mb-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
               <h3 className="text-lg font-bold text-slate-800 mb-1">宽基 ETF 申购净流入·近 6 年</h3>
@@ -224,6 +209,21 @@ export function EtfVolume() {
           </div>
         </div>
       )}
+      {data && hasData && view && view.dates.length > 0 && (
+        <>
+          <div className="glass-card rounded-2xl p-6 mb-8">
+            <h3 className="text-lg font-bold text-slate-800 mb-1">合计成交额与上证指数</h3>
+            <p className="text-xs text-slate-400 mb-4">左轴合计成交额（亿元），右轴上证指数点位；拖动图表下方横向滑块筛选时间范围，标记为全池爆量日（L3），缺失指数日保持断点不插值</p>
+            <TotalVolumeIndexChart view={view} loading={isLoading} />
+          </div>
+          <div className="glass-card rounded-2xl p-6">
+            <h3 className="text-lg font-bold text-slate-800 mb-1">6 只 ETF 单只成交额</h3>
+            <p className="text-xs text-slate-400 mb-4">共用同一亿元纵轴，体量按真实金额呈现；拖动图表下方横向滑块筛选时间范围，点击图例可隐藏单只，需要单看某只时隐藏其余</p>
+            <EtfAmountLinesChart view={view} loading={isLoading} />
+          </div>
+        </>
+      )}
+
     </div>
   );
 }

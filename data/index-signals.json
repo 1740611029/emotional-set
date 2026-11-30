@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-11-20",
+  "as_of": "2026-11-27",
   "as_of_rule": "min(index_tails)",
   "index_tails": {
-    "sh000001": "2026-11-20",
-    "sz399006": "2026-11-20",
-    "sh000688": "2026-11-20"
+    "sh000001": "2026-11-27",
+    "sz399006": "2026-11-27",
+    "sh000688": "2026-11-27"
   },
   "lagging_indexes": [],
   "is_mock": false,
@@ -12,8 +12,8 @@
     {
       "code": "sh000001",
       "name": "上证指数",
-      "latest": 3533.793,
-      "change_pct": -1.2249,
+      "latest": 3606.487,
+      "change_pct": 3.7276,
       "current_signal": {
         "type": "none",
         "date": null
@@ -35090,6 +35090,26 @@
         {
           "date": "2026-11-20",
           "close": 3533.793
+        },
+        {
+          "date": "2026-11-23",
+          "close": 3538.948
+        },
+        {
+          "date": "2026-11-24",
+          "close": 3548.369
+        },
+        {
+          "date": "2026-11-25",
+          "close": 3476.47
+        },
+        {
+          "date": "2026-11-26",
+          "close": 3476.882
+        },
+        {
+          "date": "2026-11-27",
+          "close": 3606.487
         }
       ],
       "signals": [
@@ -35206,7 +35226,7 @@
             "segment": "exploratory_validation",
             "independent": false,
             "start": "2025-01-02",
-            "end": "2026-11-20",
+            "end": "2026-11-27",
             "summary": {
               "bottom": {
                 "total": 0,
@@ -35269,7 +35289,7 @@
       },
       "accuracy": {
         "start": "2020-10-30",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "bottom": {
           "triggers": 0,
           "successes": 0,
@@ -35677,8 +35697,8 @@
         },
         {
           "start_date": "2026-11-17",
-          "end_date": "2026-11-20",
-          "days": 4,
+          "end_date": "2026-11-26",
+          "days": 8,
           "has_divergence": true
         }
       ]
@@ -35686,8 +35706,8 @@
     {
       "code": "sz399006",
       "name": "创业板指",
-      "latest": 2212.127,
-      "change_pct": -3.5413,
+      "latest": 2443.964,
+      "change_pct": 11.6055,
       "current_signal": {
         "type": "none",
         "date": null
@@ -51692,6 +51712,26 @@
         {
           "date": "2026-11-20",
           "close": 2212.127
+        },
+        {
+          "date": "2026-11-23",
+          "close": 2280.204
+        },
+        {
+          "date": "2026-11-24",
+          "close": 2278.994
+        },
+        {
+          "date": "2026-11-25",
+          "close": 2183.584
+        },
+        {
+          "date": "2026-11-26",
+          "close": 2189.823
+        },
+        {
+          "date": "2026-11-27",
+          "close": 2443.964
         }
       ],
       "signals": [
@@ -51913,7 +51953,7 @@
             "segment": "exploratory_validation",
             "independent": false,
             "start": "2025-01-02",
-            "end": "2026-11-20",
+            "end": "2026-11-27",
             "summary": {
               "bottom": {
                 "total": 0,
@@ -51976,7 +52016,7 @@
       },
       "accuracy": {
         "start": "2020-10-30",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "bottom": {
           "triggers": 2,
           "successes": 2,
@@ -52294,17 +52334,17 @@
         },
         {
           "start_date": "2026-11-17",
-          "end_date": "2026-11-20",
-          "days": 4,
-          "has_divergence": false
+          "end_date": "2026-11-26",
+          "days": 8,
+          "has_divergence": true
         }
       ]
     },
     {
       "code": "sh000688",
       "name": "科创50",
-      "latest": 1231.089,
-      "change_pct": -3.1236,
+      "latest": 1346.254,
+      "change_pct": 15.0653,
       "current_signal": {
         "type": "none",
         "date": null
@@ -58981,6 +59021,26 @@
         {
           "date": "2026-11-20",
           "close": 1231.089
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1227.886
+        },
+        {
+          "date": "2026-11-24",
+          "close": 1250.092
+        },
+        {
+          "date": "2026-11-25",
+          "close": 1186.142
+        },
+        {
+          "date": "2026-11-26",
+          "close": 1169.991
+        },
+        {
+          "date": "2026-11-27",
+          "close": 1346.254
         }
       ],
       "signals": [
@@ -59323,7 +59383,7 @@
             "segment": "exploratory_validation",
             "independent": false,
             "start": "2025-01-02",
-            "end": "2026-11-20",
+            "end": "2026-11-27",
             "summary": {
               "bottom": {
                 "total": 2,
@@ -59419,7 +59479,7 @@
       },
       "accuracy": {
         "start": "2020-10-30",
-        "end": "2026-11-20",
+        "end": "2026-11-27",
         "bottom": {
           "triggers": 4,
           "successes": 4,
@@ -59770,6 +59830,12 @@
           "end_date": "2026-11-03",
           "days": 17,
           "has_divergence": true
+        },
+        {
+          "start_date": "2026-11-25",
+          "end_date": "2026-11-26",
+          "days": 2,
+          "has_divergence": false
         }
       ]
     }
@@ -59783,7 +59849,7 @@
       "price": 1422.228,
       "grade": "A",
       "max_drawdown_20": 0.0007896061672250099,
-      "change_since": -13.4394
+      "change_since": -5.3419
     },
     {
       "date": "2026-01-08",
@@ -59793,7 +59859,7 @@
       "price": 1455.173,
       "grade": "B",
       "max_drawdown_20": -0.015565846809966977,
-      "change_since": -15.3991
+      "change_since": -7.485
     },
     {
       "date": "2024-09-27",
@@ -59803,7 +59869,7 @@
       "price": 1885.489,
       "grade": "B",
       "max_drawdown_20": 0.07849157433429732,
-      "change_since": 17.3238
+      "change_since": 29.6196
     },
     {
       "date": "2024-09-27",
@@ -59813,7 +59879,7 @@
       "price": 740.016,
       "grade": "B",
       "max_drawdown_20": 0.1788461330565827,
-      "change_since": 66.3598
+      "change_since": 81.9223
     },
     {
       "date": "2023-01-16",
@@ -59823,7 +59889,7 @@
       "price": 2539.521,
       "grade": "B",
       "max_drawdown_20": -0.03550669594777911,
-      "change_since": -12.892
+      "change_since": -3.7628
     },
     {
       "date": "2021-05-27",
@@ -59833,7 +59899,7 @@
       "price": 1397.769,
       "grade": "B",
       "max_drawdown_20": -0.008391944591702893,
-      "change_since": -11.9247
+      "change_since": -3.6855
     },
     {
       "date": "2020-10-09",
@@ -59843,7 +59909,7 @@
       "price": 1465.959,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": -16.0216
+      "change_since": -8.1656
     },
     {
       "date": "2020-05-06",
@@ -59853,7 +59919,7 @@
       "price": 1247.513,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": -1.3165
+      "change_since": 7.915
     },
     {
       "date": "2014-01-08",
@@ -59863,7 +59929,7 @@
       "price": 1405.023,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": 57.4442
+      "change_since": 73.9448
     },
     {
       "date": "2005-12-29",
@@ -59873,7 +59939,7 @@
       "price": 1169.862,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": 202.0692
+      "change_since": 208.2831
     }
   ],
   "candidates": []

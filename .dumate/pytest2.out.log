@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- D:\A2项目\emotional-set\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\A2项目\emotional-set
+plugins: anyio-4.16.0
+collecting ... collected 67 items / 7 deselected / 60 selected
+
+server/test_server.py::CloseSnapshotTest::test_accuracy_carries_sample_and_range PASSED [  1%]
+server/test_server.py::CloseSnapshotTest::test_snapshot_contract_fields PASSED [  3%]
+server/test_server.py::HealthEndpointTest::test_health_reports_mode_and_source PASSED [  5%]
+server/test_server.py::EtfVolumeEventsTest::test_broken_payload_degrades_to_empty PASSED [  6%]
+server/test_server.py::EtfVolumeEventsTest::test_missing_payload_degrades_to_empty PASSED [  8%]
+server/test_server.py::EtfVolumeEventsTest::test_payload_is_projected_to_four_fields_and_sorted PASSED [ 10%]
+server/test_server.py::EtfVolumeEventsTest::test_scheduler_rebuild_injects_events PASSED [ 11%]
+server/test_server.py::EtfVolumeEventsTest::test_snapshot_carries_events_without_touching_other_fields PASSED [ 13%]
+server/test_server.py::EtfVolumeEventsTest::test_version_tracks_event_product PASSED [ 15%]
+server/test_server.py::AsOfConsistencyTest::test_close_snapshot_exposes_tails_and_rule PASSED [ 16%]
+server/test_server.py::SectorSnapshotTest::test_absent_evaluation_is_not_fabricated PASSED [ 18%]
+server/test_server.py::SectorSnapshotTest::test_missing_payload_returns_placeholder PASSED [ 20%]
+server/test_server.py::SectorSnapshotTest::test_snapshot_carries_four_state_evaluation PASSED [ 21%]
+server/test_server.py::SectorSnapshotTest::test_snapshot_sector_entries_are_flat PASSED [ 23%]
+server/test_server.py::SectorSnapshotTest::test_snapshot_sectors_drop_long_series PASSED [ 25%]
+server/test_server.py::SectorFreshnessTest::test_block_reports_expected_and_lag PASSED [ 26%]
+server/test_server.py::SectorFreshnessTest::test_placeholder_keeps_freshness_fields PASSED [ 28%]
+server/test_server.py::SectorFreshnessTest::test_up_to_date_block_reports_zero_lag PASSED [ 30%]
+server/test_server.py::CloseAttemptBudgetTest::test_attempts_reset_on_new_day PASSED [ 31%]
+server/test_server.py::CloseRefreshTest::test_close_chain_updates_indices_and_rebuilds_events 

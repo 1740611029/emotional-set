@@ -1,0 +1,39 @@
+INFO:     Started server process [23048]
+INFO:     Waiting for application startup.
+[progress] ready 数据已覆盖最近交易日 2026-11-26
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55909 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55910 - "GET /api/etf/broad-inflow-6y HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55911 - "GET /api/etf/share-flow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55912 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57928 - "GET /etf-volume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57928 - "GET /assets/index-MUHV9kQQ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57932 - "GET /assets/index-BbAxoZqT.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57932 - "GET /assets/ui-DKX39EGs.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57928 - "GET /assets/EtfVolume-C_Fe09ho.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57939 - "GET /assets/formatTimestamp-DxpStMZZ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57940 - "GET /assets/installCanvasRenderer-B8fqG7HA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57941 - "GET /assets/install-o9I3umkl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57942 - "POST /api/blogger/present HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57932 - "GET /api/blogger/posts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57928 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57942 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57942 - "GET /api/etf/share-flow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57941 - "GET /api/etf/broad-inflow-6y HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57940 - "GET /api/etf/volume-series HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60848 - "GET /etf-volume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60848 - "GET /assets/index-MUHV9kQQ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60850 - "GET /assets/index-BbAxoZqT.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60848 - "GET /assets/EtfVolume-C_Fe09ho.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60850 - "GET /assets/ui-DKX39EGs.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60884 - "GET /assets/formatTimestamp-DxpStMZZ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /assets/install-o9I3umkl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60885 - "GET /assets/installCanvasRenderer-B8fqG7HA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60888 - "POST /api/blogger/present HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /api/blogger/posts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60888 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60884 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60885 - "GET /api/etf/share-flow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /api/etf/broad-inflow-6y HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60884 - "GET /api/etf/volume-series HTTP/1.1" 200 OK

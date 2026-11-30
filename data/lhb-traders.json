@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-11-26",
-  "generated_at": "2026-11-26T20:02:05+08:00",
+  "as_of": "2026-11-27",
+  "generated_at": "2026-11-27T20:33:10+08:00",
   "algorithm_version": "lhb-traders-v1.1",
   "seat_map_version": "lhb-seat-map-v1.0",
   "scope_note": "金额统计仅基于单日榜（上榜原因含「连续」的多日累计榜只存记录不参与统计）；同股同席位跨上榜原因/买卖榜的重复披露已按当日去重；板块归属为独立展示口径（新浪行业打底、东财解封后自动补全），与板块趋势页面申万体系不对照；席位为公开资料整理非官方认证，低置信命中已在记录级标注；在场判定（游资×个股，仅单日榜）：窗口内累计卖出≥累计买入、或最后记录卖出占比>80%且该股此后再上榜未现身买方→确认清仓；最后现身≥4个交易日静默且静默期内该股再上榜或换手覆盖（静默期市场总成交额≥窗口内买入×5）→疑似离场；≥8个交易日无记录→强制离场；离场配对展示时效：游资总览与个股游资总览保留5个交易日、第6个交易日起默认隐藏（页面可切换显示），每日动向保持3个交易日口径（数据完整保留于产物）；判定仅基于窗口内数据，窗口前买入不可见",
@@ -37,7 +37,8 @@
     "2026-11-23",
     "2026-11-24",
     "2026-11-25",
-    "2026-11-26"
+    "2026-11-26",
+    "2026-11-27"
   ],
   "traders": [
     {
@@ -123,14 +124,242 @@
         }
       ],
       "stats": {
-        "active_days": 33,
-        "records": 287,
-        "stocks": 173,
-        "buy_total": 9243766552.68,
-        "sell_total": 6333301395.68,
-        "net_total": 2910465157.0
+        "active_days": 34,
+        "records": 293,
+        "stocks": 174,
+        "buy_total": 9316849525.88,
+        "sell_total": 6722536797.96,
+        "net_total": 2594312727.92
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "300324",
+          "name": "旋极信息",
+          "reasons": [
+            "连续三个交易日内，涨幅偏离值累计达到30%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 244575440.95,
+          "sell": 28197536.0,
+          "close": 6.05,
+          "pct_chg": 20.0397,
+          "board": "电子信息",
+          "seat_hits": [
+            "国泰海通证券上海长宁区江苏路(exact)"
+          ],
+          "confidence": "high",
+          "net": 216377904.95
+        },
+        {
+          "date": "2026-11-27",
+          "code": "600103",
+          "name": "青山纸业",
+          "reasons": [
+            "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 193438413.18,
+          "close": 4.06,
+          "pct_chg": -2.1687,
+          "board": "造纸行业",
+          "seat_hits": [
+            "国泰海通证券长宁区江苏路(addr)"
+          ],
+          "confidence": "high",
+          "net": -193438413.18
+        },
+        {
+          "date": "2026-11-27",
+          "code": "600410",
+          "name": "华胜天成",
+          "reasons": [
+            "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 0.0,
+          "sell": 181610628.07,
+          "close": 20.9,
+          "pct_chg": 10.0,
+          "board": "电子信息",
+          "seat_hits": [
+            "国泰海通证券长宁区江苏路(addr)"
+          ],
+          "confidence": "high",
+          "net": -181610628.07
+        },
+        {
+          "date": "2026-11-27",
+          "code": "002685",
+          "name": "华东重机",
+          "reasons": [
+            "连续三个交易日内，跌幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 1645413.94,
+          "sell": 141934339.92,
+          "close": 7.71,
+          "pct_chg": -4.6972,
+          "board": "机械行业",
+          "seat_hits": [
+            "国泰海通证券上海长宁区江苏路(exact)"
+          ],
+          "confidence": "high",
+          "net": -140288925.98
+        },
+        {
+          "date": "2026-11-27",
+          "code": "600127",
+          "name": "金健米业",
+          "reasons": [
+            "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 88041236.64,
+          "close": 9.14,
+          "pct_chg": -2.8693,
+          "board": "农林牧渔",
+          "seat_hits": [
+            "国泰海通证券长宁区江苏路(addr)"
+          ],
+          "confidence": "high",
+          "net": -88041236.64
+        },
+        {
+          "date": "2026-11-27",
+          "code": "000678",
+          "name": "襄阳轴承",
+          "reasons": [
+            "日跌幅偏离值达到7%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 728172.0,
+          "sell": 61507186.32,
+          "close": 20.63,
+          "pct_chg": -6.0565,
+          "board": "机械行业",
+          "seat_hits": [
+            "国泰海通证券上海长宁区江苏路(exact)"
+          ],
+          "confidence": "high",
+          "net": -60779014.32
+        },
+        {
+          "date": "2026-11-27",
+          "code": "600156",
+          "name": "华升股份",
+          "reasons": [
+            "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 0.0,
+          "sell": 58153223.49,
+          "close": 10.51,
+          "pct_chg": 8.7992,
+          "board": "纺织行业",
+          "seat_hits": [
+            "国泰海通证券长宁区江苏路(addr)"
+          ],
+          "confidence": "high",
+          "net": -58153223.49
+        },
+        {
+          "date": "2026-11-27",
+          "code": "300324",
+          "name": "旋极信息",
+          "reasons": [
+            "日涨幅达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 64544962.95,
+          "sell": 26686906.0,
+          "close": 6.05,
+          "pct_chg": 20.0397,
+          "board": "电子信息",
+          "seat_hits": [
+            "国泰海通证券上海长宁区江苏路(exact)"
+          ],
+          "confidence": "high",
+          "net": 37858056.95
+        },
+        {
+          "date": "2026-11-27",
+          "code": "603887",
+          "name": "城地香江",
+          "reasons": [
+            "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 0.0,
+          "sell": 31850300.21,
+          "close": 9.5,
+          "pct_chg": 6.6218,
+          "board": null,
+          "seat_hits": [
+            "国泰海通证券长宁区江苏路(addr)"
+          ],
+          "confidence": "high",
+          "net": -31850300.21
+        },
+        {
+          "date": "2026-11-27",
+          "code": "002548",
+          "name": "金新农",
+          "reasons": [
+            "日跌幅偏离值达到7%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 840198.0,
+          "sell": 19561660.14,
+          "close": 4.9,
+          "pct_chg": -8.0675,
+          "board": "农林牧渔",
+          "seat_hits": [
+            "国泰海通证券上海长宁区江苏路(exact)"
+          ],
+          "confidence": "high",
+          "net": -18721462.14
+        },
+        {
+          "date": "2026-11-27",
+          "code": "688069",
+          "name": "德林海",
+          "reasons": [
+            "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 6969640.25,
+          "sell": 0.0,
+          "close": 30.76,
+          "pct_chg": 20.0156,
+          "board": null,
+          "seat_hits": [
+            "国泰海通证券长宁区江苏路(addr)"
+          ],
+          "confidence": "high",
+          "net": 6969640.25
+        },
+        {
+          "date": "2026-11-27",
+          "code": "002713",
+          "name": "东易日盛",
+          "reasons": [
+            "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 28208592.31,
+          "sell": 28075425.0,
+          "close": 8.36,
+          "pct_chg": 10.0,
+          "board": "建筑建材",
+          "seat_hits": [
+            "国泰海通证券上海长宁区江苏路(exact)"
+          ],
+          "confidence": "high",
+          "net": 133167.31
+        },
         {
           "date": "2026-11-26",
           "code": "600103",
@@ -8257,14 +8486,69 @@
       ],
       "positions": [
         {
+          "code": "600103",
+          "name": "青山纸业",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 210547468.0,
+          "sell_total": 193438413.18,
+          "silent_days": 0
+        },
+        {
+          "code": "600127",
+          "name": "金健米业",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 159621935.38,
+          "sell_total": 152078421.42,
+          "silent_days": 0
+        },
+        {
+          "code": "000678",
+          "name": "襄阳轴承",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 306038710.36,
+          "sell_total": 203013983.03,
+          "silent_days": 0
+        },
+        {
           "code": "300324",
           "name": "旋极信息",
           "status": "active",
           "exit_type": null,
-          "last_seen": "2026-11-26",
+          "last_seen": "2026-11-27",
           "exit_date": null,
-          "buy_total": 285761639.0,
-          "sell_total": 2475412.0,
+          "buy_total": 350306601.95,
+          "sell_total": 29162318.0,
+          "silent_days": 0
+        },
+        {
+          "code": "002548",
+          "name": "金新农",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 21751238.08,
+          "sell_total": 22983293.14,
+          "silent_days": 0
+        },
+        {
+          "code": "688069",
+          "name": "德林海",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 6969640.25,
+          "sell_total": 0.0,
           "silent_days": 0
         },
         {
@@ -8276,7 +8560,7 @@
           "exit_date": null,
           "buy_total": 160843852.86,
           "sell_total": 3273974.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "002685",
@@ -8309,40 +8593,7 @@
           "exit_date": null,
           "buy_total": 143216013.59,
           "sell_total": 13444850.0,
-          "silent_days": 0
-        },
-        {
-          "code": "600127",
-          "name": "金健米业",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 159621935.38,
-          "sell_total": 64037184.78,
-          "silent_days": 0
-        },
-        {
-          "code": "000678",
-          "name": "襄阳轴承",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 305310538.36,
-          "sell_total": 141506796.71,
-          "silent_days": 0
-        },
-        {
-          "code": "600103",
-          "name": "青山纸业",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 210547468.0,
-          "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "688820",
@@ -8353,7 +8604,7 @@
           "exit_date": null,
           "buy_total": 58487290.16,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "600814",
@@ -8364,15 +8615,15 @@
           "exit_date": null,
           "buy_total": 39435574.41,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "600156",
           "name": "华升股份",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_confirmed",
+          "exit_type": "heavy_sell",
           "last_seen": "2026-11-26",
-          "exit_date": null,
+          "exit_date": "2026-11-26",
           "buy_total": 57035364.78,
           "sell_total": 31524321.53,
           "silent_days": 0
@@ -8386,18 +8637,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 26426329.0,
-          "silent_days": 0
-        },
-        {
-          "code": "002548",
-          "name": "金新农",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 20911040.08,
-          "sell_total": 3421633.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "301059",
@@ -8408,7 +8648,7 @@
           "exit_date": null,
           "buy_total": 15755301.0,
           "sell_total": 1003227.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "603391",
@@ -8419,7 +8659,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 10177200.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "002086",
@@ -8441,7 +8681,7 @@
           "exit_date": null,
           "buy_total": 98041938.0,
           "sell_total": 433751.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "002242",
@@ -8463,7 +8703,7 @@
           "exit_date": null,
           "buy_total": 84959344.0,
           "sell_total": 1829564.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "603030",
@@ -8485,7 +8725,7 @@
           "exit_date": null,
           "buy_total": 45761211.56,
           "sell_total": 18486.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "300086",
@@ -8496,7 +8736,7 @@
           "exit_date": null,
           "buy_total": 31842986.0,
           "sell_total": 1655389.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "301066",
@@ -8507,7 +8747,7 @@
           "exit_date": null,
           "buy_total": 26353246.0,
           "sell_total": 1233013.92,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "301211",
@@ -8518,18 +8758,18 @@
           "exit_date": null,
           "buy_total": 24393300.0,
           "sell_total": 188250.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "001358",
           "name": "兴欣新材",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_confirmed",
+          "exit_type": "heavy_sell",
           "last_seen": "2026-11-25",
-          "exit_date": null,
+          "exit_date": "2026-11-25",
           "buy_total": 29494317.8,
           "sell_total": 11948211.0,
-          "silent_days": 1
+          "silent_days": 0
         },
         {
           "code": "301313",
@@ -8540,7 +8780,7 @@
           "exit_date": null,
           "buy_total": 151445202.61,
           "sell_total": 146975972.33,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "002771",
@@ -8562,7 +8802,7 @@
           "exit_date": null,
           "buy_total": 37729388.75,
           "sell_total": 1267530.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "300539",
@@ -8573,7 +8813,7 @@
           "exit_date": null,
           "buy_total": 26367018.0,
           "sell_total": 520238.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "002724",
@@ -8595,7 +8835,7 @@
           "exit_date": null,
           "buy_total": 25815000.0,
           "sell_total": 11541128.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "000823",
@@ -8606,7 +8846,7 @@
           "exit_date": null,
           "buy_total": 126305600.58,
           "sell_total": 91608281.4,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "600715",
@@ -8628,7 +8868,7 @@
           "exit_date": null,
           "buy_total": 64954567.64,
           "sell_total": 8035947.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "002046",
@@ -8639,7 +8879,7 @@
           "exit_date": null,
           "buy_total": 20171391.0,
           "sell_total": 2758766.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "002741",
@@ -8650,7 +8890,7 @@
           "exit_date": null,
           "buy_total": 58295083.36,
           "sell_total": 0.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "301132",
@@ -8661,7 +8901,7 @@
           "exit_date": null,
           "buy_total": 21427931.32,
           "sell_total": 1808429.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "301209",
@@ -8683,7 +8923,7 @@
           "exit_date": null,
           "buy_total": 276564419.99,
           "sell_total": 223567221.14,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "603004",
@@ -8694,7 +8934,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 9107797.0,
           "sell_total": 0.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "601599",
@@ -8716,7 +8956,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 55096649.86,
           "sell_total": 0.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "002148",
@@ -8738,7 +8978,7 @@
           "exit_date": null,
           "buy_total": 4338998.72,
           "sell_total": 109646.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "600408",
@@ -8749,7 +8989,7 @@
           "exit_date": null,
           "buy_total": 113823547.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "600839",
@@ -8760,18 +9000,18 @@
           "exit_date": null,
           "buy_total": 99927247.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "301396",
           "name": "宏景科技",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_probable",
+          "exit_type": "silent",
           "last_seen": "2026-11-18",
-          "exit_date": null,
+          "exit_date": "2026-11-24",
           "buy_total": 54996742.0,
           "sell_total": 5525844.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "600202",
@@ -8804,7 +9044,7 @@
           "exit_date": null,
           "buy_total": 27425613.44,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "688316",
@@ -8815,7 +9055,7 @@
           "exit_date": null,
           "buy_total": 11102610.72,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "300991",
@@ -8826,7 +9066,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 8232299.0,
           "sell_total": 574035.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "601929",
@@ -8842,13 +9082,13 @@
         {
           "code": "600261",
           "name": "阳光照明",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 60950224.88,
           "sell_total": 43530312.14,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "002310",
@@ -8875,13 +9115,13 @@
         {
           "code": "600881",
           "name": "亚泰集团",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 10402144.0,
           "sell_total": 0.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "000156",
@@ -8892,7 +9132,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 90753143.18,
           "sell_total": 3804145.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "603118",
@@ -8903,7 +9143,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 0.0,
           "sell_total": 84167017.41,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "600936",
@@ -8914,7 +9154,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 80150587.0,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "000595",
@@ -8947,7 +9187,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 15024434.0,
           "sell_total": 1707495.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "603725",
@@ -8958,7 +9198,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 41908402.16,
           "sell_total": 23806743.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "002172",
@@ -8980,7 +9220,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 86504251.0,
           "sell_total": 2262000.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "603366",
@@ -8991,7 +9231,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 83078907.04,
           "sell_total": 0.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "300237",
@@ -9002,7 +9242,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 72094159.0,
           "sell_total": 115037.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "601566",
@@ -9079,7 +9319,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 56437046.4,
           "sell_total": 296872.64,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "603330",
@@ -9090,7 +9330,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 60609090.0,
           "sell_total": 20306370.24,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "603258",
@@ -9101,7 +9341,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 24629553.0,
           "sell_total": 0.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "301591",
@@ -9112,7 +9352,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 33376428.0,
           "sell_total": 27708171.22,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "002639",
@@ -9134,7 +9374,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 66865993.0,
           "sell_total": 516422.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "300613",
@@ -9145,7 +9385,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 60059436.73,
           "sell_total": 3454009.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "301718",
@@ -9167,7 +9407,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 32877871.0,
           "sell_total": 2390678.64,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "603703",
@@ -9211,7 +9451,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 33798204.0,
           "sell_total": 30891958.42,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "000530",
@@ -9222,7 +9462,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 67672259.6,
           "sell_total": 37394161.46,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "688585",
@@ -9233,7 +9473,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 130252940.29,
           "sell_total": 0.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "300825",
@@ -9244,7 +9484,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 70790827.48,
           "sell_total": 1007364.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "000525",
@@ -9288,7 +9528,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 25087850.41,
           "sell_total": 592279.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "002712",
@@ -9299,7 +9539,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 21969153.0,
           "sell_total": 3446660.86,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "601595",
@@ -9310,7 +9550,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 50890852.08,
           "sell_total": 0.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "601188",
@@ -9321,7 +9561,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 30506585.0,
           "sell_total": 0.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "300686",
@@ -9332,7 +9572,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 30511545.0,
           "sell_total": 559531.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "600278",
@@ -9343,7 +9583,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 20383201.0,
           "sell_total": 0.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "002903",
@@ -9376,7 +9616,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 67659886.0,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "002058",
@@ -9398,7 +9638,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 39000701.0,
           "sell_total": 3254934.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "300709",
@@ -9409,7 +9649,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 36745497.48,
           "sell_total": 1449957.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "300093",
@@ -9442,7 +9682,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 116266117.45,
           "sell_total": 100763607.94,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "002696",
@@ -9464,7 +9704,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 0.0,
           "sell_total": 18977911.07,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "301520",
@@ -9497,7 +9737,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 49436436.8,
           "sell_total": 445071.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "300426",
@@ -9530,7 +9770,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 24330987.0,
           "sell_total": 81632.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "301311",
@@ -9541,7 +9781,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 16383962.0,
           "sell_total": 1410775.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "300413",
@@ -9552,7 +9792,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 73104980.28,
           "sell_total": 19805666.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "603278",
@@ -9585,7 +9825,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 13572161.99,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "001225",
@@ -9596,7 +9836,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 9908560.4,
           "sell_total": 320978.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002929",
@@ -9607,7 +9847,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 124190554.4,
           "sell_total": 57438210.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002164",
@@ -9629,7 +9869,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 32570324.0,
           "sell_total": 2100573.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "601083",
@@ -9640,7 +9880,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 20284786.0,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002889",
@@ -9662,7 +9902,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 42804211.6,
           "sell_total": 2690008.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "688691",
@@ -9673,7 +9913,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 30380256.54,
           "sell_total": 0.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "002820",
@@ -9695,7 +9935,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 20614801.0,
           "sell_total": 2161386.5,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "001216",
@@ -9739,7 +9979,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 48789776.0,
           "sell_total": 2767370.8,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "603138",
@@ -9750,7 +9990,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 30167251.0,
           "sell_total": 0.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "688386",
@@ -9761,7 +10001,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 26582578.0,
           "sell_total": 0.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "603933",
@@ -9783,7 +10023,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 21221737.0,
           "sell_total": 0.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "920157",
@@ -9805,7 +10045,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 198228217.46,
           "sell_total": 108884398.48,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "603028",
@@ -9816,7 +10056,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 4430552.0,
           "sell_total": 0.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "300839",
@@ -9827,7 +10067,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 34873697.0,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "600178",
@@ -9849,7 +10089,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 0.0,
           "sell_total": 24866215.48,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "301190",
@@ -9893,7 +10133,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 21348338.0,
           "sell_total": 0.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "003029",
@@ -9915,7 +10155,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 15134256.0,
           "sell_total": 776589.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "002134",
@@ -9926,7 +10166,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 65535865.0,
           "sell_total": 33999466.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "300006",
@@ -9948,7 +10188,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 42067782.0,
           "sell_total": 1237742.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "000892",
@@ -9981,7 +10221,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 24297691.0,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "301586",
@@ -9992,7 +10232,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 24513589.0,
           "sell_total": 959227.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "301002",
@@ -10014,7 +10254,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 8841409.0,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "603533",
@@ -10025,7 +10265,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 97390291.11,
           "sell_total": 0.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "300111",
@@ -10036,7 +10276,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 42045275.0,
           "sell_total": 450959.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "603598",
@@ -10058,7 +10298,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 53064748.97,
           "sell_total": 3095300.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "603466",
@@ -10102,7 +10342,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 58632207.0,
           "sell_total": 4327729.0,
-          "silent_days": 32
+          "silent_days": 33
         },
         {
           "code": "002980",
@@ -10113,7 +10353,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 39876809.0,
           "sell_total": 1785140.0,
-          "silent_days": 32
+          "silent_days": 33
         },
         {
           "code": "002640",
@@ -10124,7 +10364,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 36831140.0,
           "sell_total": 1411696.0,
-          "silent_days": 32
+          "silent_days": 33
         },
         {
           "code": "002768",
@@ -10135,7 +10375,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 20634603.0,
           "sell_total": 0.0,
-          "silent_days": 32
+          "silent_days": 33
         },
         {
           "code": "002692",
@@ -10157,7 +10397,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 7251750.43,
           "sell_total": 0.0,
-          "silent_days": 32
+          "silent_days": 33
         }
       ]
     },
@@ -10629,7 +10869,7 @@
           "exit_date": null,
           "buy_total": 15075910.0,
           "sell_total": 0.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "900939",
@@ -10673,7 +10913,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 680000.0,
           "sell_total": 0.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "603131",
@@ -10684,7 +10924,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 0.0,
           "sell_total": 40614640.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002865",
@@ -10695,7 +10935,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 28655856.0,
           "sell_total": 299309.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "600261",
@@ -10717,7 +10957,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 0.0,
           "sell_total": 1092920.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "300045",
@@ -10728,7 +10968,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 30258887.0,
           "sell_total": 150430.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "601118",
@@ -10739,7 +10979,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 0.0,
           "sell_total": 61262107.69,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "603172",
@@ -10750,7 +10990,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 0.0,
           "sell_total": 3885766.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "603008",
@@ -10761,7 +11001,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 4697029.0,
           "sell_total": 0.0,
-          "silent_days": 32
+          "silent_days": 33
         }
       ]
     },
@@ -10822,14 +11062,33 @@
         }
       ],
       "stats": {
-        "active_days": 5,
-        "records": 6,
-        "stocks": 4,
-        "buy_total": 5888508.0,
-        "sell_total": 10979333.0,
-        "net_total": -5090825.0
+        "active_days": 6,
+        "records": 7,
+        "stocks": 5,
+        "buy_total": 6008983.0,
+        "sell_total": 44923700.28,
+        "net_total": -38914717.28
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "002685",
+          "name": "华东重机",
+          "reasons": [
+            "日换手率达到20%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 120475.0,
+          "sell": 33944367.28,
+          "close": 7.71,
+          "pct_chg": -4.6972,
+          "board": "机械行业",
+          "seat_hits": [
+            "华鑫证券上海宛平南路(exact)"
+          ],
+          "confidence": "high",
+          "net": -33823892.28
+        },
         {
           "date": "2026-11-26",
           "code": "600180",
@@ -10985,6 +11244,17 @@
       ],
       "positions": [
         {
+          "code": "002685",
+          "name": "华东重机",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 120475.0,
+          "sell_total": 33944367.28,
+          "silent_days": 0
+        },
+        {
           "code": "600180",
           "name": "*ST瑞茂",
           "status": "exited_confirmed",
@@ -11015,7 +11285,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 5129428.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "600097",
@@ -11026,7 +11296,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 0.0,
           "sell_total": 3131400.0,
-          "silent_days": 31
+          "silent_days": 32
         }
       ]
     },
@@ -11059,14 +11329,33 @@
         }
       ],
       "stats": {
-        "active_days": 7,
-        "records": 8,
-        "stocks": 7,
-        "buy_total": 43508854.0,
-        "sell_total": 105126483.89,
-        "net_total": -61617629.89
+        "active_days": 8,
+        "records": 9,
+        "stocks": 8,
+        "buy_total": 43510313.0,
+        "sell_total": 116072846.39,
+        "net_total": -72562533.39
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "300703",
+          "name": "创源股份",
+          "reasons": [
+            "日振幅值达到30%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 1459.0,
+          "sell": 10946362.5,
+          "close": 17.25,
+          "pct_chg": 5.8282,
+          "board": null,
+          "seat_hits": [
+            "中信证券上海虹口区溧阳路(addr)"
+          ],
+          "confidence": "high",
+          "net": -10944903.5
+        },
         {
           "date": "2026-11-19",
           "code": "301391",
@@ -11241,15 +11530,26 @@
       ],
       "positions": [
         {
+          "code": "300703",
+          "name": "创源股份",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 1459.0,
+          "sell_total": 10946362.5,
+          "silent_days": 0
+        },
+        {
           "code": "301391",
           "name": "卡莱特",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_probable",
+          "exit_type": "silent",
           "last_seen": "2026-11-19",
-          "exit_date": null,
+          "exit_date": "2026-11-25",
           "buy_total": 11174513.0,
           "sell_total": 82016.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "688433",
@@ -11260,7 +11560,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 0.0,
           "sell_total": 28475870.08,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "688661",
@@ -11304,7 +11604,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 12401257.0,
           "sell_total": 45543.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "000032",
@@ -11362,14 +11662,90 @@
         }
       ],
       "stats": {
-        "active_days": 33,
-        "records": 271,
-        "stocks": 214,
+        "active_days": 34,
+        "records": 272,
+        "stocks": 215,
         "buy_total": 7478958258.34,
-        "sell_total": 3931464903.73,
-        "net_total": 3547493354.61
+        "sell_total": 3936975308.73,
+        "net_total": 3541982949.61
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "301282",
+          "name": "金禄电子",
+          "reasons": [
+            "连续三个交易日内，涨幅偏离值累计达到30%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 72025043.0,
+          "sell": 61827297.95,
+          "close": 41.3,
+          "pct_chg": 18.0675,
+          "board": null,
+          "seat_hits": [
+            "开源证券西安西大街(exact)"
+          ],
+          "confidence": "high",
+          "net": 10197745.05
+        },
+        {
+          "date": "2026-11-27",
+          "code": "605018",
+          "name": "长华集团",
+          "reasons": [
+            "有价格涨跌幅限制的日价格振幅达到15%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 5510405.0,
+          "close": 12.64,
+          "pct_chg": -0.3155,
+          "board": null,
+          "seat_hits": [
+            "国金证券深圳分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -5510405.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "688066",
+          "name": "*ST航图",
+          "reasons": [
+            "有价格涨跌幅限制的连续3个交易日内收盘价格跌幅偏离值累计达到30%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 0.0,
+          "sell": 3496689.93,
+          "close": 3.26,
+          "pct_chg": -6.5903,
+          "board": null,
+          "seat_hits": [
+            "国金证券深圳分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -3496689.93
+        },
+        {
+          "date": "2026-11-27",
+          "code": "002713",
+          "name": "东易日盛",
+          "reasons": [
+            "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 34826033.0,
+          "sell": 36803934.0,
+          "close": 8.36,
+          "pct_chg": 10.0,
+          "board": "建筑建材",
+          "seat_hits": [
+            "开源证券西安西大街(exact)"
+          ],
+          "confidence": "high",
+          "net": -1977901.0
+        },
         {
           "date": "2026-11-26",
           "code": "301282",
@@ -19113,6 +19489,17 @@
       ],
       "positions": [
         {
+          "code": "605018",
+          "name": "长华集团",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 5510405.0,
+          "silent_days": 0
+        },
+        {
           "code": "301282",
           "name": "金禄电子",
           "status": "active",
@@ -19121,7 +19508,7 @@
           "exit_date": null,
           "buy_total": 71933232.0,
           "sell_total": 61082.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "002148",
@@ -19143,7 +19530,7 @@
           "exit_date": null,
           "buy_total": 254858643.0,
           "sell_total": 1313985.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "002685",
@@ -19176,15 +19563,15 @@
           "exit_date": null,
           "buy_total": 4988135.85,
           "sell_total": 711810.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "688066",
           "name": "*ST航图",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_confirmed",
+          "exit_type": "heavy_sell",
           "last_seen": "2026-11-26",
-          "exit_date": null,
+          "exit_date": "2026-11-26",
           "buy_total": 0.0,
           "sell_total": 3273366.12,
           "silent_days": 0
@@ -19209,7 +19596,7 @@
           "exit_date": null,
           "buy_total": 30914529.0,
           "sell_total": 4793518.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "603359",
@@ -19231,7 +19618,7 @@
           "exit_date": null,
           "buy_total": 40207101.0,
           "sell_total": 165599.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "601599",
@@ -19275,7 +19662,7 @@
           "exit_date": null,
           "buy_total": 1877048.33,
           "sell_total": 708410.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "002579",
@@ -19297,7 +19684,7 @@
           "exit_date": null,
           "buy_total": 46418761.6,
           "sell_total": 44948.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "300829",
@@ -19308,7 +19695,7 @@
           "exit_date": null,
           "buy_total": 34892112.0,
           "sell_total": 15136.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "600243",
@@ -19319,7 +19706,7 @@
           "exit_date": null,
           "buy_total": 1273818.0,
           "sell_total": 0.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "000823",
@@ -19330,7 +19717,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 201708479.0,
           "sell_total": 150316.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "000889",
@@ -19352,7 +19739,7 @@
           "exit_date": null,
           "buy_total": 12052104.0,
           "sell_total": 0.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "002453",
@@ -19363,7 +19750,7 @@
           "exit_date": null,
           "buy_total": 5736468.0,
           "sell_total": 0.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "001358",
@@ -19374,7 +19761,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 33867194.0,
           "sell_total": 10739.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "000656",
@@ -19385,7 +19772,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 30289614.0,
           "sell_total": 297.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "300786",
@@ -19407,7 +19794,7 @@
           "exit_date": null,
           "buy_total": 33697410.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "002929",
@@ -19418,7 +19805,7 @@
           "exit_date": null,
           "buy_total": 103980155.0,
           "sell_total": 38841543.66,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "002843",
@@ -19429,7 +19816,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 104365504.46,
           "sell_total": 67063190.74,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "301391",
@@ -19451,7 +19838,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 12713430.8,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "920489",
@@ -19473,7 +19860,7 @@
           "exit_date": null,
           "buy_total": 3045284.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "688033",
@@ -19484,62 +19871,62 @@
           "exit_date": "2026-11-24",
           "buy_total": 1633281.12,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "000533",
           "name": "顺钠股份",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 57609838.0,
           "sell_total": 18704047.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "002226",
           "name": "江南化工",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": null,
+          "exit_date": "2026-11-27",
           "buy_total": 32564212.0,
           "sell_total": 135765.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "301288",
           "name": "清研环境",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 17907601.84,
           "sell_total": 0.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "301583",
           "name": "托伦斯",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 14302125.5,
           "sell_total": 6512361.6,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "600202",
           "name": "哈空调",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 19076434.0,
           "sell_total": 0.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "000819",
@@ -19561,7 +19948,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 33185913.92,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "000665",
@@ -19583,7 +19970,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 25880091.0,
           "sell_total": 266876.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "688765",
@@ -19594,7 +19981,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 13938662.09,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "603389",
@@ -19616,7 +20003,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 35476328.0,
           "sell_total": 25692808.8,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "002623",
@@ -19638,7 +20025,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 41250470.8,
           "sell_total": 5734.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "000766",
@@ -19649,7 +20036,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 39545435.0,
           "sell_total": 910530.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "300237",
@@ -19660,7 +20047,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 48902712.0,
           "sell_total": 208363.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "002124",
@@ -19671,7 +20058,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 29392098.0,
           "sell_total": 262881.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "002593",
@@ -19726,7 +20113,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 9553509.0,
           "sell_total": 3941840.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "002343",
@@ -19748,7 +20135,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 70071149.0,
           "sell_total": 0.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "002916",
@@ -19759,7 +20146,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 66081065.86,
           "sell_total": 21348.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "301591",
@@ -19770,7 +20157,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 65755309.56,
           "sell_total": 62079419.43,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "600715",
@@ -19792,7 +20179,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 1863316.0,
           "sell_total": 0.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "300264",
@@ -19803,7 +20190,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 73703778.0,
           "sell_total": 0.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "300613",
@@ -19814,7 +20201,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 73246886.0,
           "sell_total": 81742.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "002578",
@@ -19836,7 +20223,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 5043954.0,
           "sell_total": 0.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "688585",
@@ -19858,7 +20245,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 45455921.64,
           "sell_total": 4836.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "600609",
@@ -19869,7 +20256,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 31373940.0,
           "sell_total": 0.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "301010",
@@ -19880,7 +20267,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 28273479.92,
           "sell_total": 57851.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "002388",
@@ -19902,7 +20289,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 77311193.76,
           "sell_total": 0.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "601188",
@@ -19913,7 +20300,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 39463395.95,
           "sell_total": 0.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "300118",
@@ -19924,7 +20311,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 28801108.0,
           "sell_total": 356879.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "002903",
@@ -19935,7 +20322,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 26769981.0,
           "sell_total": 1720355.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "301697",
@@ -19957,7 +20344,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 0.0,
           "sell_total": 9934294.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "300071",
@@ -19968,7 +20355,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 80334317.0,
           "sell_total": 63448.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "300093",
@@ -19979,7 +20366,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 71465963.0,
           "sell_total": 16458.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "002131",
@@ -19990,7 +20377,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 68082917.89,
           "sell_total": 168762.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "600986",
@@ -20001,7 +20388,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 47776695.0,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "688316",
@@ -20012,7 +20399,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 31494646.38,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "600569",
@@ -20023,7 +20410,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 31311934.0,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "000603",
@@ -20034,7 +20421,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 31165900.0,
           "sell_total": 6652723.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "002164",
@@ -20045,7 +20432,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 332652158.88,
           "sell_total": 71036424.72,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "688648",
@@ -20056,7 +20443,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 11684138.21,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "600683",
@@ -20067,7 +20454,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 5500217.0,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "601566",
@@ -20111,7 +20498,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 31904350.0,
           "sell_total": 0.0,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "002086",
@@ -20133,7 +20520,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 19111840.77,
           "sell_total": 0.0,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "603330",
@@ -20155,7 +20542,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 0.0,
           "sell_total": 10001514.0,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "603382",
@@ -20166,7 +20553,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 0.0,
           "sell_total": 4871284.0,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "002652",
@@ -20199,7 +20586,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 51548913.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "600327",
@@ -20210,7 +20597,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 30655320.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "600358",
@@ -20221,7 +20608,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 22072363.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "001318",
@@ -20232,7 +20619,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 21337908.0,
           "sell_total": 7492.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "002300",
@@ -20243,7 +20630,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 18011870.32,
           "sell_total": 83106.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "127118",
@@ -20254,7 +20641,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 0.0,
           "sell_total": 749639.85,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "002708",
@@ -20265,7 +20652,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 90632831.0,
           "sell_total": 683223.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "301520",
@@ -20287,7 +20674,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 71395936.0,
           "sell_total": 99192.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "300182",
@@ -20298,7 +20685,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 71090245.92,
           "sell_total": 19788.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "300085",
@@ -20309,7 +20696,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 66156771.0,
           "sell_total": 22293.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "600721",
@@ -20331,7 +20718,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 20033170.0,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "000010",
@@ -20342,7 +20729,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 758651.0,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002636",
@@ -20353,7 +20740,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 116381924.0,
           "sell_total": 644381.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "301079",
@@ -20375,7 +20762,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 70132140.0,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "301187",
@@ -20386,7 +20773,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 41885672.0,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "600611",
@@ -20397,7 +20784,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 0.0,
           "sell_total": 16464956.8,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "605118",
@@ -20441,7 +20828,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 6115783.27,
           "sell_total": 0.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "002731",
@@ -20474,7 +20861,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 70873356.0,
           "sell_total": 0.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "600838",
@@ -20507,7 +20894,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 21933743.0,
           "sell_total": 0.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "600078",
@@ -20518,7 +20905,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 14951493.3,
           "sell_total": 0.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "603758",
@@ -20529,7 +20916,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 40510042.0,
           "sell_total": 0.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "300504",
@@ -20540,7 +20927,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 40408983.96,
           "sell_total": 3304.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "600626",
@@ -20551,7 +20938,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 32190437.0,
           "sell_total": 0.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "002535",
@@ -20595,7 +20982,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 0.0,
           "sell_total": 7794640.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "000559",
@@ -20606,7 +20993,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 72333316.0,
           "sell_total": 787332.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "000700",
@@ -20650,7 +21037,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 46681247.0,
           "sell_total": 10675956.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "000678",
@@ -20683,7 +21070,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 63442719.5,
           "sell_total": 33577222.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "600826",
@@ -20694,7 +21081,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 19538775.6,
           "sell_total": 0.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "603901",
@@ -20705,7 +21092,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 0.0,
           "sell_total": 16395630.98,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "601091",
@@ -20727,7 +21114,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 11852420.7,
           "sell_total": 47014.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "605577",
@@ -20738,7 +21125,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 2607744.0,
           "sell_total": 0.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "003021",
@@ -20749,7 +21136,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 105037782.0,
           "sell_total": 1204506.63,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "002241",
@@ -20760,7 +21147,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 103075615.62,
           "sell_total": 76217.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "301660",
@@ -20771,7 +21158,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 101040135.0,
           "sell_total": 101989.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "300296",
@@ -20782,7 +21169,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 170388464.74,
           "sell_total": 333746.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "002747",
@@ -20793,7 +21180,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 70186956.0,
           "sell_total": 31597.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "300369",
@@ -20804,7 +21191,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 66763855.98,
           "sell_total": 126475.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "300307",
@@ -20815,7 +21202,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 51832489.0,
           "sell_total": 0.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "600215",
@@ -20826,7 +21213,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 30964822.0,
           "sell_total": 0.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "301563",
@@ -20837,7 +21224,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 104515200.0,
           "sell_total": 752400.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "301023",
@@ -20848,7 +21235,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 72963072.0,
           "sell_total": 72870.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "000032",
@@ -20881,7 +21268,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 31603574.0,
           "sell_total": 21696.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "603058",
@@ -20903,7 +21290,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 21927078.0,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "600192",
@@ -20914,7 +21301,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 19114205.61,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "301502",
@@ -20925,7 +21312,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 5918400.0,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "600252",
@@ -20936,7 +21323,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 47547881.0,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "688500",
@@ -20947,7 +21334,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 25733595.48,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "688286",
@@ -20958,7 +21345,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 17592120.01,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "605388",
@@ -20969,7 +21356,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 16134158.4,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "301102",
@@ -20980,7 +21367,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 5846470.15,
           "sell_total": 29445.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "002792",
@@ -21013,7 +21400,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 73908288.0,
           "sell_total": 15843.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "300244",
@@ -21024,7 +21411,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 55111364.42,
           "sell_total": 82444.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "603999",
@@ -21035,7 +21422,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 0.0,
           "sell_total": 28775158.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "301190",
@@ -21046,7 +21433,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 11996932.11,
           "sell_total": 6337945.76,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "300716",
@@ -21057,7 +21444,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 4339630.0,
           "sell_total": 2738.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "301030",
@@ -21079,7 +21466,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 72648819.0,
           "sell_total": 31210.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "002085",
@@ -21101,7 +21488,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 82214664.12,
           "sell_total": 0.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "000995",
@@ -21123,7 +21510,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 7485918.0,
           "sell_total": 6904427.41,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "920690",
@@ -21156,7 +21543,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 59649086.0,
           "sell_total": 27584.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "600699",
@@ -21167,7 +21554,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 57309863.8,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "003029",
@@ -21200,7 +21587,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 45272095.08,
           "sell_total": 30153.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "300411",
@@ -21211,7 +21598,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 28655616.0,
           "sell_total": 29142.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "300681",
@@ -21222,7 +21609,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 27560412.18,
           "sell_total": 232033.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "600319",
@@ -21233,7 +21620,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 26880506.0,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "002667",
@@ -21255,7 +21642,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 19825317.09,
           "sell_total": 41335.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "603168",
@@ -21266,7 +21653,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 8490456.0,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "002945",
@@ -21277,7 +21664,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 153856464.0,
           "sell_total": 147404.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "603533",
@@ -21299,7 +21686,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 51381410.0,
           "sell_total": 0.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "000530",
@@ -21321,7 +21708,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 11734289.78,
           "sell_total": 0.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "002917",
@@ -21332,7 +21719,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 4855189.0,
           "sell_total": 1535602.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "603466",
@@ -21354,7 +21741,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 61850594.88,
           "sell_total": 115131.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "600408",
@@ -21376,7 +21763,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 0.0,
           "sell_total": 35794827.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "600097",
@@ -21387,7 +21774,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 35776391.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "000601",
@@ -21398,7 +21785,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 33374851.6,
           "sell_total": 199603.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "002878",
@@ -21420,7 +21807,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 53171939.0,
           "sell_total": 115607.0,
-          "silent_days": 32
+          "silent_days": 33
         },
         {
           "code": "002430",
@@ -21431,7 +21818,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 38126162.0,
           "sell_total": 0.0,
-          "silent_days": 32
+          "silent_days": 33
         },
         {
           "code": "601811",
@@ -22403,7 +22790,7 @@
           "exit_date": null,
           "buy_total": 157566611.0,
           "sell_total": 76836.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "000521",
@@ -22425,7 +22812,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 212376303.99,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "300052",
@@ -22436,7 +22823,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 18248720.99,
           "sell_total": 39585.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "000525",
@@ -22491,7 +22878,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 23020723.47,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002565",
@@ -22502,7 +22889,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 29390881.54,
           "sell_total": 87070.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "002636",
@@ -22513,7 +22900,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 38147949.0,
           "sell_total": 192731.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "002343",
@@ -22535,7 +22922,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 44005939.0,
           "sell_total": 295349.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "000995",
@@ -22557,7 +22944,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 14947051.44,
           "sell_total": 156245.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "002307",
@@ -22568,7 +22955,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 257980622.42,
           "sell_total": 667.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "920229",
@@ -22579,7 +22966,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 0.0,
           "sell_total": 2062116.73,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "688500",
@@ -22612,7 +22999,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 5403314.0,
           "sell_total": 0.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "301230",
@@ -22623,7 +23010,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 196824682.5,
           "sell_total": 191163850.3,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "002815",
@@ -22645,7 +23032,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 42660875.0,
           "sell_total": 55590.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "301282",
@@ -22656,7 +23043,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 99060045.4,
           "sell_total": 9590.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "600408",
@@ -22728,14 +23115,72 @@
         }
       ],
       "stats": {
-        "active_days": 21,
-        "records": 33,
-        "stocks": 21,
-        "buy_total": 396751269.12,
-        "sell_total": 92485496.08,
-        "net_total": 304265773.04
+        "active_days": 22,
+        "records": 36,
+        "stocks": 24,
+        "buy_total": 750801875.78,
+        "sell_total": 302587249.43,
+        "net_total": 448214626.35
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "300502",
+          "name": "新易盛",
+          "reasons": [
+            "日涨幅达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 345788902.7,
+          "sell": 206474076.34,
+          "close": 226.84,
+          "pct_chg": 20.0021,
+          "board": null,
+          "seat_hits": [
+            "中信证券北京总部(exact)",
+            "中信建投证券北京东城分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": 139314826.36
+        },
+        {
+          "date": "2026-11-27",
+          "code": "920309",
+          "name": "菊乐股份",
+          "reasons": [
+            "当日换手率达到20%的前5只股票"
+          ],
+          "is_multi_day": false,
+          "buy": 2326182.2,
+          "sell": 0.0,
+          "close": 35.58,
+          "pct_chg": 7.0075,
+          "board": "次新股",
+          "seat_hits": [
+            "中信建投证券北京东城分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": 2326182.2
+        },
+        {
+          "date": "2026-11-27",
+          "code": "920493",
+          "name": "并行科技",
+          "reasons": [
+            "当日收盘价涨幅达到20%的前5只股票"
+          ],
+          "is_multi_day": false,
+          "buy": 5935521.76,
+          "sell": 3627677.01,
+          "close": 95.45,
+          "pct_chg": 27.7778,
+          "board": null,
+          "seat_hits": [
+            "中信建投证券北京东城分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": 2307844.75
+        },
         {
           "date": "2026-11-25",
           "code": "601595",
@@ -23423,6 +23868,39 @@
       ],
       "positions": [
         {
+          "code": "300502",
+          "name": "新易盛",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 345788902.7,
+          "sell_total": 206474076.34,
+          "silent_days": 0
+        },
+        {
+          "code": "920309",
+          "name": "菊乐股份",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 2326182.2,
+          "sell_total": 0.0,
+          "silent_days": 0
+        },
+        {
+          "code": "920493",
+          "name": "并行科技",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 5935521.76,
+          "sell_total": 3627677.01,
+          "silent_days": 0
+        },
+        {
           "code": "601595",
           "name": "上海电影",
           "status": "active",
@@ -23431,7 +23909,7 @@
           "exit_date": null,
           "buy_total": 22439884.8,
           "sell_total": 0.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "000892",
@@ -23453,7 +23931,7 @@
           "exit_date": null,
           "buy_total": 4845210.0,
           "sell_total": 122998.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "300006",
@@ -23486,7 +23964,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 114323138.89,
           "sell_total": 219899.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "688661",
@@ -23497,7 +23975,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 11228603.49,
           "sell_total": 0.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "920157",
@@ -23508,7 +23986,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 45970152.97,
           "sell_total": 17521348.09,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "002463",
@@ -23519,7 +23997,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 112519145.61,
           "sell_total": 1628050.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "920296",
@@ -23541,7 +24019,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 1551732.8,
           "sell_total": 47406.58,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "920071",
@@ -23563,7 +24041,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 20940443.34,
           "sell_total": 655556.65,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "920021",
@@ -23596,7 +24074,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 2421044.05,
           "sell_total": 144845.16,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "118077",
@@ -23607,7 +24085,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 0.0,
           "sell_total": 2440470.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "920207",
@@ -23629,7 +24107,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 3203360.06,
           "sell_total": 126748.58,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "920006",
@@ -23651,7 +24129,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 34031835.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         }
       ]
     },
@@ -23802,7 +24280,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 0.0,
           "sell_total": 9382112.69,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "601091",
@@ -23813,7 +24291,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 8491013.37,
           "sell_total": 0.0,
-          "silent_days": 27
+          "silent_days": 28
         }
       ]
     },
@@ -23973,7 +24451,7 @@
           "exit_date": null,
           "buy_total": 7924715.0,
           "sell_total": 39940.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "301313",
@@ -24006,7 +24484,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 0.0,
           "sell_total": 106367.6,
-          "silent_days": 19
+          "silent_days": 20
         }
       ]
     },
@@ -24033,14 +24511,33 @@
         }
       ],
       "stats": {
-        "active_days": 7,
-        "records": 12,
+        "active_days": 8,
+        "records": 13,
         "stocks": 7,
-        "buy_total": 238660999.82,
-        "sell_total": 229556497.57,
-        "net_total": 9104502.25
+        "buy_total": 239080411.82,
+        "sell_total": 262067136.95,
+        "net_total": -22986725.13
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "002148",
+          "name": "北纬科技",
+          "reasons": [
+            "日振幅值达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 419412.0,
+          "sell": 32510639.38,
+          "close": 10.66,
+          "pct_chg": -5.6637,
+          "board": "电子信息",
+          "seat_hits": [
+            "中国银河证券大连黄河路(exact)"
+          ],
+          "confidence": "high",
+          "net": -32091227.38
+        },
         {
           "date": "2026-11-26",
           "code": "600280",
@@ -24348,6 +24845,17 @@
       ],
       "positions": [
         {
+          "code": "002148",
+          "name": "北纬科技",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 87884903.28,
+          "sell_total": 136161412.67,
+          "silent_days": 0
+        },
+        {
           "code": "002122",
           "name": "汇洲智能",
           "status": "active",
@@ -24356,7 +24864,7 @@
           "exit_date": null,
           "buy_total": 55589930.0,
           "sell_total": 49520117.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "603307",
@@ -24367,7 +24875,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 882366.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "000819",
@@ -24389,7 +24897,7 @@
           "exit_date": null,
           "buy_total": 57399808.54,
           "sell_total": 0.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "600280",
@@ -24400,18 +24908,7 @@
           "exit_date": null,
           "buy_total": 18493572.0,
           "sell_total": 0.0,
-          "silent_days": 1
-        },
-        {
-          "code": "002148",
-          "name": "北纬科技",
-          "status": "exited_confirmed",
-          "exit_type": "sell_cover",
-          "last_seen": "2026-11-24",
-          "exit_date": "2026-11-24",
-          "buy_total": 87465491.28,
-          "sell_total": 103650773.29,
-          "silent_days": 0
+          "silent_days": 2
         },
         {
           "code": "688592",
@@ -24422,7 +24919,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 0.0,
           "sell_total": 2944392.6,
-          "silent_days": 29
+          "silent_days": 30
         }
       ]
     },
@@ -24449,14 +24946,52 @@
         }
       ],
       "stats": {
-        "active_days": 6,
-        "records": 6,
-        "stocks": 5,
-        "buy_total": 9057435.42,
-        "sell_total": 23149500.81,
-        "net_total": -14092065.39
+        "active_days": 7,
+        "records": 8,
+        "stocks": 6,
+        "buy_total": 11158213.96,
+        "sell_total": 227162295.29,
+        "net_total": -216004081.33
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "300502",
+          "name": "新易盛",
+          "reasons": [
+            "日涨幅达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 1458323.2,
+          "sell": 199561315.54,
+          "close": 226.84,
+          "pct_chg": 20.0021,
+          "board": null,
+          "seat_hits": [
+            "华泰证券天津东丽开发区二纬路(exact)"
+          ],
+          "confidence": "medium",
+          "net": -198102992.34
+        },
+        {
+          "date": "2026-11-27",
+          "code": "920067",
+          "name": "华晟智能",
+          "reasons": [
+            "当日换手率达到20%的前5只股票"
+          ],
+          "is_multi_day": false,
+          "buy": 642455.34,
+          "sell": 4451478.94,
+          "close": 28.56,
+          "pct_chg": 10.0578,
+          "board": "次新股",
+          "seat_hits": [
+            "华泰证券天津东丽开发区二纬路(exact)"
+          ],
+          "confidence": "medium",
+          "net": -3809023.6
+        },
         {
           "date": "2026-11-26",
           "code": "920067",
@@ -24574,14 +25109,25 @@
       ],
       "positions": [
         {
+          "code": "300502",
+          "name": "新易盛",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 1458323.2,
+          "sell_total": 199561315.54,
+          "silent_days": 0
+        },
+        {
           "code": "920067",
           "name": "华晟智能",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 4381570.38,
-          "sell_total": 2311952.85,
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 5024025.72,
+          "sell_total": 6763431.79,
           "silent_days": 0
         },
         {
@@ -24615,7 +25161,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 0.0,
           "sell_total": 286000.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "301159",
@@ -24647,14 +25193,33 @@
         }
       ],
       "stats": {
-        "active_days": 24,
-        "records": 33,
+        "active_days": 25,
+        "records": 34,
         "stocks": 26,
-        "buy_total": 723156112.2,
-        "sell_total": 583998914.28,
-        "net_total": 139157197.92
+        "buy_total": 724457347.2,
+        "sell_total": 598382351.42,
+        "net_total": 126074995.78
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "002548",
+          "name": "金新农",
+          "reasons": [
+            "日跌幅偏离值达到7%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 1301235.0,
+          "sell": 14383437.14,
+          "close": 4.9,
+          "pct_chg": -8.0675,
+          "board": "农林牧渔",
+          "seat_hits": [
+            "国盛证券宁波桑田路(exact)"
+          ],
+          "confidence": "high",
+          "net": -13082202.14
+        },
         {
           "date": "2026-11-26",
           "code": "003038",
@@ -25458,12 +26023,12 @@
         {
           "code": "002548",
           "name": "金新农",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 15263049.0,
-          "sell_total": 3011864.89,
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 16564284.0,
+          "sell_total": 17395302.03,
           "silent_days": 0
         },
         {
@@ -25491,13 +26056,13 @@
         {
           "code": "600261",
           "name": "阳光照明",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_confirmed",
+          "exit_type": "heavy_sell",
           "last_seen": "2026-11-25",
-          "exit_date": null,
+          "exit_date": "2026-11-25",
           "buy_total": 0.0,
           "sell_total": 16378520.98,
-          "silent_days": 1
+          "silent_days": 0
         },
         {
           "code": "003038",
@@ -25524,13 +26089,13 @@
         {
           "code": "002242",
           "name": "九阳股份",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 63837438.49,
           "sell_total": 60818496.09,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "000678",
@@ -25552,7 +26117,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 12622521.14,
           "sell_total": 179121.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "600467",
@@ -25585,7 +26150,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 39778624.08,
           "sell_total": 579093.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "600371",
@@ -25607,7 +26172,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 34558403.67,
           "sell_total": 1664132.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "123290",
@@ -25640,7 +26205,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 5790738.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "001216",
@@ -25662,7 +26227,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 20954790.76,
           "sell_total": 0.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "002076",
@@ -25673,7 +26238,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 31009291.0,
           "sell_total": 1641342.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "601091",
@@ -25684,7 +26249,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 108279966.5,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "600178",
@@ -25695,7 +26260,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 30631792.24,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "300006",
@@ -25728,7 +26293,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 61985272.6,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "001330",
@@ -26031,7 +26596,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 35891568.0,
           "sell_total": 0.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "601091",
@@ -26053,7 +26618,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 4274556.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "600828",
@@ -26064,7 +26629,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 4245606.0,
           "sell_total": 0.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "002134",
@@ -26209,7 +26774,7 @@
           "exit_date": null,
           "buy_total": 16535504.0,
           "sell_total": 0.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "301209",
@@ -26329,7 +26894,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 10234210.0,
           "sell_total": 0.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "603706",
@@ -26340,7 +26905,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 10688097.0,
           "sell_total": 0.0,
-          "silent_days": 11
+          "silent_days": 12
         }
       ]
     },
@@ -26417,7 +26982,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 5530000.0,
           "sell_total": 0.0,
-          "silent_days": 20
+          "silent_days": 21
         }
       ]
     },
@@ -27409,7 +27974,7 @@
           "exit_date": null,
           "buy_total": 37201256.0,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "002187",
@@ -27431,7 +27996,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 595344773.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "002343",
@@ -27453,7 +28018,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 28938864.0,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002432",
@@ -27464,7 +28029,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 109887336.0,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002636",
@@ -27475,7 +28040,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 109885545.0,
           "sell_total": 108256000.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002747",
@@ -27486,7 +28051,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 49949636.0,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002384",
@@ -27497,7 +28062,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 114879042.0,
           "sell_total": 0.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "002149",
@@ -27508,7 +28073,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 40583165.55,
           "sell_total": 0.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "601188",
@@ -27519,7 +28084,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 37479750.0,
           "sell_total": 0.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "301080",
@@ -27530,7 +28095,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 49941692.0,
           "sell_total": 0.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "002724",
@@ -27552,7 +28117,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 522172854.07,
           "sell_total": 519799404.11,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "002076",
@@ -27563,7 +28128,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 73008540.0,
           "sell_total": 51678800.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "003029",
@@ -27574,7 +28139,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 31995000.0,
           "sell_total": 2203.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "301486",
@@ -27585,7 +28150,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 64461000.0,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "301666",
@@ -27596,7 +28161,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 109886595.0,
           "sell_total": 0.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "002242",
@@ -27607,7 +28172,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 65775097.33,
           "sell_total": 0.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "000887",
@@ -27618,7 +28183,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 39512125.66,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "000530",
@@ -27640,7 +28205,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 30907200.0,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "605577",
@@ -27684,14 +28249,52 @@
         }
       ],
       "stats": {
-        "active_days": 31,
-        "records": 104,
-        "stocks": 53,
-        "buy_total": 3793142940.36,
-        "sell_total": 2241540289.82,
-        "net_total": 1551602650.54
+        "active_days": 32,
+        "records": 106,
+        "stocks": 54,
+        "buy_total": 3843111769.38,
+        "sell_total": 2474334070.32,
+        "net_total": 1368777699.06
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "000530",
+          "name": "冰山冷热",
+          "reasons": [
+            "日换手率达到20%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 49922521.02,
+          "sell": 190779926.62,
+          "close": 15.45,
+          "pct_chg": -4.4527,
+          "board": "机械行业",
+          "seat_hits": [
+            "国泰海通证券武汉紫阳东路(exact)"
+          ],
+          "confidence": "high",
+          "net": -140857405.6
+        },
+        {
+          "date": "2026-11-27",
+          "code": "300324",
+          "name": "旋极信息",
+          "reasons": [
+            "日涨幅达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 46308.0,
+          "sell": 42013853.88,
+          "close": 6.05,
+          "pct_chg": 20.0397,
+          "board": "电子信息",
+          "seat_hits": [
+            "国泰海通证券湛江万豪世家(exact)"
+          ],
+          "confidence": "low",
+          "net": -41967545.88
+        },
         {
           "date": "2026-11-26",
           "code": "002261",
@@ -30136,6 +30739,28 @@
       ],
       "positions": [
         {
+          "code": "000530",
+          "name": "冰山冷热",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 537298620.84,
+          "sell_total": 545836156.66,
+          "silent_days": 0
+        },
+        {
+          "code": "300324",
+          "name": "旋极信息",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 46308.0,
+          "sell_total": 42013853.88,
+          "silent_days": 0
+        },
+        {
           "code": "002261",
           "name": "拓维信息",
           "status": "active",
@@ -30144,7 +30769,7 @@
           "exit_date": null,
           "buy_total": 60062751.0,
           "sell_total": 86471.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "600467",
@@ -30166,7 +30791,7 @@
           "exit_date": null,
           "buy_total": 69221728.06,
           "sell_total": 0.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "600327",
@@ -30177,18 +30802,18 @@
           "exit_date": null,
           "buy_total": 75915724.4,
           "sell_total": 56902798.38,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "601188",
           "name": "龙江交通",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_probable",
+          "exit_type": "silent",
           "last_seen": "2026-11-23",
-          "exit_date": null,
+          "exit_date": "2026-11-27",
           "buy_total": 148180028.25,
           "sell_total": 23913552.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "002579",
@@ -30200,17 +30825,6 @@
           "buy_total": 30662415.0,
           "sell_total": 33041493.0,
           "silent_days": 0
-        },
-        {
-          "code": "000530",
-          "name": "冰山冷热",
-          "status": "exited_probable",
-          "exit_type": "silent",
-          "last_seen": "2026-11-20",
-          "exit_date": "2026-11-26",
-          "buy_total": 487376099.82,
-          "sell_total": 355056230.04,
-          "silent_days": 4
         },
         {
           "code": "002685",
@@ -30232,7 +30846,7 @@
           "exit_date": null,
           "buy_total": 116710275.6,
           "sell_total": 63480824.16,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "600410",
@@ -30254,7 +30868,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 65534131.0,
           "sell_total": 0.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "000521",
@@ -30276,7 +30890,7 @@
           "exit_date": null,
           "buy_total": 38981455.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "601929",
@@ -30331,7 +30945,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 90059106.0,
           "sell_total": 55141938.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "002275",
@@ -30342,7 +30956,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 10102389.92,
           "sell_total": 48264.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "002639",
@@ -30397,7 +31011,7 @@
           "exit_date": "2026-11-18",
           "buy_total": 50150834.0,
           "sell_total": 27408.0,
-          "silent_days": 14
+          "silent_days": 15
         },
         {
           "code": "002131",
@@ -30408,7 +31022,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 149932807.0,
           "sell_total": 115391.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "000603",
@@ -30419,7 +31033,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 59004561.0,
           "sell_total": 54705.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "600721",
@@ -30452,7 +31066,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 99716077.06,
           "sell_total": 12755.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "603330",
@@ -30474,7 +31088,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 54949578.0,
           "sell_total": 25559.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "605179",
@@ -30496,7 +31110,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 91194613.0,
           "sell_total": 1403722.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002636",
@@ -30507,7 +31121,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 80054798.0,
           "sell_total": 570005.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "301079",
@@ -30529,7 +31143,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 50080926.0,
           "sell_total": 73569.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "920201",
@@ -30551,7 +31165,7 @@
           "exit_date": "2026-11-09",
           "buy_total": 197872370.2,
           "sell_total": 764936.0,
-          "silent_days": 21
+          "silent_days": 22
         },
         {
           "code": "001331",
@@ -30584,7 +31198,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 122318237.25,
           "sell_total": 39125.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "603186",
@@ -30606,7 +31220,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 29947056.0,
           "sell_total": 26650.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "301660",
@@ -30639,7 +31253,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 100295244.0,
           "sell_total": 1072720.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "002076",
@@ -30650,7 +31264,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 56526262.0,
           "sell_total": 29546820.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "600202",
@@ -30661,7 +31275,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 13969644.0,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "002242",
@@ -30672,7 +31286,7 @@
           "exit_date": "2026-10-30",
           "buy_total": 50104368.0,
           "sell_total": 377216.0,
-          "silent_days": 27
+          "silent_days": 28
         },
         {
           "code": "001216",
@@ -30683,7 +31297,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 23676148.37,
           "sell_total": 218114.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "920006",
@@ -30694,7 +31308,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 4750692.13,
           "sell_total": 3674670.49,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "600812",
@@ -30705,7 +31319,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 58379885.0,
           "sell_total": 0.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "603230",
@@ -30755,14 +31369,90 @@
         }
       ],
       "stats": {
-        "active_days": 10,
-        "records": 14,
-        "stocks": 12,
-        "buy_total": 864501902.58,
-        "sell_total": 1634179572.13,
-        "net_total": -769677669.55
+        "active_days": 11,
+        "records": 18,
+        "stocks": 15,
+        "buy_total": 933137703.18,
+        "sell_total": 1961342726.41,
+        "net_total": -1028205023.23
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "113677",
+          "name": "华懋转债",
+          "reasons": [
+            "非上市首日,当日收盘价涨幅达15%的前五只可转债"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 96382820.0,
+          "close": 185.696,
+          "pct_chg": 19.9997,
+          "board": null,
+          "seat_hits": [
+            "东方证券上海浦东新区银城中路(exact)"
+          ],
+          "confidence": "low",
+          "net": -96382820.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "118058",
+          "name": "微导转债",
+          "reasons": [
+            "非上市首日,当日收盘价涨幅达15%的前五只可转债"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 84356620.0,
+          "close": 222.742,
+          "pct_chg": 20.0002,
+          "board": null,
+          "seat_hits": [
+            "东方证券上海浦东新区银城中路(exact)"
+          ],
+          "confidence": "low",
+          "net": -84356620.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "118064",
+          "name": "联瑞转债",
+          "reasons": [
+            "非上市首日,当日收盘价涨幅达15%的前五只可转债"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 77737530.0,
+          "close": 229.265,
+          "pct_chg": 20.0001,
+          "board": null,
+          "seat_hits": [
+            "东方证券上海浦东新区银城中路(exact)"
+          ],
+          "confidence": "low",
+          "net": -77737530.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "123176",
+          "name": "精测转2",
+          "reasons": [
+            "日涨幅达到15%的前5只可转债"
+          ],
+          "is_multi_day": false,
+          "buy": 68635800.6,
+          "sell": 68686184.28,
+          "close": 214.56,
+          "pct_chg": 20.0,
+          "board": null,
+          "seat_hits": [
+            "东方证券上海浦东新区银城中路(exact)"
+          ],
+          "confidence": "low",
+          "net": -50383.68
+        },
         {
           "date": "2026-11-26",
           "code": "111024",
@@ -31108,6 +31798,50 @@
       ],
       "positions": [
         {
+          "code": "113677",
+          "name": "华懋转债",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 96382820.0,
+          "silent_days": 0
+        },
+        {
+          "code": "118058",
+          "name": "微导转债",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 84356620.0,
+          "silent_days": 0
+        },
+        {
+          "code": "118064",
+          "name": "联瑞转债",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 138235080.0,
+          "silent_days": 0
+        },
+        {
+          "code": "123176",
+          "name": "精测转2",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 68635800.6,
+          "sell_total": 68686184.28,
+          "silent_days": 0
+        },
+        {
           "code": "111024",
           "name": "澳弘转债",
           "status": "active",
@@ -31116,7 +31850,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 380358350.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "123270",
@@ -31138,7 +31872,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 82191030.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "123273",
@@ -31193,18 +31927,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 0.0,
           "sell_total": 145820110.0,
-          "silent_days": 9
-        },
-        {
-          "code": "118064",
-          "name": "联瑞转债",
-          "status": "exited_forced",
-          "exit_type": "forced",
-          "last_seen": "2026-11-13",
-          "exit_date": "2026-11-25",
-          "buy_total": 0.0,
-          "sell_total": 60497550.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "111012",
@@ -31226,7 +31949,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 4842000.0,
           "sell_total": 2700.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "688376",
@@ -31237,7 +31960,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 4030344.0,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         }
       ]
     },
@@ -31272,6 +31995,25 @@
         "net_total": 169980119.72
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "600410",
+          "name": "华胜天成",
+          "reasons": [
+            "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 164405249.4,
+          "sell": 0.0,
+          "close": 20.9,
+          "pct_chg": 10.0,
+          "board": "电子信息",
+          "seat_hits": [
+            "国泰海通证券北京知春路(exact)"
+          ],
+          "confidence": "high",
+          "net": 164405249.4
+        },
         {
           "date": "2026-11-26",
           "code": "600103",
@@ -32624,7 +33366,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 36261819.5,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "600715",
@@ -32635,7 +33377,7 @@
           "exit_date": null,
           "buy_total": 98128542.0,
           "sell_total": 92388904.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "600410",
@@ -32646,7 +33388,7 @@
           "exit_date": null,
           "buy_total": 95451614.81,
           "sell_total": 0.0,
-          "silent_days": 2
+          "silent_days": 3
         },
         {
           "code": "601929",
@@ -32657,7 +33399,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 55344263.0,
           "sell_total": 0.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "603330",
@@ -32668,7 +33410,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 125179562.0,
           "sell_total": 0.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "600261",
@@ -32723,7 +33465,7 @@
           "exit_date": "2026-11-16",
           "buy_total": 0.0,
           "sell_total": 56666671.2,
-          "silent_days": 16
+          "silent_days": 17
         },
         {
           "code": "000591",
@@ -32734,7 +33476,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 60264516.0,
           "sell_total": 1338173.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "601599",
@@ -32756,7 +33498,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 62095296.0,
           "sell_total": 1483252.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "300085",
@@ -32767,7 +33509,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 60923352.0,
           "sell_total": 910547.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "000915",
@@ -32778,7 +33520,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 10137804.6,
           "sell_total": 96909.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "000530",
@@ -32800,7 +33542,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 50636710.0,
           "sell_total": 264701.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "600611",
@@ -32811,7 +33553,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 0.0,
           "sell_total": 26543877.8,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002889",
@@ -32844,7 +33586,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 101570319.0,
           "sell_total": 489445.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "301660",
@@ -32899,7 +33641,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 61969078.0,
           "sell_total": 1237031.24,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "002815",
@@ -32910,7 +33652,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 149389769.0,
           "sell_total": 10672984.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "600721",
@@ -33006,14 +33748,147 @@
         }
       ],
       "stats": {
-        "active_days": 33,
-        "records": 136,
-        "stocks": 74,
-        "buy_total": 4114383898.01,
-        "sell_total": 3588950828.73,
-        "net_total": 525433069.28
+        "active_days": 34,
+        "records": 141,
+        "stocks": 77,
+        "buy_total": 4185594082.01,
+        "sell_total": 3849258444.22,
+        "net_total": 336335637.79
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "600156",
+          "name": "华升股份",
+          "reasons": [
+            "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 84209340.0,
+          "sell": 0.0,
+          "close": 10.51,
+          "pct_chg": 8.7992,
+          "board": "纺织行业",
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": 84209340.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "300324",
+          "name": "旋极信息",
+          "reasons": [
+            "日涨幅达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 330797.0,
+          "sell": 84067328.72,
+          "close": 6.05,
+          "pct_chg": 20.0397,
+          "board": "电子信息",
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -83736531.72
+        },
+        {
+          "date": "2026-11-27",
+          "code": "000678",
+          "name": "襄阳轴承",
+          "reasons": [
+            "日跌幅偏离值达到7%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 481733.0,
+          "sell": 72099088.71,
+          "close": 20.63,
+          "pct_chg": -6.0565,
+          "board": "机械行业",
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -71617355.71
+        },
+        {
+          "date": "2026-11-27",
+          "code": "002865",
+          "name": "钧达股份",
+          "reasons": [
+            "日振幅值达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 20572.0,
+          "sell": 70928230.06,
+          "close": 31.91,
+          "pct_chg": 8.2796,
+          "board": null,
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -70907658.06
+        },
+        {
+          "date": "2026-11-27",
+          "code": "300666",
+          "name": "江丰电子",
+          "reasons": [
+            "日涨幅达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 70377082.0,
+          "sell": 0.0,
+          "close": 209.03,
+          "pct_chg": 20.0011,
+          "board": null,
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": 70377082.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "603278",
+          "name": "大业股份",
+          "reasons": [
+            "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 33212968.0,
+          "close": 12.62,
+          "pct_chg": 5.3422,
+          "board": null,
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -33212968.0
+        },
+        {
+          "date": "2026-11-27",
+          "code": "300324",
+          "name": "旋极信息",
+          "reasons": [
+            "连续三个交易日内，涨幅偏离值累计达到30%的证券"
+          ],
+          "is_multi_day": true,
+          "buy": 71617540.0,
+          "sell": 84151507.72,
+          "close": 6.05,
+          "pct_chg": 20.0397,
+          "board": "电子信息",
+          "seat_hits": [
+            "国新证券北京分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -12533967.72
+        },
         {
           "date": "2026-11-26",
           "code": "600103",
@@ -36950,6 +37825,61 @@
       ],
       "positions": [
         {
+          "code": "300324",
+          "name": "旋极信息",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 144614200.0,
+          "sell_total": 84151507.72,
+          "silent_days": 0
+        },
+        {
+          "code": "000678",
+          "name": "襄阳轴承",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 72227920.0,
+          "sell_total": 215930210.39,
+          "silent_days": 0
+        },
+        {
+          "code": "002865",
+          "name": "钧达股份",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 20572.0,
+          "sell_total": 70928230.06,
+          "silent_days": 0
+        },
+        {
+          "code": "300666",
+          "name": "江丰电子",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 70377082.0,
+          "sell_total": 0.0,
+          "silent_days": 0
+        },
+        {
+          "code": "603278",
+          "name": "大业股份",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 33212968.0,
+          "silent_days": 0
+        },
+        {
           "code": "600103",
           "name": "青山纸业",
           "status": "exited_confirmed",
@@ -36958,28 +37888,6 @@
           "exit_date": "2026-11-26",
           "buy_total": 74102442.0,
           "sell_total": 79586188.0,
-          "silent_days": 0
-        },
-        {
-          "code": "300324",
-          "name": "旋极信息",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 144283403.0,
-          "sell_total": 84179.0,
-          "silent_days": 0
-        },
-        {
-          "code": "000678",
-          "name": "襄阳轴承",
-          "status": "exited_confirmed",
-          "exit_type": "sell_cover",
-          "last_seen": "2026-11-26",
-          "exit_date": "2026-11-26",
-          "buy_total": 71746187.0,
-          "sell_total": 143831121.68,
           "silent_days": 0
         },
         {
@@ -37002,7 +37910,7 @@
           "exit_date": null,
           "buy_total": 74097206.0,
           "sell_total": 683200.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "301575",
@@ -37024,7 +37932,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 8183080.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "301413",
@@ -37084,13 +37992,13 @@
         {
           "code": "601188",
           "name": "龙江交通",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_probable",
+          "exit_type": "silent",
           "last_seen": "2026-11-23",
-          "exit_date": null,
+          "exit_date": "2026-11-27",
           "buy_total": 100472841.0,
           "sell_total": 75308637.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "002579",
@@ -37123,7 +38031,7 @@
           "exit_date": null,
           "buy_total": 55611683.0,
           "sell_total": 27111091.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "002086",
@@ -37145,7 +38053,7 @@
           "exit_date": null,
           "buy_total": 41637371.0,
           "sell_total": 0.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "002242",
@@ -37156,7 +38064,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 253658451.0,
           "sell_total": 89927383.73,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "600410",
@@ -37178,7 +38086,7 @@
           "exit_date": null,
           "buy_total": 76790400.0,
           "sell_total": 24736636.98,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "600202",
@@ -37189,7 +38097,7 @@
           "exit_date": null,
           "buy_total": 16107465.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "000533",
@@ -37205,13 +38113,13 @@
         {
           "code": "600206",
           "name": "有研新材",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": null,
+          "exit_date": "2026-11-27",
           "buy_total": 77089947.0,
           "sell_total": 0.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "601929",
@@ -37238,13 +38146,13 @@
         {
           "code": "002187",
           "name": "广百股份",
-          "status": "exited_probable",
-          "exit_type": "silent",
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": "2026-11-23",
+          "exit_date": "2026-11-27",
           "buy_total": 56140465.0,
           "sell_total": 15600.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "002520",
@@ -37255,7 +38163,7 @@
           "exit_date": "2026-11-25",
           "buy_total": 77438130.0,
           "sell_total": 14360.0,
-          "silent_days": 9
+          "silent_days": 10
         },
         {
           "code": "600802",
@@ -37299,7 +38207,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 61406066.0,
           "sell_total": 24353615.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "002343",
@@ -37321,7 +38229,7 @@
           "exit_date": "2026-11-23",
           "buy_total": 92673180.0,
           "sell_total": 45407978.0,
-          "silent_days": 11
+          "silent_days": 12
         },
         {
           "code": "603381",
@@ -37365,7 +38273,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 38185750.0,
           "sell_total": 0.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "002712",
@@ -37376,7 +38284,7 @@
           "exit_date": "2026-11-19",
           "buy_total": 25304690.6,
           "sell_total": 1761.0,
-          "silent_days": 13
+          "silent_days": 14
         },
         {
           "code": "300071",
@@ -37387,7 +38295,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 59508540.0,
           "sell_total": 0.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "000995",
@@ -37398,7 +38306,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 22708225.0,
           "sell_total": 11916.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "300426",
@@ -37409,7 +38317,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 50380599.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "000417",
@@ -37431,7 +38339,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 8962008.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "600715",
@@ -37442,7 +38350,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 148293291.0,
           "sell_total": 77322476.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002929",
@@ -37453,7 +38361,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 78079146.0,
           "sell_total": 0.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002181",
@@ -37464,7 +38372,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 76288412.0,
           "sell_total": 62475100.15,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "603131",
@@ -37475,7 +38383,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 0.0,
           "sell_total": 32623195.46,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "003032",
@@ -37497,7 +38405,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 130726438.0,
           "sell_total": 44067.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "002708",
@@ -37530,7 +38438,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 12591062.1,
           "sell_total": 3956264.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "301660",
@@ -37552,7 +38460,7 @@
           "exit_date": "2026-11-04",
           "buy_total": 82177315.0,
           "sell_total": 0.0,
-          "silent_days": 24
+          "silent_days": 25
         },
         {
           "code": "600293",
@@ -37563,7 +38471,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 10350693.0,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "300006",
@@ -37574,7 +38482,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 84093858.0,
           "sell_total": 1913706.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "003029",
@@ -37607,7 +38515,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 8647356.0,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "301102",
@@ -37618,7 +38526,7 @@
           "exit_date": "2026-11-02",
           "buy_total": 8647246.4,
           "sell_total": 0.0,
-          "silent_days": 26
+          "silent_days": 27
         },
         {
           "code": "000993",
@@ -37640,7 +38548,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 84166995.0,
           "sell_total": 93093.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "600721",
@@ -37662,7 +38570,7 @@
           "exit_date": "2026-10-28",
           "buy_total": 8679000.0,
           "sell_total": 0.0,
-          "silent_days": 29
+          "silent_days": 30
         },
         {
           "code": "603533",
@@ -37706,7 +38614,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 33748731.0,
           "sell_total": 12312.0,
-          "silent_days": 30
+          "silent_days": 31
         },
         {
           "code": "000601",
@@ -37717,7 +38625,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 85712223.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "600252",
@@ -37728,7 +38636,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 85703344.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "300107",
@@ -37761,7 +38669,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 48371960.0,
           "sell_total": 0.0,
-          "silent_days": 32
+          "silent_days": 33
         }
       ]
     },
@@ -37782,14 +38690,71 @@
         }
       ],
       "stats": {
-        "active_days": 10,
-        "records": 35,
-        "stocks": 29,
+        "active_days": 11,
+        "records": 38,
+        "stocks": 30,
         "buy_total": 1004380939.03,
-        "sell_total": 465472032.61,
-        "net_total": 538908906.42
+        "sell_total": 634257829.33,
+        "net_total": 370123109.7
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "600127",
+          "name": "金健米业",
+          "reasons": [
+            "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 69860388.7,
+          "close": 9.14,
+          "pct_chg": -2.8693,
+          "board": "农林牧渔",
+          "seat_hits": [
+            "开源证券西安太华路(exact)"
+          ],
+          "confidence": "medium",
+          "net": -69860388.7
+        },
+        {
+          "date": "2026-11-27",
+          "code": "605577",
+          "name": "龙版传媒",
+          "reasons": [
+            "有价格涨跌幅限制的日价格振幅达到15%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 68807173.86,
+          "close": 20.21,
+          "pct_chg": -1.8456,
+          "board": null,
+          "seat_hits": [
+            "开源证券西安太华路(exact)"
+          ],
+          "confidence": "medium",
+          "net": -68807173.86
+        },
+        {
+          "date": "2026-11-27",
+          "code": "600467",
+          "name": "好当家",
+          "reasons": [
+            "有价格涨跌幅限制的日价格振幅达到15%的前五只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 30118234.16,
+          "close": 3.8,
+          "pct_chg": -4.0404,
+          "board": "农林牧渔",
+          "seat_hits": [
+            "开源证券西安太华路(exact)"
+          ],
+          "confidence": "medium",
+          "net": -30118234.16
+        },
         {
           "date": "2026-11-26",
           "code": "600103",
@@ -38819,6 +39784,39 @@
       ],
       "positions": [
         {
+          "code": "600127",
+          "name": "金健米业",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 75649813.0,
+          "sell_total": 69860388.7,
+          "silent_days": 0
+        },
+        {
+          "code": "605577",
+          "name": "龙版传媒",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 68807173.86,
+          "silent_days": 0
+        },
+        {
+          "code": "600467",
+          "name": "好当家",
+          "status": "exited_confirmed",
+          "exit_type": "sell_cover",
+          "last_seen": "2026-11-27",
+          "exit_date": "2026-11-27",
+          "buy_total": 62899650.0,
+          "sell_total": 64649977.43,
+          "silent_days": 0
+        },
+        {
           "code": "600103",
           "name": "青山纸业",
           "status": "active",
@@ -38827,29 +39825,7 @@
           "exit_date": null,
           "buy_total": 78504649.2,
           "sell_total": 0.0,
-          "silent_days": 0
-        },
-        {
-          "code": "600127",
-          "name": "金健米业",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 75649813.0,
-          "sell_total": 0.0,
-          "silent_days": 0
-        },
-        {
-          "code": "600467",
-          "name": "好当家",
-          "status": "active",
-          "exit_type": null,
-          "last_seen": "2026-11-26",
-          "exit_date": null,
-          "buy_total": 62899650.0,
-          "sell_total": 34531743.27,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "600963",
@@ -38860,7 +39836,7 @@
           "exit_date": null,
           "buy_total": 29930082.95,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "600227",
@@ -38871,7 +39847,7 @@
           "exit_date": null,
           "buy_total": 27306111.0,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "603166",
@@ -38882,7 +39858,7 @@
           "exit_date": null,
           "buy_total": 11228526.0,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "603725",
@@ -38904,7 +39880,7 @@
           "exit_date": null,
           "buy_total": 19372272.0,
           "sell_total": 0.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "603030",
@@ -38915,18 +39891,18 @@
           "exit_date": null,
           "buy_total": 20043631.0,
           "sell_total": 0.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "600814",
           "name": "杭州解百",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_probable",
+          "exit_type": "silent",
           "last_seen": "2026-11-23",
-          "exit_date": null,
+          "exit_date": "2026-11-27",
           "buy_total": 13005402.9,
           "sell_total": 0.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "600360",
@@ -38937,7 +39913,7 @@
           "exit_date": null,
           "buy_total": 62728239.55,
           "sell_total": 0.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "603559",
@@ -38948,7 +39924,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 9269469.0,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "600410",
@@ -38970,7 +39946,7 @@
           "exit_date": null,
           "buy_total": 73571449.0,
           "sell_total": 0.0,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "600619",
@@ -38992,7 +39968,7 @@
           "exit_date": null,
           "buy_total": 0.0,
           "sell_total": 9761455.36,
-          "silent_days": 5
+          "silent_days": 6
         },
         {
           "code": "600839",
@@ -39003,7 +39979,7 @@
           "exit_date": null,
           "buy_total": 72644928.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "600408",
@@ -39014,7 +39990,7 @@
           "exit_date": null,
           "buy_total": 48774516.48,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "600162",
@@ -39025,7 +40001,7 @@
           "exit_date": null,
           "buy_total": 31276907.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "688757",
@@ -39036,18 +40012,18 @@
           "exit_date": null,
           "buy_total": 28841349.12,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "600206",
           "name": "有研新材",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_forced",
+          "exit_type": "forced",
           "last_seen": "2026-11-17",
-          "exit_date": null,
+          "exit_date": "2026-11-27",
           "buy_total": 106847378.37,
           "sell_total": 0.0,
-          "silent_days": 7
+          "silent_days": 8
         },
         {
           "code": "603118",
@@ -39058,7 +40034,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 63223920.86,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "603687",
@@ -39069,7 +40045,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 0.0,
           "sell_total": 30604126.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "600386",
@@ -39080,7 +40056,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 15892458.08,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "600802",
@@ -39124,7 +40100,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 71103116.0,
           "sell_total": 0.0,
-          "silent_days": 10
+          "silent_days": 11
         },
         {
           "code": "603135",
@@ -39135,7 +40111,7 @@
           "exit_date": "2026-11-24",
           "buy_total": 0.0,
           "sell_total": 54255591.47,
-          "silent_days": 10
+          "silent_days": 11
         }
       ]
     },
@@ -39903,7 +40879,7 @@
           "exit_date": null,
           "buy_total": 114802091.6,
           "sell_total": 0.0,
-          "silent_days": 0
+          "silent_days": 1
         },
         {
           "code": "002242",
@@ -39914,7 +40890,7 @@
           "exit_date": null,
           "buy_total": 124181937.0,
           "sell_total": 157412.0,
-          "silent_days": 1
+          "silent_days": 2
         },
         {
           "code": "002086",
@@ -39936,7 +40912,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 16886136.0,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "600327",
@@ -39947,7 +40923,7 @@
           "exit_date": "2026-11-13",
           "buy_total": 4359570.0,
           "sell_total": 0.0,
-          "silent_days": 17
+          "silent_days": 18
         },
         {
           "code": "002929",
@@ -39958,7 +40934,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 75844297.0,
           "sell_total": 70760.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "002708",
@@ -39991,7 +40967,7 @@
           "exit_date": "2026-11-10",
           "buy_total": 6857076.0,
           "sell_total": 0.0,
-          "silent_days": 20
+          "silent_days": 21
         },
         {
           "code": "001331",
@@ -40002,7 +40978,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 17893876.0,
           "sell_total": 0.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "002354",
@@ -40035,7 +41011,7 @@
           "exit_date": "2026-11-05",
           "buy_total": 18545820.0,
           "sell_total": 0.0,
-          "silent_days": 23
+          "silent_days": 24
         },
         {
           "code": "001216",
@@ -40101,7 +41077,7 @@
           "exit_date": "2026-10-27",
           "buy_total": 20031222.0,
           "sell_total": 36421.0,
-          "silent_days": 30
+          "silent_days": 31
         }
       ]
     },
@@ -40120,14 +41096,33 @@
         }
       ],
       "stats": {
-        "active_days": 20,
-        "records": 29,
-        "stocks": 19,
+        "active_days": 21,
+        "records": 30,
+        "stocks": 20,
         "buy_total": 376452811.43,
-        "sell_total": 322770482.5,
-        "net_total": 53682328.93
+        "sell_total": 349944443.5,
+        "net_total": 26508367.93
       },
       "records": [
+        {
+          "date": "2026-11-27",
+          "code": "002865",
+          "name": "钧达股份",
+          "reasons": [
+            "日振幅值达到15%的前5只证券"
+          ],
+          "is_multi_day": false,
+          "buy": 0.0,
+          "sell": 27173961.0,
+          "close": 31.91,
+          "pct_chg": 8.2796,
+          "board": null,
+          "seat_hits": [
+            "东亚前海证券上海分公司(exact)"
+          ],
+          "confidence": "medium",
+          "net": -27173961.0
+        },
         {
           "date": "2026-11-20",
           "code": "600410",
@@ -40853,6 +41848,17 @@
       ],
       "positions": [
         {
+          "code": "002865",
+          "name": "钧达股份",
+          "status": "active",
+          "exit_type": null,
+          "last_seen": "2026-11-27",
+          "exit_date": null,
+          "buy_total": 0.0,
+          "sell_total": 27173961.0,
+          "silent_days": 0
+        },
+        {
           "code": "600410",
           "name": "华胜天成",
           "status": "exited_confirmed",
@@ -40872,7 +41878,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 35419174.7,
           "sell_total": 15629370.4,
-          "silent_days": 4
+          "silent_days": 5
         },
         {
           "code": "301513",
@@ -40916,7 +41922,7 @@
           "exit_date": "2026-11-17",
           "buy_total": 18530945.0,
           "sell_total": 17484982.0,
-          "silent_days": 15
+          "silent_days": 16
         },
         {
           "code": "000678",
@@ -40938,7 +41944,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 11393547.0,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "688066",
@@ -40949,7 +41955,7 @@
           "exit_date": "2026-11-11",
           "buy_total": 4952671.33,
           "sell_total": 0.0,
-          "silent_days": 19
+          "silent_days": 20
         },
         {
           "code": "301314",
@@ -40960,7 +41966,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 14882580.8,
           "sell_total": 0.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "601091",
@@ -40982,7 +41988,7 @@
           "exit_date": "2026-11-03",
           "buy_total": 5092451.0,
           "sell_total": 0.0,
-          "silent_days": 25
+          "silent_days": 26
         },
         {
           "code": "002929",
@@ -41004,7 +42010,7 @@
           "exit_date": "2026-10-29",
           "buy_total": 11986434.0,
           "sell_total": 0.0,
-          "silent_days": 28
+          "silent_days": 29
         },
         {
           "code": "603968",
@@ -41037,7 +42043,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 9087177.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "603661",
@@ -41048,7 +42054,7 @@
           "exit_date": "2026-10-26",
           "buy_total": 3172287.0,
           "sell_total": 0.0,
-          "silent_days": 31
+          "silent_days": 32
         },
         {
           "code": "920779",
@@ -41059,7 +42065,7 @@
           "exit_date": "2026-10-23",
           "buy_total": 2531279.33,
           "sell_total": 306805.71,
-          "silent_days": 32
+          "silent_days": 33
         }
       ]
     },
@@ -41294,10 +42300,10 @@
         {
           "code": "920067",
           "name": "华晟智能",
-          "status": "active",
-          "exit_type": null,
+          "status": "exited_confirmed",
+          "exit_type": "heavy_sell",
           "last_seen": "2026-11-26",
-          "exit_date": null,
+          "exit_date": "2026-11-26",
           "buy_total": 0.0,
           "sell_total": 2747154.04,
           "silent_days": 0
@@ -41311,7 +42317,7 @@
           "exit_date": null,
           "buy_total": 2002644.0,
           "sell_total": 0.0,
-          "silent_days": 3
+          "silent_days": 4
         },
         {
           "code": "600802",
@@ -41322,7 +42328,7 @@
           "exit_date": null,
           "buy_total": 7887028.0,
           "sell_total": 0.0,
-          "silent_days": 6
+          "silent_days": 7
         },
         {
           "code": "118078",
@@ -41333,7 +42339,7 @@
           "exit_date": "2026-11-26",
           "buy_total": 4778330.0,
           "sell_total": 0.0,
-          "silent_days": 8
+          "silent_days": 9
         },
         {
           "code": "002827",
@@ -41344,7 +42350,7 @@
           "exit_date": "2026-11-20",
           "buy_total": 34633328.0,
           "sell_total": 4444063.0,
-          "silent_days": 12
+          "silent_days": 13
         },
         {
           "code": "002862",
@@ -41355,7 +42361,7 @@
           "exit_date": "2026-11-12",
           "buy_total": 9066448.0,
           "sell_total": 359938.0,
-          "silent_days": 18
+          "silent_days": 19
         },
         {
           "code": "000729",
@@ -41366,7 +42372,7 @@
           "exit_date": "2026-11-06",
           "buy_total": 14665889.0,
           "sell_total": 222786.0,
-          "silent_days": 22
+          "silent_days": 23
         },
         {
           "code": "920157",
@@ -56723,6 +57729,411 @@
         "board": null,
         "confidence": "low"
       }
+    ],
+    "2026-11-27": [
+      {
+        "trader": "六一中路",
+        "trader_id": "liuyi-zhonglu",
+        "tier": "极活跃",
+        "code": "300502",
+        "name": "新易盛",
+        "buy": 1458323.2,
+        "sell": 199561315.54,
+        "net": -198102992.34,
+        "pct_chg": 20.0021,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "章盟主",
+        "trader_id": "zhang-mengzhu",
+        "tier": "殿堂级",
+        "code": "600103",
+        "name": "青山纸业",
+        "buy": 0.0,
+        "sell": 193438413.18,
+        "net": -193438413.18,
+        "pct_chg": -2.1687,
+        "board": "造纸行业",
+        "confidence": "high"
+      },
+      {
+        "trader": "紫阳东路",
+        "trader_id": "ziyang-donglu",
+        "tier": "新生代",
+        "code": "000530",
+        "name": "冰山冷热",
+        "buy": 49922521.02,
+        "sell": 190779926.62,
+        "net": -140857405.6,
+        "pct_chg": -4.4527,
+        "board": "机械行业",
+        "confidence": "high"
+      },
+      {
+        "trader": "呼家楼",
+        "trader_id": "hu-jialou",
+        "tier": "极活跃",
+        "code": "300502",
+        "name": "新易盛",
+        "buy": 345788902.7,
+        "sell": 206474076.34,
+        "net": 139314826.36,
+        "pct_chg": 20.0021,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "消闲派",
+        "trader_id": "xiaoxian-pai",
+        "tier": "新生代",
+        "code": "113677",
+        "name": "华懋转债",
+        "buy": 0.0,
+        "sell": 96382820.0,
+        "net": -96382820.0,
+        "pct_chg": 19.9997,
+        "board": null,
+        "confidence": "low"
+      },
+      {
+        "trader": "章盟主",
+        "trader_id": "zhang-mengzhu",
+        "tier": "殿堂级",
+        "code": "600127",
+        "name": "金健米业",
+        "buy": 0.0,
+        "sell": 88041236.64,
+        "net": -88041236.64,
+        "pct_chg": -2.8693,
+        "board": "农林牧渔",
+        "confidence": "high"
+      },
+      {
+        "trader": "消闲派",
+        "trader_id": "xiaoxian-pai",
+        "tier": "新生代",
+        "code": "118058",
+        "name": "微导转债",
+        "buy": 0.0,
+        "sell": 84356620.0,
+        "net": -84356620.0,
+        "pct_chg": 20.0002,
+        "board": null,
+        "confidence": "low"
+      },
+      {
+        "trader": "国新系",
+        "trader_id": "guoxin-xi",
+        "tier": "新生代",
+        "code": "300324",
+        "name": "旋极信息",
+        "buy": 330797.0,
+        "sell": 84067328.72,
+        "net": -83736531.72,
+        "pct_chg": 20.0397,
+        "board": "电子信息",
+        "confidence": "medium"
+      },
+      {
+        "trader": "消闲派",
+        "trader_id": "xiaoxian-pai",
+        "tier": "新生代",
+        "code": "118064",
+        "name": "联瑞转债",
+        "buy": 0.0,
+        "sell": 77737530.0,
+        "net": -77737530.0,
+        "pct_chg": 20.0001,
+        "board": null,
+        "confidence": "low"
+      },
+      {
+        "trader": "国新系",
+        "trader_id": "guoxin-xi",
+        "tier": "新生代",
+        "code": "000678",
+        "name": "襄阳轴承",
+        "buy": 481733.0,
+        "sell": 72099088.71,
+        "net": -71617355.71,
+        "pct_chg": -6.0565,
+        "board": "机械行业",
+        "confidence": "medium"
+      },
+      {
+        "trader": "国新系",
+        "trader_id": "guoxin-xi",
+        "tier": "新生代",
+        "code": "002865",
+        "name": "钧达股份",
+        "buy": 20572.0,
+        "sell": 70928230.06,
+        "net": -70907658.06,
+        "pct_chg": 8.2796,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "国新系",
+        "trader_id": "guoxin-xi",
+        "tier": "新生代",
+        "code": "300666",
+        "name": "江丰电子",
+        "buy": 70377082.0,
+        "sell": 0.0,
+        "net": 70377082.0,
+        "pct_chg": 20.0011,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "开源西安太华路",
+        "trader_id": "kaiyuan-taihualu",
+        "tier": "新生代",
+        "code": "600127",
+        "name": "金健米业",
+        "buy": 0.0,
+        "sell": 69860388.7,
+        "net": -69860388.7,
+        "pct_chg": -2.8693,
+        "board": "农林牧渔",
+        "confidence": "medium"
+      },
+      {
+        "trader": "开源西安太华路",
+        "trader_id": "kaiyuan-taihualu",
+        "tier": "新生代",
+        "code": "605577",
+        "name": "龙版传媒",
+        "buy": 0.0,
+        "sell": 68807173.86,
+        "net": -68807173.86,
+        "pct_chg": -1.8456,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "章盟主",
+        "trader_id": "zhang-mengzhu",
+        "tier": "殿堂级",
+        "code": "000678",
+        "name": "襄阳轴承",
+        "buy": 728172.0,
+        "sell": 61507186.32,
+        "net": -60779014.32,
+        "pct_chg": -6.0565,
+        "board": "机械行业",
+        "confidence": "high"
+      },
+      {
+        "trader": "紫阳东路",
+        "trader_id": "ziyang-donglu",
+        "tier": "新生代",
+        "code": "300324",
+        "name": "旋极信息",
+        "buy": 46308.0,
+        "sell": 42013853.88,
+        "net": -41967545.88,
+        "pct_chg": 20.0397,
+        "board": "电子信息",
+        "confidence": "low"
+      },
+      {
+        "trader": "章盟主",
+        "trader_id": "zhang-mengzhu",
+        "tier": "殿堂级",
+        "code": "300324",
+        "name": "旋极信息",
+        "buy": 64544962.95,
+        "sell": 26686906.0,
+        "net": 37858056.95,
+        "pct_chg": 20.0397,
+        "board": "电子信息",
+        "confidence": "high"
+      },
+      {
+        "trader": "炒股养家",
+        "trader_id": "chaogu-yangjia",
+        "tier": "殿堂级",
+        "code": "002685",
+        "name": "华东重机",
+        "buy": 120475.0,
+        "sell": 33944367.28,
+        "net": -33823892.28,
+        "pct_chg": -4.6972,
+        "board": "机械行业",
+        "confidence": "high"
+      },
+      {
+        "trader": "国新系",
+        "trader_id": "guoxin-xi",
+        "tier": "新生代",
+        "code": "603278",
+        "name": "大业股份",
+        "buy": 0.0,
+        "sell": 33212968.0,
+        "net": -33212968.0,
+        "pct_chg": 5.3422,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "陈小群",
+        "trader_id": "chen-xiaoqun",
+        "tier": "极活跃",
+        "code": "002148",
+        "name": "北纬科技",
+        "buy": 419412.0,
+        "sell": 32510639.38,
+        "net": -32091227.38,
+        "pct_chg": -5.6637,
+        "board": "电子信息",
+        "confidence": "high"
+      },
+      {
+        "trader": "开源西安太华路",
+        "trader_id": "kaiyuan-taihualu",
+        "tier": "新生代",
+        "code": "600467",
+        "name": "好当家",
+        "buy": 0.0,
+        "sell": 30118234.16,
+        "net": -30118234.16,
+        "pct_chg": -4.0404,
+        "board": "农林牧渔",
+        "confidence": "medium"
+      },
+      {
+        "trader": "思明南路",
+        "trader_id": "siming-nanlu",
+        "tier": "新生代",
+        "code": "002865",
+        "name": "钧达股份",
+        "buy": 0.0,
+        "sell": 27173961.0,
+        "net": -27173961.0,
+        "pct_chg": 8.2796,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "章盟主",
+        "trader_id": "zhang-mengzhu",
+        "tier": "殿堂级",
+        "code": "002548",
+        "name": "金新农",
+        "buy": 840198.0,
+        "sell": 19561660.14,
+        "net": -18721462.14,
+        "pct_chg": -8.0675,
+        "board": "农林牧渔",
+        "confidence": "high"
+      },
+      {
+        "trader": "宁波桑田路",
+        "trader_id": "ningbo-sangtianlu",
+        "tier": "极活跃",
+        "code": "002548",
+        "name": "金新农",
+        "buy": 1301235.0,
+        "sell": 14383437.14,
+        "net": -13082202.14,
+        "pct_chg": -8.0675,
+        "board": "农林牧渔",
+        "confidence": "high"
+      },
+      {
+        "trader": "孙哥",
+        "trader_id": "sun-ge",
+        "tier": "殿堂级",
+        "code": "300703",
+        "name": "创源股份",
+        "buy": 1459.0,
+        "sell": 10946362.5,
+        "net": -10944903.5,
+        "pct_chg": 5.8282,
+        "board": null,
+        "confidence": "high"
+      },
+      {
+        "trader": "章盟主",
+        "trader_id": "zhang-mengzhu",
+        "tier": "殿堂级",
+        "code": "688069",
+        "name": "德林海",
+        "buy": 6969640.25,
+        "sell": 0.0,
+        "net": 6969640.25,
+        "pct_chg": 20.0156,
+        "board": null,
+        "confidence": "high"
+      },
+      {
+        "trader": "方新侠",
+        "trader_id": "fang-xinxia",
+        "tier": "殿堂级",
+        "code": "605018",
+        "name": "长华集团",
+        "buy": 0.0,
+        "sell": 5510405.0,
+        "net": -5510405.0,
+        "pct_chg": -0.3155,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "六一中路",
+        "trader_id": "liuyi-zhonglu",
+        "tier": "极活跃",
+        "code": "920067",
+        "name": "华晟智能",
+        "buy": 642455.34,
+        "sell": 4451478.94,
+        "net": -3809023.6,
+        "pct_chg": 10.0578,
+        "board": "次新股",
+        "confidence": "medium"
+      },
+      {
+        "trader": "呼家楼",
+        "trader_id": "hu-jialou",
+        "tier": "极活跃",
+        "code": "920309",
+        "name": "菊乐股份",
+        "buy": 2326182.2,
+        "sell": 0.0,
+        "net": 2326182.2,
+        "pct_chg": 7.0075,
+        "board": "次新股",
+        "confidence": "medium"
+      },
+      {
+        "trader": "呼家楼",
+        "trader_id": "hu-jialou",
+        "tier": "极活跃",
+        "code": "920493",
+        "name": "并行科技",
+        "buy": 5935521.76,
+        "sell": 3627677.01,
+        "net": 2307844.75,
+        "pct_chg": 27.7778,
+        "board": null,
+        "confidence": "medium"
+      },
+      {
+        "trader": "消闲派",
+        "trader_id": "xiaoxian-pai",
+        "tier": "新生代",
+        "code": "123176",
+        "name": "精测转2",
+        "buy": 68635800.6,
+        "sell": 68686184.28,
+        "net": -50383.68,
+        "pct_chg": 20.0,
+        "board": null,
+        "confidence": "low"
+      }
     ]
   },
   "quality": {
@@ -56747,6 +58158,7 @@
       "万联证券股份有限公司福建分公司",
       "万联证券股份有限公司郑州创业路证券营业部",
       "上海证券有限责任公司上海分公司",
+      "上海证券有限责任公司上海证券有限责任公司上海分公司",
       "上海证券有限责任公司临平路证券营业部",
       "上海证券有限责任公司乐清柳市柳青南路证券营业部",
       "上海证券有限责任公司乐清虹桥飞虹南路证券营业部",
@@ -56937,6 +58349,7 @@
       "东海证券股份有限公司常州劳动西路证券营业部",
       "东海证券股份有限公司常州延陵中路证券营业部",
       "东海证券股份有限公司常州玉龙南路证券营业部",
+      "东海证券股份有限公司常州金坛分公司",
       "东海证券股份有限公司洛阳九都东路证券营业部",
       "东海证券股份有限公司洛阳凯旋西路营业部",
       "东海证券股份有限公司洛阳凯旋西路证券营业部",
@@ -57078,6 +58491,7 @@
       "中信证券(山东)有限责任公司济南泺源大街证券营业部",
       "中信证券(山东)有限责任公司济宁吴泰闸路证券营业部",
       "中信证券(山东)有限责任公司淄博分公司",
+      "中信证券(山东)有限责任公司潍坊分公司",
       "中信证券(山东)有限责任公司烟威分公司",
       "中信证券(山东)有限责任公司荣成成山大道证券营业部",
       "中信证券(山东)有限责任公司邹城凫山南路证券营业部",
@@ -57334,11 +58748,13 @@
       "中国银河证券股份有限公司常熟珠江东路证券营业部",
       "中国银河证券股份有限公司平湖解放西路证券营业部",
       "中国银河证券股份有限公司广州中山二路证券营业部",
+      "中国银河证券股份有限公司广州天河北路证券营业部",
       "中国银河证券股份有限公司广州海明路证券营业部",
       "中国银河证券股份有限公司广州环市东路证券营业部",
       "中国银河证券股份有限公司广州粤海金融中心证券营业部",
       "中国银河证券股份有限公司庄河世纪大街证券营业部",
       "中国银河证券股份有限公司庆元濛洲街证券营业部",
+      "中国银河证券股份有限公司廊坊永兴路证券营业部",
       "中国银河证券股份有限公司建德新安路证券营业部",
       "中国银河证券股份有限公司徐州软件园路证券营业部",
       "中国银河证券股份有限公司德清证券营业部",
@@ -57393,6 +58809,7 @@
       "中国银河证券股份有限公司重庆万象城证券营业部",
       "中国银河证券股份有限公司重庆建新东路证券营业部",
       "中国银河证券股份有限公司金华八一南街证券营业部",
+      "中国银河证券股份有限公司金华证券营业部",
       "中国银河证券股份有限公司长沙芙蓉中路证券营业部",
       "中国银河证券股份有限公司长沙韶山北路证券营业部",
       "中国银河证券股份有限公司青岛即墨区墨城路证券营业部",
@@ -57447,6 +58864,7 @@
       "中泰证券股份有限公司淄博临淄大道证券营业部",
       "中泰证券股份有限公司淄博沂源胜利路证券营业部",
       "中泰证券股份有限公司深圳分公司",
+      "中泰证券股份有限公司深圳吉祥路证券营业部",
       "中泰证券股份有限公司深圳科苑南路证券营业部",
       "中泰证券股份有限公司温州南浦路证券营业部",
       "中泰证券股份有限公司湖北分公司",
@@ -57532,6 +58950,7 @@
       "信达证券股份有限公司厦门嘉禾路证券营业部",
       "信达证券股份有限公司山东第一分公司",
       "信达证券股份有限公司常州金水岸证券营业部",
+      "信达证券股份有限公司广州番禺富华东路证券营业部",
       "信达证券股份有限公司广州金硕一路证券营业部",
       "信达证券股份有限公司无锡金融一街证券营业部",
       "信达证券股份有限公司本溪曙光路证券营业部",
@@ -57599,6 +59018,7 @@
       "兴业证券股份有限公司上海锦康路证券营业部",
       "兴业证券股份有限公司乐山分公司",
       "兴业证券股份有限公司云霄云平路证券营业部",
+      "兴业证券股份有限公司内蒙古分公司",
       "兴业证券股份有限公司北京北三环中路证券营业部",
       "兴业证券股份有限公司南京中央路证券营业部",
       "兴业证券股份有限公司南安柳南东路证券营业部",
@@ -57631,9 +59051,11 @@
       "兴业证券股份有限公司龙岩人民西路证券营业部",
       "其他自然人",
       "华创证券有限责任公司上海肇嘉浜路证券营业部",
+      "华创证券有限责任公司北京裕民路证券营业部",
       "华创证券有限责任公司北京西直门证券营业部",
       "华创证券有限责任公司台州东海大道证券营业部",
       "华创证券有限责任公司四川分公司",
+      "华创证券有限责任公司杭州同顺街证券营业部",
       "华安证券股份有限公司合肥分公司",
       "华安证券股份有限公司安庆分公司",
       "华安证券股份有限公司广州金融城证券营业部",
@@ -57658,6 +59080,7 @@
       "华林证券股份有限公司开平东兴大道证券营业部",
       "华林证券股份有限公司成都东二环路证券营业部",
       "华林证券股份有限公司拉萨顿珠金融城证券营业部",
+      "华林证券股份有限公司枣庄光明中路证券营业部",
       "华林证券股份有限公司江苏分公司",
       "华林证券股份有限公司江门港口路证券营业部",
       "华林证券股份有限公司浏阳大道证券营业部",
@@ -57744,6 +59167,7 @@
       "华泰证券股份有限公司昆山黑龙江北路证券营业部",
       "华泰证券股份有限公司杭州学院路证券营业部",
       "华泰证券股份有限公司杭州解放东路证券营业部",
+      "华泰证券股份有限公司枝江公园路证券营业部",
       "华泰证券股份有限公司武汉中北路证券营业部",
       "华泰证券股份有限公司武汉友谊大道证券营业部",
       "华泰证券股份有限公司武汉新华路证券营业部",
@@ -57789,6 +59213,7 @@
       "华泰证券股份有限公司郑州经三路证券营业部",
       "华泰证券股份有限公司重庆江北嘴证券营业部",
       "华泰证券股份有限公司铜陵淮河大道证券营业部",
+      "华泰证券股份有限公司银川尹家渠北街证券营业部",
       "华泰证券股份有限公司镇江黄山南路证券营业部",
       "华泰证券股份有限公司长沙湘江中路证券营业部",
       "华泰证券股份有限公司黄冈东门路证券营业部",
@@ -57809,6 +59234,7 @@
       "华福证券股份有限公司上海长宁区遵义路证券营业部",
       "华福证券股份有限公司上海黄浦区马当路证券营业部",
       "华福证券股份有限公司中山中山三路证券营业部",
+      "华福证券股份有限公司临安万马路证券营业部",
       "华福证券股份有限公司乌鲁木齐北京南路证券营业部",
       "华福证券股份有限公司仙游尚书街证券营业部",
       "华福证券股份有限公司佛山分公司",
@@ -57838,6 +59264,7 @@
       "华西证券股份有限公司上海延安西路证券营业部",
       "华西证券股份有限公司上海杨树浦路证券营业部",
       "华西证券股份有限公司乐山嘉定南路证券营业部",
+      "华西证券股份有限公司什邡蓥华山路证券营业部",
       "华西证券股份有限公司北京紫竹院路证券营业部",
       "华西证券股份有限公司南昌红谷中大道证券营业部",
       "华西证券股份有限公司南通工农路证券营业部",
@@ -57942,6 +59369,7 @@
       "国信证券股份有限公司广州东风中路证券营业部",
       "国信证券股份有限公司广州临江大道证券营业部",
       "国信证券股份有限公司广州分公司",
+      "国信证券股份有限公司广州昌岗东路证券营业部",
       "国信证券股份有限公司广州珠江东路证券营业部",
       "国信证券股份有限公司惠州开城大道证券营业部",
       "国信证券股份有限公司成都二环路证券营业部",
@@ -58006,6 +59434,7 @@
       "国投证券股份有限公司上海黄浦区中山南路证券营业部",
       "国投证券股份有限公司东北分公司",
       "国投证券股份有限公司东莞常平大道证券营业部",
+      "国投证券股份有限公司中山分公司",
       "国投证券股份有限公司云浮新兴新洲大道南证券营业部",
       "国投证券股份有限公司佛山乐从证券营业部",
       "国投证券股份有限公司佛山南海罗村证券营业部",
@@ -58048,6 +59477,8 @@
       "国投证券股份有限公司武汉中北路证券营业部",
       "国投证券股份有限公司武汉关山大道证券营业部",
       "国投证券股份有限公司汕头红领巾路证券营业部",
+      "国投证券股份有限公司汕尾分公司",
+      "国投证券股份有限公司池州百牙路证券营业部",
       "国投证券股份有限公司河北分公司",
       "国投证券股份有限公司河源分公司",
       "国投证券股份有限公司泰安泰山大街证券营业部",
@@ -58175,6 +59606,7 @@
       "国泰海通证券股份有限公司大理榆华路证券营业部",
       "国泰海通证券股份有限公司大连天津街证券营业部",
       "国泰海通证券股份有限公司天津高新区梅苑路证券营业部",
+      "国泰海通证券股份有限公司太原南中环街证券营业部",
       "国泰海通证券股份有限公司太原新建路证券营业部",
       "国泰海通证券股份有限公司宁波大闸南路证券营业部",
       "国泰海通证券股份有限公司宁波解放北路证券营业部",
@@ -58253,6 +59685,7 @@
       "国泰海通证券股份有限公司深圳分公司华富路证券营业部",
       "国泰海通证券股份有限公司深圳前海分公司",
       "国泰海通证券股份有限公司深圳前海听海大道证券营业部",
+      "国泰海通证券股份有限公司深圳华富路营业部",
       "国泰海通证券股份有限公司深圳华强北路证券营业部",
       "国泰海通证券股份有限公司深圳南山智谷证券营业部",
       "国泰海通证券股份有限公司深圳宝安壹方中心证券营业部",
@@ -58294,6 +59727,7 @@
       "国泰海通证券股份有限公司衢州柯城证券营业部",
       "国泰海通证券股份有限公司贵阳中华中路证券营业部",
       "国泰海通证券股份有限公司贵阳富水北路证券营业部",
+      "国泰海通证券股份有限公司赤峰西拉沐沦大街证券营业部",
       "国泰海通证券股份有限公司辽宁营口蝴蝶泉路营业部",
       "国泰海通证券股份有限公司辽源人民大街证券营业部",
       "国泰海通证券股份有限公司连云港巨龙南路证券营业部",
@@ -58386,6 +59820,7 @@
       "国都证券股份有限公司上海长阳路证券营业部",
       "国都证券股份有限公司北京阜外大街证券营业部",
       "国都证券股份有限公司北京鲁谷路证券营业部",
+      "国都证券股份有限公司武汉江汉北路证券营业部",
       "国都证券股份有限公司长春人民大街证券营业部",
       "国金证券股份有限公司上海互联网证券分公司",
       "国金证券股份有限公司上海奉贤区金碧路证券营业部",
@@ -58408,6 +59843,7 @@
       "国金证券股份有限公司武汉积玉桥证券营业部",
       "国金证券股份有限公司海南分公司",
       "国金证券股份有限公司深圳湾一号证券营业部",
+      "国金证券股份有限公司温州市府路证券营业部",
       "国金证券股份有限公司眉山大雅街证券营业部",
       "国金证券股份有限公司重庆江北嘴证券营业部",
       "国金证券股份有限公司长沙湘江中路证券营业部",
@@ -58444,6 +59880,7 @@
       "山西证券股份有限公司太原文兴路证券营业部",
       "山西证券股份有限公司成都天府广场证券营业部",
       "山西证券股份有限公司沧州朝阳大街证券营业部",
+      "山西证券股份有限公司浙江分公司",
       "山西证券股份有限公司深圳华富路证券营业部",
       "山西证券股份有限公司湖南分公司",
       "山西证券股份有限公司陕西分公司",
@@ -58534,6 +59971,7 @@
       "广发证券股份有限公司南通工农南路证券营业部",
       "广发证券股份有限公司厦门环岛东路证券营业部",
       "广发证券股份有限公司台州东海大道证券营业部",
+      "广发证券股份有限公司大连中山路营业部",
       "广发证券股份有限公司宁波分公司营业部",
       "广发证券股份有限公司安徽分公司",
       "广发证券股份有限公司宜昌东山大道证券营业部",
@@ -58605,6 +60043,7 @@
       "广发证券股份有限公司珠海三台石路营业部",
       "广发证券股份有限公司珠海山场路营业部",
       "广发证券股份有限公司珠海市珠海大道营业部",
+      "广发证券股份有限公司珠海石花西路证券营业部",
       "广发证券股份有限公司福州儒江西路证券营业部",
       "广发证券股份有限公司福州古田路证券营业部",
       "广发证券股份有限公司秦皇岛和平大街营业部",
@@ -58669,6 +60108,7 @@
       "招商证券股份有限公司余姚四明西路证券营业部",
       "招商证券股份有限公司余姚阳明西路证券营业部",
       "招商证券股份有限公司佛山顺德东乐路证券营业部",
+      "招商证券股份有限公司内设营业部(自营)",
       "招商证券股份有限公司北京上地农大南路证券营业部",
       "招商证券股份有限公司北京东四十条证券营业部",
       "招商证券股份有限公司北京中关村南大街证券营业部",
@@ -58698,6 +60138,7 @@
       "招商证券股份有限公司扬州汶河北路证券营业部",
       "招商证券股份有限公司无锡人民中路证券营业部",
       "招商证券股份有限公司杭州天目山路证券营业部",
+      "招商证券股份有限公司杭州富春路证券营业部",
       "招商证券股份有限公司杭州海创园证券营业部",
       "招商证券股份有限公司桂林中山北路证券营业部",
       "招商证券股份有限公司池州长江南路证券营业部",
@@ -58811,6 +60252,7 @@
       "民生证券股份有限公司宜兴人民南路证券营业部",
       "民生证券股份有限公司广西分公司",
       "民生证券股份有限公司慈溪影清路证券营业部",
+      "民生证券股份有限公司新乡和平路证券营业部",
       "民生证券股份有限公司新密青屏大街证券营业部",
       "民生证券股份有限公司无锡中山路证券营业部",
       "民生证券股份有限公司无锡县前东街证券营业部",
@@ -58890,6 +60332,8 @@
       "湘财证券股份有限公司北京朝外大街证券营业部",
       "湘财证券股份有限公司南京江东中路证券营业部",
       "湘财证券股份有限公司杭州文二西路证券营业部",
+      "湘财证券股份有限公司海口国贸大道证券营业部",
+      "湘财证券股份有限公司湘财证券上海陆家嘴证券营业部",
       "湘财证券股份有限公司湘财证券成都西一环路证券营业部",
       "爱建证券有限责任公司上海浦东新区前滩大道证券营业部",
       "爱建证券有限责任公司宁波槐树路证券营业部",
@@ -59003,6 +60447,7 @@
       "第一创业证券股份有限公司海南分公司",
       "第一创业证券股份有限公司深圳分公司",
       "第一创业证券股份有限公司深圳海天分公司",
+      "第一创业证券股份有限公司深圳深南大道证券营业部",
       "第一创业证券股份有限公司深圳车公庙证券营业部",
       "粤开证券股份有限公司上海浦东新区浦建路证券营业部",
       "粤开证券股份有限公司北京分公司",
@@ -59076,6 +60521,7 @@
       "财达证券股份有限公司湖北分公司",
       "财达证券股份有限公司秦皇岛迎宾路营业部",
       "财达证券股份有限公司衡水育才大街证券营业部",
+      "财达证券股份有限公司邯郸人民路营业部",
       "财通证券股份有限公司上海民生路证券营业部",
       "财通证券股份有限公司临海靖江中路证券营业部",
       "财通证券股份有限公司义乌贝村路证券营业部",
@@ -59090,6 +60536,7 @@
       "财通证券股份有限公司新昌江滨西路证券营业部",
       "财通证券股份有限公司无锡永乐路证券营业部",
       "财通证券股份有限公司杭州丽水路证券营业部",
+      "财通证券股份有限公司杭州庆春路第三证券营业部",
       "财通证券股份有限公司杭州庆春路证券营业部",
       "财通证券股份有限公司杭州新业路证券营业部",
       "财通证券股份有限公司杭州新北街证券营业部",
@@ -59230,6 +60677,6 @@
       "麦高证券有限责任公司深圳分公司",
       "麦高证券有限责任公司深圳高新南一道证券营业部"
     ],
-    "unmatched_count": 2502
+    "unmatched_count": 2538
   }
 }

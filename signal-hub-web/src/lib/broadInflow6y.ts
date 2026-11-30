@@ -95,15 +95,22 @@ export function buildBroadInflow6yOption(
   const lastIndex = view.dates.length - 1;
   return {
     animation: false,
+    // 图例单独占顶部一行（高约 14px），下方留出 34px 空白给左轴名称「累计（亿元）」，
+    // 两者各占一行、互不重叠（修复：此前 grid.top=30 使轴名称压在图例文字上）
     legend: {
       top: 0,
       left: 0,
+      itemGap: 18,
       textStyle: { color: palette.text, fontSize: 11 },
       data: ['累计净流入', '上证指数', '日频净流入'],
     },
+    // 两块 grid 用完全相同的 left/right 且关掉 containLabel：
+    // containLabel 会按各自轴标签宽度向内缩进，上层多一条右侧「上证指数」轴，两块绘图区宽度就会差一截，
+    // 上下叠着看时 x 轴对不齐。固定内边距后两块绘图区宽度、x 轴刻度位置完全一致。
+    // 上下间距也在此拉开：上层底部刻度与下层轴名称「日频（亿元）」各占一行，不再叠字。
     grid: [
-      { left: 12, right: 16, top: 30, height: '42%', containLabel: true },
-      { left: 12, right: 16, top: '58%', height: '20%', containLabel: true },
+      { left: 58, right: 58, top: 56, height: '40%', containLabel: false },
+      { left: 58, right: 58, top: '61%', height: '19%', containLabel: false },
     ],
     axisPointer: { link: [{ xAxisIndex: 'all' }] },
     tooltip: {
@@ -215,6 +222,9 @@ export function buildBroadInflow6yOption(
         lineStyle: { width: 1.6, color: palette.cum },
         itemStyle: { color: palette.cum },
         areaStyle: { color: palette.cum, opacity: 0.08 },
+        // 悬停只弹 tooltip，不改变任何折线的可见状态（关高亮、并把 blur 态恢复到原样）
+        emphasis: { disabled: true },
+        blur: { lineStyle: { opacity: 1, width: 1.6 }, itemStyle: { opacity: 1 }, areaStyle: { opacity: 0.08 } },
         z: 3,
       },
       {
@@ -227,6 +237,8 @@ export function buildBroadInflow6yOption(
         connectNulls: false,
         lineStyle: { width: 1, color: palette.index, opacity: 0.9 },
         itemStyle: { color: palette.index },
+        emphasis: { disabled: true },
+        blur: { lineStyle: { opacity: 0.9, width: 1 }, itemStyle: { opacity: 1 } },
         z: 2,
       },
       {
@@ -238,6 +250,8 @@ export function buildBroadInflow6yOption(
         showSymbol: false,
         lineStyle: { width: 1, color: palette.daily },
         itemStyle: { color: palette.daily },
+        emphasis: { disabled: true },
+        blur: { lineStyle: { opacity: 1, width: 1 }, itemStyle: { opacity: 1 } },
         // 零轴虚线：日频正负方向靠位置表达，不靠颜色，避免把流出段误读成流入
         markLine: {
           silent: true,

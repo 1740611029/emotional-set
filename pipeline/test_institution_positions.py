@@ -1,4 +1,5 @@
 """机构持仓流水线的口径与契约测试（不依赖网络）。"""
+
 from __future__ import annotations
 
 import copy
@@ -16,7 +17,9 @@ from schemas import validate_payload
 DAY_A, DAY_B, DAY_C = "2026-01-05", "2026-01-06", "2026-01-07"
 
 
-def make_table(rows_by_variety: dict[str, list[tuple[str, int, int]]]) -> dict[str, pd.DataFrame]:
+def make_table(
+    rows_by_variety: dict[str, list[tuple[str, int, int]]],
+) -> dict[str, pd.DataFrame]:
     """构造 akshare 形态的返回：每品种一个合约 DataFrame + rank=999 合计行。
 
     rows 格式: (long_party_name, long_oi, short_oi)
@@ -26,21 +29,35 @@ def make_table(rows_by_variety: dict[str, list[tuple[str, int, int]]]) -> dict[s
     table: dict[str, pd.DataFrame] = {}
     for variety, rows in rows_by_variety.items():
         records = [
-            {"rank": index, "long_party_name": name, "long_open_interest": long_oi,
-             "short_party_name": name, "short_open_interest": short_oi, "variety": variety}
+            {
+                "rank": index,
+                "long_party_name": name,
+                "long_open_interest": long_oi,
+                "short_party_name": name,
+                "short_open_interest": short_oi,
+                "variety": variety,
+            }
             for index, (name, long_oi, short_oi) in enumerate(rows, start=1)
         ]
-        records.append({
-            "rank": 999, "long_party_name": None, "short_party_name": None,
-            "long_open_interest": sum(row[1] for row in rows),
-            "short_open_interest": sum(row[2] for row in rows), "variety": variety,
-        })
+        records.append(
+            {
+                "rank": 999,
+                "long_party_name": None,
+                "short_party_name": None,
+                "long_open_interest": sum(row[1] for row in rows),
+                "short_open_interest": sum(row[2] for row in rows),
+                "variety": variety,
+            }
+        )
         table[f"{variety}2601"] = pd.DataFrame(records)
     return table
 
 
-def make_table_split(long_rows: list[tuple[str, int]], short_rows: list[tuple[str, int]],
-                     variety: str = "IF") -> dict[str, pd.DataFrame]:
+def make_table_split(
+    long_rows: list[tuple[str, int]],
+    short_rows: list[tuple[str, int]],
+    variety: str = "IF",
+) -> dict[str, pd.DataFrame]:
     """构造多空分离的 akshare 返回：多头排名和空头排名对应不同会员。"""
     n = max(len(long_rows), len(short_rows))
     records = []
@@ -53,16 +70,27 @@ def make_table_split(long_rows: list[tuple[str, int]], short_rows: list[tuple[st
             rec["short_party_name"] = short_rows[i][0]
             rec["short_open_interest"] = short_rows[i][1]
         records.append(rec)
-    records.append({
-        "rank": 999, "long_party_name": None, "short_party_name": None,
-        "long_open_interest": sum(r[1] for r in long_rows),
-        "short_open_interest": sum(r[1] for r in short_rows), "variety": variety,
-    })
+    records.append(
+        {
+            "rank": 999,
+            "long_party_name": None,
+            "short_party_name": None,
+            "long_open_interest": sum(r[1] for r in long_rows),
+            "short_open_interest": sum(r[1] for r in short_rows),
+            "variety": variety,
+        }
+    )
     return {f"{variety}2601": pd.DataFrame(records)}
 
 
-def sample_rows(guotai=(100, 140), citic=(200, 180), others=(300, 320)) -> list[tuple[str, int, int]]:
-    return [("国泰君安(代客)", *guotai), ("中信期货(代客)", *citic), ("中信建投(代客)", *others)]
+def sample_rows(
+    guotai=(100, 140), citic=(200, 180), others=(300, 320)
+) -> list[tuple[str, int, int]]:
+    return [
+        ("国泰君安(代客)", *guotai),
+        ("中信期货(代客)", *citic),
+        ("中信建投(代客)", *others),
+    ]
 
 
 def synthetic_benchmark(days: list[str], closes: list[float]) -> pd.DataFrame:
@@ -111,7 +139,9 @@ class MemberGroupingTest(unittest.TestCase):
         self.assertEqual(groups["citic"], {"long": 80, "short": 120})
 
     def test_unmatched_members_are_reported_without_suffix(self):
-        aggregated = ip.aggregate_day(ip.normalize_table(DAY_A, make_table({"IF": sample_rows()})))
+        aggregated = ip.aggregate_day(
+            ip.normalize_table(DAY_A, make_table({"IF": sample_rows()}))
+        )
         self.assertIn("中信建投", aggregated["unmapped"])
         self.assertNotIn("国泰君安", aggregated["unmapped"])
 
@@ -119,6 +149,7 @@ class MemberGroupingTest(unittest.TestCase):
         """旧格式缓存（无 long_party_name 列）应返回 None 触发重抓。"""
         import tempfile
         from pathlib import Path
+
         old_csv = "date,variety,contract,rank,party_name,long_oi,short_oi\n2026-01-05,IF,IF2601,1,国泰君安(代客),100,140\n"
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp) / f"{DAY_A}.csv"
@@ -131,23 +162,52 @@ class MemberGroupingTest(unittest.TestCase):
 class AggregationTest(unittest.TestCase):
     def test_member_positions_are_summed_across_contracts(self):
         table = {
-            "IF2601": pd.DataFrame([
-                {"rank": 1, "long_party_name": "国泰君安(代客)", "long_open_interest": 100,
-                 "short_party_name": "国泰君安(代客)", "short_open_interest": 10, "variety": "IF"},
-                {"rank": 999, "long_party_name": None, "short_party_name": None,
-                 "long_open_interest": 100,
-                 "short_open_interest": 10, "variety": "IF"},
-            ]),
-            "IF2603": pd.DataFrame([
-                {"rank": 1, "long_party_name": "国泰君安(代客)", "long_open_interest": 50,
-                 "short_party_name": "国泰君安(代客)", "short_open_interest": 5, "variety": "IF"},
-                {"rank": 999, "long_party_name": None, "short_party_name": None,
-                 "long_open_interest": 50,
-                 "short_open_interest": 5, "variety": "IF"},
-            ]),
+            "IF2601": pd.DataFrame(
+                [
+                    {
+                        "rank": 1,
+                        "long_party_name": "国泰君安(代客)",
+                        "long_open_interest": 100,
+                        "short_party_name": "国泰君安(代客)",
+                        "short_open_interest": 10,
+                        "variety": "IF",
+                    },
+                    {
+                        "rank": 999,
+                        "long_party_name": None,
+                        "short_party_name": None,
+                        "long_open_interest": 100,
+                        "short_open_interest": 10,
+                        "variety": "IF",
+                    },
+                ]
+            ),
+            "IF2603": pd.DataFrame(
+                [
+                    {
+                        "rank": 1,
+                        "long_party_name": "国泰君安(代客)",
+                        "long_open_interest": 50,
+                        "short_party_name": "国泰君安(代客)",
+                        "short_open_interest": 5,
+                        "variety": "IF",
+                    },
+                    {
+                        "rank": 999,
+                        "long_party_name": None,
+                        "short_party_name": None,
+                        "long_open_interest": 50,
+                        "short_open_interest": 5,
+                        "variety": "IF",
+                    },
+                ]
+            ),
         }
         aggregated = ip.aggregate_day(ip.normalize_table(DAY_A, table))
-        self.assertEqual(aggregated["varieties"]["IF"]["groups"]["guotai"], {"long": 150, "short": 15})
+        self.assertEqual(
+            aggregated["varieties"]["IF"]["groups"]["guotai"],
+            {"long": 150, "short": 15},
+        )
 
     def test_conservation_mismatch_raises(self):
         table = make_table({"IF": sample_rows()})
@@ -157,15 +217,23 @@ class AggregationTest(unittest.TestCase):
         self.assertIn("守恒", str(context.exception))
 
     def test_all_view_equals_variety_sum(self):
-        table = make_table({
-            "IF": sample_rows(guotai=(100, 140)),
-            "IC": sample_rows(guotai=(60, 80), citic=(10, 20), others=(30, 40)),
-        })
+        table = make_table(
+            {
+                "IF": sample_rows(guotai=(100, 140)),
+                "IC": sample_rows(guotai=(60, 80), citic=(10, 20), others=(30, 40)),
+            }
+        )
         aggregated = ip.aggregate_day(ip.normalize_table(DAY_A, table))
         views = ip.day_views(aggregated)
         for gid, _ in ip.GROUPS:
-            self.assertEqual(views["all"][gid]["long"], views["IF"][gid]["long"] + views["IC"][gid]["long"])
-            self.assertEqual(views["all"][gid]["short"], views["IF"][gid]["short"] + views["IC"][gid]["short"])
+            self.assertEqual(
+                views["all"][gid]["long"],
+                views["IF"][gid]["long"] + views["IC"][gid]["long"],
+            )
+            self.assertEqual(
+                views["all"][gid]["short"],
+                views["IF"][gid]["short"] + views["IC"][gid]["short"],
+            )
 
 
 class SeriesTest(unittest.TestCase):
@@ -192,7 +260,10 @@ class SeriesTest(unittest.TestCase):
 
     def test_next_return_uses_next_trading_row(self):
         dates = ["2026-01-09", "2026-01-12"]  # 周五 → 下周一
-        day_map = {day: {view: {"guotai": {"long": 100, "short": 50}} for view in ip.VIEWS} for day in dates}
+        day_map = {
+            day: {view: {"guotai": {"long": 100, "short": 50}} for view in ip.VIEWS}
+            for day in dates
+        }
         series = self.build(dates, day_map, [100.0, 110.0])
         self.assertAlmostEqual(series["guotai"]["all"]["next_ret"][0], 0.1)
         self.assertIsNone(series["guotai"]["all"]["next_ret"][1])
@@ -211,7 +282,9 @@ class SeriesTest(unittest.TestCase):
         day_map = {}
         nets = [0, 10, 20, 5]
         for day, net in zip(dates, nets):
-            day_map[day] = {view: {"guotai": {"long": 100 + net, "short": 100}} for view in ip.VIEWS}
+            day_map[day] = {
+                view: {"guotai": {"long": 100 + net, "short": 100}} for view in ip.VIEWS
+            }
         series = self.build(dates, day_map, [100.0, 101.0, 99.0, 100.0])
         stats = ip.summarize(dates, series)["guotai"]["all"]
         self.assertEqual(stats["decided"], 2)
@@ -238,8 +311,9 @@ class PayloadTest(unittest.TestCase):
                 raise RuntimeError("网络不可用")
             return make_table({"IF": sample_rows(), "IC": sample_rows()})
 
-        return ip.build_payload(benchmark=benchmark, fetcher=fetcher,
-                                market_index=SH_INDEX), benchmark
+        return ip.build_payload(
+            benchmark=benchmark, fetcher=fetcher, market_index=SH_INDEX
+        ), benchmark
 
     def test_payload_matches_schema(self):
         payload, _ = self.build_payload()
@@ -296,7 +370,9 @@ class MarketLinesTest(unittest.TestCase):
         def fetcher(day):
             return make_table({"IF": sample_rows(), "IC": sample_rows()})
 
-        return ip.build_payload(benchmark=benchmark, fetcher=fetcher, market_index=market_index)
+        return ip.build_payload(
+            benchmark=benchmark, fetcher=fetcher, market_index=market_index
+        )
 
     def test_two_lines_aligned_with_dates(self):
         payload = self.build(SH_INDEX)
@@ -316,13 +392,23 @@ class MarketLinesTest(unittest.TestCase):
 
     def test_absent_index_file_keeps_benchmark_line_only(self):
         payload = self.build(pd.DataFrame(columns=["date", "close"]))
-        self.assertEqual([line["code"] for line in payload["market_lines"]], ["sh000300"])
+        self.assertEqual(
+            [line["code"] for line in payload["market_lines"]], ["sh000300"]
+        )
         validate_payload("institution-positions.json", payload)
 
     def test_display_series_does_not_change_statistics(self):
         with_index = self.build(SH_INDEX)
         without = self.build(pd.DataFrame(columns=["date", "close"]))
-        for key in ("as_of", "window", "benchmark", "dates", "series", "stats", "quality"):
+        for key in (
+            "as_of",
+            "window",
+            "benchmark",
+            "dates",
+            "series",
+            "stats",
+            "quality",
+        ):
             self.assertEqual(without[key], with_index[key], f"{key} 被展示序列影响")
 
 
@@ -334,7 +420,10 @@ class CacheTest(unittest.TestCase):
             calls.append(day)
             return make_table({"IF": sample_rows()})
 
-        with tempfile.TemporaryDirectory() as temp, mock.patch.object(ip, "RAW_CFFEX", Path(temp)):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.object(ip, "RAW_CFFEX", Path(temp)),
+        ):
             first = ip.ensure_day(DAY_A, fetcher=fetcher)
             second = ip.ensure_day(DAY_A, fetcher=fetcher)
             self.assertEqual(len(calls), 1)
@@ -342,7 +431,10 @@ class CacheTest(unittest.TestCase):
             self.assertTrue((Path(temp) / f"{DAY_A}.csv").exists())
 
     def test_non_trading_day_is_not_cached(self):
-        with tempfile.TemporaryDirectory() as temp, mock.patch.object(ip, "RAW_CFFEX", Path(temp)):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.object(ip, "RAW_CFFEX", Path(temp)),
+        ):
             result = ip.ensure_day("2026-01-10", fetcher=lambda day: {})
             self.assertIsNone(result)
             self.assertFalse((Path(temp) / "2026-01-10.csv").exists())
@@ -354,7 +446,10 @@ class CacheTest(unittest.TestCase):
             attempts.append(1)
             raise RuntimeError("boom")
 
-        with tempfile.TemporaryDirectory() as temp, mock.patch.object(ip, "RAW_CFFEX", Path(temp)):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.object(ip, "RAW_CFFEX", Path(temp)),
+        ):
             result = ip.ensure_day(DAY_A, fetcher=fetcher, force=True)
         self.assertIsNone(result)
         self.assertEqual(len(attempts), ip.RETRY_ATTEMPTS)
@@ -369,10 +464,20 @@ class BootstrapHookTest(unittest.TestCase):
         def boom():
             raise RuntimeError("中金所接口不可用")
 
-        with mock.patch.object(ip, "build_payload", boom), \
-                mock.patch.object(bootstrap, "ensure_raw_data", lambda progress: None), \
-                mock.patch.object(bootstrap, "update_indices", lambda progress: ["sh000300"]), \
-                mock.patch.object(bootstrap, "update_sectors", lambda progress: 3):
+        with (
+            mock.patch.object(ip, "build_payload", boom),
+            mock.patch.object(ip, "existing_payload", lambda: None),
+            mock.patch.object(
+                bootstrap,
+                "last_completed_trading_day",
+                return_value=(DAY_C, "calendar"),
+            ),
+            mock.patch.object(bootstrap, "ensure_raw_data", lambda progress: None),
+            mock.patch.object(
+                bootstrap, "update_indices", lambda progress: ["sh000300"]
+            ),
+            mock.patch.object(bootstrap, "update_sectors", lambda progress: 3),
+        ):
             result = bootstrap.refresh_daily(bootstrap.Progress())
 
         self.assertEqual(result["indices"], ["sh000300"])
@@ -384,8 +489,16 @@ class BootstrapHookTest(unittest.TestCase):
         import bootstrap
 
         payload = {"as_of": DAY_C, "quality": {"missing_dates": []}}
-        with mock.patch.object(ip, "build_payload", lambda: payload), \
-                mock.patch("io_utils.protected_write", lambda *args, **kwargs: None):
+        with (
+            mock.patch.object(ip, "build_payload", lambda: payload),
+            mock.patch.object(ip, "existing_payload", lambda: None),
+            mock.patch.object(
+                bootstrap,
+                "last_completed_trading_day",
+                return_value=(DAY_C, "calendar"),
+            ),
+            mock.patch("io_utils.protected_write", lambda *args, **kwargs: None),
+        ):
             result = bootstrap.update_institutions(bootstrap.Progress())
         self.assertEqual(result, {"status": "ok", "as_of": DAY_C, "missing": 0})
 
