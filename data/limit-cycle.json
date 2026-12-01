@@ -1,13 +1,13 @@
 {
   "data_state": "ready",
-  "as_of": "2026-11-30",
-  "generated_at": "2026-11-30T13:49:19",
+  "as_of": "2026-12-01",
+  "generated_at": "2026-12-01T17:48:25",
   "methodology": "数据源：akshare 东方财富涨停股池 stock_zt_pool_em / 昨日涨停池 stock_zt_pool_previous_em / 炸板股池 stock_zt_pool_zbgc_em。涨停认定以接口收录为准（收盘封板），含主板、创业板、科创板、北交所，不额外剔除 ST 与次新股；连板数直接采用接口「连板数」字段，不自行判定连续性。晋级率 = 昨日 2 板个股中今日仍在涨停池的家数 / 昨日 2 板总家数，样本量为累计分母，统计区间为有效交易日区间。情绪温度展示当日涨停家数及其在有效区间内的百分位排名，不含任何主观权重。五阶段色带仅作版式参考，不参与判定；页面不给出阶段归类结论。东财股池历史不可回溯，无长样本，本页仅作展示，不参与任何信号计算，数据不足以支撑阈值调参或统计推断。",
   "coverage": {
     "requested_days": 30,
     "valid_days": 15,
-    "start": "2026-11-10",
-    "end": "2026-11-30",
+    "start": "2026-11-11",
+    "end": "2026-12-01",
     "note": "东财股池历史不可回溯；无数据的交易日整日跳过，不补 0、不插值。"
   },
   "phase": {
@@ -22,10 +22,6 @@
     "curve_unit": "板",
     "curve_max": 10,
     "observed": [
-      {
-        "date": "2026-11-10",
-        "value": 7
-      },
       {
         "date": "2026-11-11",
         "value": 4
@@ -68,7 +64,7 @@
       },
       {
         "date": "2026-11-25",
-        "value": 5
+        "value": 4
       },
       {
         "date": "2026-11-26",
@@ -81,6 +77,10 @@
       {
         "date": "2026-11-30",
         "value": 5
+      },
+      {
+        "date": "2026-12-01",
+        "value": 5
       }
     ],
     "readouts": [
@@ -91,12 +91,12 @@
       },
       {
         "label": "连板家数",
-        "value": "101",
+        "value": "21",
         "sample": null
       },
       {
         "label": "涨停家数",
-        "value": "152",
+        "value": "65",
         "sample": null
       }
     ]
@@ -104,14 +104,10 @@
   "temperature": {
     "metric": "当日涨停家数",
     "unit": "家",
-    "value": 152,
-    "change": -265,
-    "percentile": 93,
+    "value": 65,
+    "change": -161,
+    "percentile": 73,
     "series": [
-      {
-        "date": "2026-11-10",
-        "value": 93
-      },
       {
         "date": "2026-11-11",
         "value": 85
@@ -166,1411 +162,632 @@
       },
       {
         "date": "2026-11-30",
-        "value": 152
+        "value": 226
+      },
+      {
+        "date": "2026-12-01",
+        "value": 65
       }
     ],
     "formula": "当日涨停家数 = 东财涨停池行数；分位为该值在有效交易日区间内的百分位排名，无主观权重。"
   },
   "metrics": {
     "max_board": 5,
-    "max_board_leader": "002872",
-    "continuous_count": 101,
-    "continuous_change": 74,
-    "limit_up_count": 152,
-    "broken_count": 66,
-    "promote_rate": 33.6,
-    "promote_sample": 140,
-    "promote_window": "2026-11-10 ~ 2026-11-30（15 个有效交易日累计）"
+    "max_board_leader": "002197",
+    "continuous_count": 21,
+    "continuous_change": -128,
+    "limit_up_count": 65,
+    "broken_count": 38,
+    "promote_rate": 19.3,
+    "promote_sample": 264,
+    "promote_window": "2026-11-11 ~ 2026-12-01（15 个有效交易日累计）"
   },
   "ladder": [
     {
       "board": 1,
-      "count": 51
+      "count": 44
     },
     {
       "board": 2,
-      "count": 88
+      "count": 6
     },
     {
       "board": 3,
-      "count": 10
+      "count": 11
     },
     {
       "board": 4,
-      "count": 1
+      "count": 3
     },
     {
       "board": 5,
-      "count": 2
+      "count": 1
     }
   ],
   "stocks": [
     {
-      "code": "002872",
-      "name": "天圣制药",
-      "boards": 5,
-      "sector": "化学制药",
-      "seal_amount": 8551,
-      "first_seal": "09:32",
-      "status": "封住"
-    },
-    {
-      "code": "603030",
-      "name": "全筑股份",
-      "boards": 5,
-      "sector": "装修装饰",
-      "seal_amount": 19633,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
       "code": "002197",
       "name": "证通电子",
-      "boards": 4,
+      "boards": 5,
       "sector": "计算机设",
-      "seal_amount": 100040,
+      "seal_amount": 50764,
       "first_seal": "09:25",
       "status": "封住"
     },
     {
       "code": "000158",
       "name": "常山北明",
-      "boards": 3,
+      "boards": 4,
       "sector": "IT服务Ⅱ",
-      "seal_amount": 325915,
+      "seal_amount": 222077,
       "first_seal": "09:25",
       "status": "封住"
-    },
-    {
-      "code": "000889",
-      "name": "中嘉博创",
-      "boards": 3,
-      "sector": "通信服务",
-      "seal_amount": 27389,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "002081",
-      "name": "金 螳 螂",
-      "boards": 3,
-      "sector": "装修装饰",
-      "seal_amount": 15937,
-      "first_seal": "09:39",
-      "status": "回封"
     },
     {
       "code": "002261",
       "name": "拓维信息",
-      "boards": 3,
+      "boards": 4,
       "sector": "软件开发",
-      "seal_amount": 129703,
+      "seal_amount": 41439,
       "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "002298",
-      "name": "中电鑫龙",
-      "boards": 3,
-      "sector": "电网设备",
-      "seal_amount": 10652,
-      "first_seal": "09:32",
-      "status": "回封"
-    },
-    {
-      "code": "002565",
-      "name": "顺灏股份",
-      "boards": 3,
-      "sector": "包装印刷",
-      "seal_amount": 9806,
-      "first_seal": "09:59",
-      "status": "回封"
-    },
-    {
-      "code": "600520",
-      "name": "三佳科技",
-      "boards": 3,
-      "sector": "半导体",
-      "seal_amount": 20911,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "603051",
-      "name": "鹿山新材",
-      "boards": 3,
-      "sector": "化学制品",
-      "seal_amount": 5789,
-      "first_seal": "09:30",
       "status": "回封"
     },
     {
       "code": "603373",
       "name": "安邦护卫",
-      "boards": 3,
+      "boards": 4,
       "sector": "专业服务",
-      "seal_amount": 5906,
+      "seal_amount": 4662,
       "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "603386",
-      "name": "骏亚科技",
-      "boards": 3,
-      "sector": "元件",
-      "seal_amount": 15872,
-      "first_seal": "09:30",
       "status": "封住"
     },
     {
       "code": "000026",
       "name": "飞亚达",
-      "boards": 2,
+      "boards": 3,
       "sector": "饰品",
-      "seal_amount": 16233,
+      "seal_amount": 8121,
       "first_seal": "09:30",
       "status": "封住"
-    },
-    {
-      "code": "000034",
-      "name": "神州数码",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 23338,
-      "first_seal": "09:30",
-      "status": "回封"
-    },
-    {
-      "code": "000062",
-      "name": "深圳华强",
-      "boards": 2,
-      "sector": "其他电子",
-      "seal_amount": 26497,
-      "first_seal": "09:30",
-      "status": "封住"
-    },
-    {
-      "code": "000409",
-      "name": "云鼎科技",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 11410,
-      "first_seal": "09:30",
-      "status": "封住"
-    },
-    {
-      "code": "000510",
-      "name": "新金路",
-      "boards": 2,
-      "sector": "化学原料",
-      "seal_amount": 2377,
-      "first_seal": "11:28",
-      "status": "回封"
-    },
-    {
-      "code": "000700",
-      "name": "模塑科技",
-      "boards": 2,
-      "sector": "汽车零部",
-      "seal_amount": 8798,
-      "first_seal": "10:27",
-      "status": "回封"
     },
     {
       "code": "000766",
       "name": "通化金马",
-      "boards": 2,
+      "boards": 3,
       "sector": "化学制药",
-      "seal_amount": 15090,
-      "first_seal": "09:31",
+      "seal_amount": 12111,
+      "first_seal": "09:25",
       "status": "封住"
-    },
-    {
-      "code": "001306",
-      "name": "夏厦精密",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 2420,
-      "first_seal": "10:14",
-      "status": "封住"
-    },
-    {
-      "code": "001309",
-      "name": "德明利",
-      "boards": 2,
-      "sector": "半导体",
-      "seal_amount": 28235,
-      "first_seal": "11:29",
-      "status": "回封"
-    },
-    {
-      "code": "001339",
-      "name": "智微智能",
-      "boards": 2,
-      "sector": "计算机设",
-      "seal_amount": 7785,
-      "first_seal": "10:48",
-      "status": "封住"
-    },
-    {
-      "code": "002008",
-      "name": "大族激光",
-      "boards": 2,
-      "sector": "自动化设",
-      "seal_amount": 13480,
-      "first_seal": "11:23",
-      "status": "回封"
-    },
-    {
-      "code": "002046",
-      "name": "国机精工",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 3294,
-      "first_seal": "11:07",
-      "status": "回封"
-    },
-    {
-      "code": "002048",
-      "name": "宁波华翔",
-      "boards": 2,
-      "sector": "汽车零部",
-      "seal_amount": 2181,
-      "first_seal": "10:52",
-      "status": "回封"
-    },
-    {
-      "code": "002119",
-      "name": "康强电子",
-      "boards": 2,
-      "sector": "半导体",
-      "seal_amount": 8669,
-      "first_seal": "09:31",
-      "status": "回封"
-    },
-    {
-      "code": "002164",
-      "name": "宁波东力",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 5205,
-      "first_seal": "10:51",
-      "status": "回封"
-    },
-    {
-      "code": "002222",
-      "name": "福晶科技",
-      "boards": 2,
-      "sector": "光学光电",
-      "seal_amount": 15076,
-      "first_seal": "09:32",
-      "status": "回封"
-    },
-    {
-      "code": "002272",
-      "name": "川润股份",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 2822,
-      "first_seal": "09:34",
-      "status": "回封"
     },
     {
       "code": "002281",
       "name": "光迅科技",
-      "boards": 2,
+      "boards": 3,
       "sector": "通信设备",
-      "seal_amount": 38635,
-      "first_seal": "09:32",
+      "seal_amount": 15739,
+      "first_seal": "09:36",
       "status": "回封"
     },
     {
-      "code": "002344",
-      "name": "海宁皮城",
-      "boards": 2,
-      "sector": "一般零售",
-      "seal_amount": 46887,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "002368",
-      "name": "太极股份",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 13105,
-      "first_seal": "09:32",
-      "status": "封住"
-    },
-    {
-      "code": "002403",
-      "name": "爱仕达",
-      "boards": 2,
-      "sector": "小家电",
-      "seal_amount": 4586,
-      "first_seal": "09:42",
-      "status": "回封"
-    },
-    {
-      "code": "002409",
-      "name": "雅克科技",
-      "boards": 2,
+      "code": "600641",
+      "name": "先导基电",
+      "boards": 3,
       "sector": "半导体",
-      "seal_amount": 9629,
-      "first_seal": "09:51",
-      "status": "回封"
-    },
-    {
-      "code": "002436",
-      "name": "兴森科技",
-      "boards": 2,
-      "sector": "元件",
-      "seal_amount": 28311,
-      "first_seal": "09:46",
-      "status": "回封"
-    },
-    {
-      "code": "002536",
-      "name": "飞龙股份",
-      "boards": 2,
-      "sector": "汽车零部",
-      "seal_amount": 9724,
-      "first_seal": "09:31",
-      "status": "回封"
-    },
-    {
-      "code": "002642",
-      "name": "荣联科技",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 22539,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "002708",
-      "name": "光洋股份",
-      "boards": 2,
-      "sector": "汽车零部",
-      "seal_amount": 27108,
+      "seal_amount": 52444,
       "first_seal": "09:30",
-      "status": "回封"
-    },
-    {
-      "code": "002723",
-      "name": "小崧股份",
-      "boards": 2,
-      "sector": "照明设备",
-      "seal_amount": 1091,
-      "first_seal": "09:56",
-      "status": "封住"
-    },
-    {
-      "code": "002837",
-      "name": "英维克",
-      "boards": 2,
-      "sector": "专用设备",
-      "seal_amount": 13967,
-      "first_seal": "11:23",
-      "status": "回封"
-    },
-    {
-      "code": "002897",
-      "name": "意华股份",
-      "boards": 2,
-      "sector": "通信设备",
-      "seal_amount": 8655,
-      "first_seal": "09:30",
-      "status": "封住"
-    },
-    {
-      "code": "002930",
-      "name": "宏川智慧",
-      "boards": 2,
-      "sector": "物流",
-      "seal_amount": 7937,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "002947",
-      "name": "恒铭达",
-      "boards": 2,
-      "sector": "消费电子",
-      "seal_amount": 3506,
-      "first_seal": "09:53",
-      "status": "回封"
-    },
-    {
-      "code": "002957",
-      "name": "科瑞技术",
-      "boards": 2,
-      "sector": "自动化设",
-      "seal_amount": 11888,
-      "first_seal": "11:06",
-      "status": "封住"
-    },
-    {
-      "code": "002975",
-      "name": "博杰股份",
-      "boards": 2,
-      "sector": "自动化设",
-      "seal_amount": 2504,
-      "first_seal": "11:17",
-      "status": "回封"
-    },
-    {
-      "code": "002990",
-      "name": "盛视科技",
-      "boards": 2,
-      "sector": "计算机设",
-      "seal_amount": 4106,
-      "first_seal": "11:03",
-      "status": "回封"
-    },
-    {
-      "code": "003021",
-      "name": "兆威机电",
-      "boards": 2,
-      "sector": "电机Ⅱ",
-      "seal_amount": 8880,
-      "first_seal": "10:42",
-      "status": "封住"
-    },
-    {
-      "code": "003033",
-      "name": "征和工业",
-      "boards": 2,
-      "sector": "摩托车及",
-      "seal_amount": 6198,
-      "first_seal": "09:35",
-      "status": "封住"
-    },
-    {
-      "code": "300047",
-      "name": "天源迪科",
-      "boards": 2,
-      "sector": "软件开发",
-      "seal_amount": 36430,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "300339",
-      "name": "润和软件",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 77892,
-      "first_seal": "11:13",
-      "status": "封住"
-    },
-    {
-      "code": "300567",
-      "name": "精测电子",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 5723,
-      "first_seal": "09:59",
-      "status": "回封"
-    },
-    {
-      "code": "300663",
-      "name": "科蓝软件",
-      "boards": 2,
-      "sector": "软件开发",
-      "seal_amount": 6423,
-      "first_seal": "09:56",
-      "status": "回封"
-    },
-    {
-      "code": "300843",
-      "name": "胜蓝股份",
-      "boards": 2,
-      "sector": "消费电子",
-      "seal_amount": 8309,
-      "first_seal": "09:50",
-      "status": "回封"
-    },
-    {
-      "code": "300925",
-      "name": "法本信息",
-      "boards": 2,
-      "sector": "软件开发",
-      "seal_amount": 9803,
-      "first_seal": "09:32",
-      "status": "回封"
-    },
-    {
-      "code": "301316",
-      "name": "慧博云通",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 34870,
-      "first_seal": "09:31",
-      "status": "封住"
-    },
-    {
-      "code": "301391",
-      "name": "卡莱特",
-      "boards": 2,
-      "sector": "计算机设",
-      "seal_amount": 5292,
-      "first_seal": "11:06",
-      "status": "回封"
-    },
-    {
-      "code": "600114",
-      "name": "东睦股份",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 770,
-      "first_seal": "11:21",
-      "status": "回封"
-    },
-    {
-      "code": "600246",
-      "name": "万通发展",
-      "boards": 2,
-      "sector": "房地产开",
-      "seal_amount": 4668,
-      "first_seal": "09:50",
-      "status": "回封"
-    },
-    {
-      "code": "600410",
-      "name": "华胜天成",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 110383,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "600584",
-      "name": "长电科技",
-      "boards": 2,
-      "sector": "半导体",
-      "seal_amount": 63598,
-      "first_seal": "11:16",
-      "status": "回封"
-    },
-    {
-      "code": "600589",
-      "name": "大位科技",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 10706,
-      "first_seal": "09:25",
-      "status": "回封"
-    },
-    {
-      "code": "600619",
-      "name": "海立股份",
-      "boards": 2,
-      "sector": "家电零部",
-      "seal_amount": 7720,
-      "first_seal": "09:31",
-      "status": "回封"
-    },
-    {
-      "code": "600797",
-      "name": "浙大网新",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 13675,
-      "first_seal": "09:34",
-      "status": "封住"
-    },
-    {
-      "code": "600825",
-      "name": "新华传媒",
-      "boards": 2,
-      "sector": "出版",
-      "seal_amount": 3198,
-      "first_seal": "09:32",
-      "status": "回封"
-    },
-    {
-      "code": "600839",
-      "name": "四川长虹",
-      "boards": 2,
-      "sector": "黑色家电",
-      "seal_amount": 29780,
-      "first_seal": "09:56",
-      "status": "回封"
-    },
-    {
-      "code": "601208",
-      "name": "东材科技",
-      "boards": 2,
-      "sector": "塑料",
-      "seal_amount": 9045,
-      "first_seal": "11:14",
-      "status": "回封"
-    },
-    {
-      "code": "601869",
-      "name": "长飞光纤",
-      "boards": 2,
-      "sector": "通信设备",
-      "seal_amount": 19201,
-      "first_seal": "11:12",
       "status": "封住"
     },
     {
       "code": "603009",
       "name": "北特科技",
-      "boards": 2,
+      "boards": 3,
       "sector": "汽车零部",
-      "seal_amount": 7222,
+      "seal_amount": 539,
       "first_seal": "09:31",
-      "status": "回封"
-    },
-    {
-      "code": "603040",
-      "name": "新坐标",
-      "boards": 2,
-      "sector": "汽车零部",
-      "seal_amount": 1702,
-      "first_seal": "09:33",
       "status": "回封"
     },
     {
       "code": "603061",
       "name": "金海通",
-      "boards": 2,
+      "boards": 3,
       "sector": "半导体",
-      "seal_amount": 18316,
-      "first_seal": "09:25",
-      "status": "回封"
-    },
-    {
-      "code": "603080",
-      "name": "新疆火炬",
-      "boards": 2,
-      "sector": "燃气Ⅱ",
-      "seal_amount": 2987,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "603090",
-      "name": "宏盛股份",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 1461,
-      "first_seal": "10:00",
-      "status": "回封"
-    },
-    {
-      "code": "603119",
-      "name": "浙江荣泰",
-      "boards": 2,
-      "sector": "汽车零部",
-      "seal_amount": 8662,
-      "first_seal": "10:37",
-      "status": "封住"
-    },
-    {
-      "code": "603124",
-      "name": "江南新材",
-      "boards": 2,
-      "sector": "金属新材",
-      "seal_amount": 1378,
-      "first_seal": "11:19",
+      "seal_amount": 9,
+      "first_seal": "09:32",
       "status": "回封"
     },
     {
       "code": "603186",
       "name": "华正新材",
-      "boards": 2,
+      "boards": 3,
       "sector": "元件",
-      "seal_amount": 36998,
-      "first_seal": "09:31",
+      "seal_amount": 15192,
+      "first_seal": "09:40",
       "status": "回封"
-    },
-    {
-      "code": "603220",
-      "name": "中贝通信",
-      "boards": 2,
-      "sector": "通信服务",
-      "seal_amount": 12761,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "603236",
-      "name": "移远通信",
-      "boards": 2,
-      "sector": "通信设备",
-      "seal_amount": 25523,
-      "first_seal": "10:47",
-      "status": "回封"
-    },
-    {
-      "code": "603256",
-      "name": "宏和科技",
-      "boards": 2,
-      "sector": "玻璃玻纤",
-      "seal_amount": 5109,
-      "first_seal": "11:25",
-      "status": "回封"
-    },
-    {
-      "code": "603297",
-      "name": "永新光学",
-      "boards": 2,
-      "sector": "光学光电",
-      "seal_amount": 4033,
-      "first_seal": "09:59",
-      "status": "封住"
     },
     {
       "code": "603306",
       "name": "华懋科技",
-      "boards": 2,
+      "boards": 3,
       "sector": "汽车零部",
-      "seal_amount": 8481,
-      "first_seal": "09:30",
-      "status": "回封"
-    },
-    {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "boards": 2,
-      "sector": "通信设备",
-      "seal_amount": 1803,
-      "first_seal": "09:30",
-      "status": "回封"
-    },
-    {
-      "code": "603496",
-      "name": "恒为科技",
-      "boards": 2,
-      "sector": "计算机设",
-      "seal_amount": 3205,
-      "first_seal": "09:31",
+      "seal_amount": 2952,
+      "first_seal": "09:35",
       "status": "回封"
     },
     {
       "code": "603608",
       "name": "天创股份",
-      "boards": 2,
+      "boards": 3,
       "sector": "服装家纺",
-      "seal_amount": 13146,
+      "seal_amount": 20552,
       "first_seal": "09:25",
       "status": "封住"
-    },
-    {
-      "code": "603626",
-      "name": "科森科技",
-      "boards": 2,
-      "sector": "消费电子",
-      "seal_amount": 8076,
-      "first_seal": "09:55",
-      "status": "回封"
-    },
-    {
-      "code": "603629",
-      "name": "利通电子",
-      "boards": 2,
-      "sector": "消费电子",
-      "seal_amount": 13914,
-      "first_seal": "09:51",
-      "status": "回封"
-    },
-    {
-      "code": "603636",
-      "name": "南威软件",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 900,
-      "first_seal": "09:55",
-      "status": "回封"
-    },
-    {
-      "code": "603667",
-      "name": "五洲新春",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 11598,
-      "first_seal": "10:48",
-      "status": "回封"
     },
     {
       "code": "603739",
       "name": "蔚蓝生物",
-      "boards": 2,
+      "boards": 3,
       "sector": "化学制品",
-      "seal_amount": 3333,
-      "first_seal": "13:49",
+      "seal_amount": 3806,
+      "first_seal": "09:25",
       "status": "封住"
-    },
-    {
-      "code": "603955",
-      "name": "灵动股份",
-      "boards": 2,
-      "sector": "基础建设",
-      "seal_amount": 4530,
-      "first_seal": "09:36",
-      "status": "封住"
-    },
-    {
-      "code": "603956",
-      "name": "威派格",
-      "boards": 2,
-      "sector": "专用设备",
-      "seal_amount": 805,
-      "first_seal": "09:47",
-      "status": "回封"
-    },
-    {
-      "code": "603990",
-      "name": "麦迪科技",
-      "boards": 2,
-      "sector": "软件开发",
-      "seal_amount": 1781,
-      "first_seal": "10:57",
-      "status": "回封"
-    },
-    {
-      "code": "605168",
-      "name": "三人行",
-      "boards": 2,
-      "sector": "广告营销",
-      "seal_amount": 2037,
-      "first_seal": "09:34",
-      "status": "回封"
     },
     {
       "code": "605178",
       "name": "时空科技",
-      "boards": 2,
+      "boards": 3,
       "sector": "专业工程",
-      "seal_amount": 5291,
-      "first_seal": "09:30",
-      "status": "封住"
-    },
-    {
-      "code": "605358",
-      "name": "立昂微",
-      "boards": 2,
-      "sector": "半导体",
-      "seal_amount": 4742,
-      "first_seal": "11:23",
-      "status": "回封"
-    },
-    {
-      "code": "605376",
-      "name": "博迁新材",
-      "boards": 2,
-      "sector": "金属新材",
-      "seal_amount": 430,
-      "first_seal": "11:08",
-      "status": "回封"
-    },
-    {
-      "code": "688535",
-      "name": "华海诚科",
-      "boards": 2,
-      "sector": "半导体",
-      "seal_amount": 19239,
-      "first_seal": "09:34",
-      "status": "回封"
-    },
-    {
-      "code": "688629",
-      "name": "华丰科技",
-      "boards": 2,
-      "sector": "军工电子",
-      "seal_amount": 25342,
-      "first_seal": "13:40",
-      "status": "封住"
-    },
-    {
-      "code": "688636",
-      "name": "智明达",
-      "boards": 2,
-      "sector": "军工电子",
-      "seal_amount": 4399,
-      "first_seal": "10:33",
-      "status": "回封"
-    },
-    {
-      "code": "688827",
-      "name": "钶锐锶",
-      "boards": 2,
-      "sector": "通用设备",
-      "seal_amount": 11990,
-      "first_seal": "09:54",
-      "status": "封住"
-    },
-    {
-      "code": "920092",
-      "name": "汉鑫科技",
-      "boards": 2,
-      "sector": "IT服务Ⅱ",
-      "seal_amount": 5458,
-      "first_seal": "09:32",
-      "status": "封住"
-    },
-    {
-      "code": "000151",
-      "name": "中成股份",
-      "boards": 1,
-      "sector": "贸易Ⅱ",
-      "seal_amount": 4608,
-      "first_seal": "13:01",
-      "status": "封住"
-    },
-    {
-      "code": "000410",
-      "name": "沈阳机床",
-      "boards": 1,
-      "sector": "通用设备",
-      "seal_amount": 34679,
-      "first_seal": "10:07",
-      "status": "封住"
-    },
-    {
-      "code": "000559",
-      "name": "万向钱潮",
-      "boards": 1,
-      "sector": "汽车零部",
-      "seal_amount": 24124,
-      "first_seal": "10:58",
-      "status": "封住"
-    },
-    {
-      "code": "000716",
-      "name": "黑芝麻",
-      "boards": 1,
-      "sector": "休闲食品",
-      "seal_amount": 7502,
-      "first_seal": "09:43",
-      "status": "封住"
-    },
-    {
-      "code": "000731",
-      "name": "四川美丰",
-      "boards": 1,
-      "sector": "农化制品",
-      "seal_amount": 1911,
-      "first_seal": "10:10",
-      "status": "回封"
-    },
-    {
-      "code": "001239",
-      "name": "永达股份",
-      "boards": 1,
-      "sector": "工程机械",
-      "seal_amount": 456,
-      "first_seal": "11:21",
-      "status": "回封"
-    },
-    {
-      "code": "001325",
-      "name": "元创股份",
-      "boards": 1,
-      "sector": "橡胶",
-      "seal_amount": 1016,
-      "first_seal": "11:06",
-      "status": "回封"
-    },
-    {
-      "code": "002026",
-      "name": "山东威达",
-      "boards": 1,
-      "sector": "通用设备",
-      "seal_amount": 1656,
-      "first_seal": "13:36",
-      "status": "回封"
-    },
-    {
-      "code": "002037",
-      "name": "保利联合",
-      "boards": 1,
-      "sector": "化学制品",
-      "seal_amount": 1260,
-      "first_seal": "10:04",
-      "status": "回封"
-    },
-    {
-      "code": "002242",
-      "name": "九阳股份",
-      "boards": 1,
-      "sector": "小家电",
-      "seal_amount": 16821,
-      "first_seal": "11:14",
-      "status": "回封"
-    },
-    {
-      "code": "002248",
-      "name": "华东数控",
-      "boards": 1,
-      "sector": "通用设备",
-      "seal_amount": 8771,
-      "first_seal": "10:04",
-      "status": "回封"
-    },
-    {
-      "code": "002445",
-      "name": "中南文化",
-      "boards": 1,
-      "sector": "通用设备",
-      "seal_amount": 11344,
+      "seal_amount": 1635,
       "first_seal": "09:25",
       "status": "回封"
     },
     {
-      "code": "002535",
-      "name": "林州重机",
-      "boards": 1,
-      "sector": "专用设备",
-      "seal_amount": 1540,
-      "first_seal": "11:21",
-      "status": "回封"
-    },
-    {
-      "code": "002734",
-      "name": "利民股份",
-      "boards": 1,
-      "sector": "农化制品",
-      "seal_amount": 9155,
-      "first_seal": "09:49",
-      "status": "封住"
-    },
-    {
-      "code": "002747",
-      "name": "埃斯顿",
-      "boards": 1,
-      "sector": "自动化设",
-      "seal_amount": 33593,
-      "first_seal": "11:22",
-      "status": "回封"
-    },
-    {
-      "code": "002792",
-      "name": "通宇通讯",
-      "boards": 1,
-      "sector": "通信设备",
-      "seal_amount": 13176,
-      "first_seal": "11:26",
-      "status": "封住"
-    },
-    {
-      "code": "002857",
-      "name": "三晖电气",
-      "boards": 1,
-      "sector": "电网设备",
-      "seal_amount": 1235,
-      "first_seal": "13:00",
-      "status": "封住"
-    },
-    {
-      "code": "002892",
-      "name": "科力尔",
-      "boards": 1,
-      "sector": "电机Ⅱ",
-      "seal_amount": 7827,
-      "first_seal": "10:46",
-      "status": "封住"
-    },
-    {
-      "code": "002905",
-      "name": "金逸影视",
-      "boards": 1,
-      "sector": "影视院线",
-      "seal_amount": 946,
-      "first_seal": "11:16",
-      "status": "封住"
-    },
-    {
-      "code": "002931",
-      "name": "锋龙股份",
-      "boards": 1,
-      "sector": "通用设备",
-      "seal_amount": 10925,
-      "first_seal": "10:46",
+      "code": "000716",
+      "name": "黑芝麻",
+      "boards": 2,
+      "sector": "休闲食品",
+      "seal_amount": 5206,
+      "first_seal": "10:08",
       "status": "回封"
     },
     {
       "code": "003029",
       "name": "吉大正元",
-      "boards": 1,
+      "boards": 2,
       "sector": "软件开发",
-      "seal_amount": 8360,
-      "first_seal": "10:49",
-      "status": "封住"
-    },
-    {
-      "code": "300115",
-      "name": "长盈精密",
-      "boards": 1,
-      "sector": "消费电子",
-      "seal_amount": 73186,
-      "first_seal": "11:07",
+      "seal_amount": 4052,
+      "first_seal": "09:30",
       "status": "回封"
-    },
-    {
-      "code": "300607",
-      "name": "拓斯达",
-      "boards": 1,
-      "sector": "自动化设",
-      "seal_amount": 50730,
-      "first_seal": "10:18",
-      "status": "封住"
-    },
-    {
-      "code": "300652",
-      "name": "雷迪克",
-      "boards": 1,
-      "sector": "汽车零部",
-      "seal_amount": 7021,
-      "first_seal": "10:57",
-      "status": "封住"
-    },
-    {
-      "code": "300695",
-      "name": "兆丰股份",
-      "boards": 1,
-      "sector": "汽车零部",
-      "seal_amount": 13879,
-      "first_seal": "09:40",
-      "status": "封住"
-    },
-    {
-      "code": "300946",
-      "name": "恒而达",
-      "boards": 1,
-      "sector": "通用设备",
-      "seal_amount": 6159,
-      "first_seal": "10:07",
-      "status": "封住"
     },
     {
       "code": "300984",
       "name": "金沃股份",
-      "boards": 1,
+      "boards": 2,
       "sector": "通用设备",
-      "seal_amount": 5683,
-      "first_seal": "10:51",
+      "seal_amount": 2330,
+      "first_seal": "10:08",
       "status": "回封"
     },
     {
-      "code": "600222",
-      "name": "太龙药业",
-      "boards": 1,
-      "sector": "中药Ⅱ",
-      "seal_amount": 2412,
-      "first_seal": "10:09",
-      "status": "回封"
-    },
-    {
-      "code": "600371",
-      "name": "万向德农",
-      "boards": 1,
-      "sector": "种植业",
-      "seal_amount": 17102,
-      "first_seal": "13:17",
+      "code": "600165",
+      "name": "宁科生物",
+      "boards": 2,
+      "sector": "化学制品",
+      "seal_amount": 4525,
+      "first_seal": "09:30",
       "status": "封住"
     },
     {
       "code": "600381",
       "name": "青海春天",
-      "boards": 1,
+      "boards": 2,
       "sector": "食品加工",
-      "seal_amount": 9741,
-      "first_seal": "09:25",
-      "status": "封住"
-    },
-    {
-      "code": "600467",
-      "name": "好当家",
-      "boards": 1,
-      "sector": "渔业",
-      "seal_amount": 16655,
-      "first_seal": "13:27",
-      "status": "封住"
-    },
-    {
-      "code": "600525",
-      "name": "长园集团",
-      "boards": 1,
-      "sector": "电网设备",
-      "seal_amount": 3557,
-      "first_seal": "11:07",
-      "status": "封住"
-    },
-    {
-      "code": "600545",
-      "name": "卓郎智能",
-      "boards": 1,
-      "sector": "专用设备",
-      "seal_amount": 1788,
-      "first_seal": "11:09",
-      "status": "回封"
-    },
-    {
-      "code": "600560",
-      "name": "金自天正",
-      "boards": 1,
-      "sector": "专用设备",
-      "seal_amount": 2114,
-      "first_seal": "10:33",
-      "status": "封住"
-    },
-    {
-      "code": "600715",
-      "name": "文投控股",
-      "boards": 1,
-      "sector": "游戏Ⅱ",
-      "seal_amount": 22656,
-      "first_seal": "10:50",
-      "status": "封住"
-    },
-    {
-      "code": "601595",
-      "name": "上海电影",
-      "boards": 1,
-      "sector": "影视院线",
-      "seal_amount": 9168,
-      "first_seal": "10:59",
-      "status": "回封"
-    },
-    {
-      "code": "601908",
-      "name": "京运通",
-      "boards": 1,
-      "sector": "电力",
-      "seal_amount": 6243,
-      "first_seal": "13:23",
-      "status": "回封"
-    },
-    {
-      "code": "603007",
-      "name": "顺景科技",
-      "boards": 1,
-      "sector": "汽车零部",
-      "seal_amount": 3213,
-      "first_seal": "10:59",
-      "status": "封住"
-    },
-    {
-      "code": "603105",
-      "name": "芯能科技",
-      "boards": 1,
-      "sector": "电力",
-      "seal_amount": 2070,
-      "first_seal": "10:22",
-      "status": "回封"
-    },
-    {
-      "code": "603226",
-      "name": "菲林格尔",
-      "boards": 1,
-      "sector": "家居用品",
-      "seal_amount": 6481,
-      "first_seal": "13:00",
-      "status": "封住"
-    },
-    {
-      "code": "603232",
-      "name": "格尔软件",
-      "boards": 1,
-      "sector": "软件开发",
-      "seal_amount": 12403,
-      "first_seal": "09:32",
+      "seal_amount": 2340,
+      "first_seal": "09:30",
       "status": "封住"
     },
     {
       "code": "603500",
       "name": "祥和实业",
-      "boards": 1,
+      "boards": 2,
       "sector": "轨交设备",
-      "seal_amount": 3462,
-      "first_seal": "09:41",
+      "seal_amount": 2553,
+      "first_seal": "09:32",
+      "status": "回封"
+    },
+    {
+      "code": "000002",
+      "name": "万  科Ａ",
+      "boards": 1,
+      "sector": "房地产开",
+      "seal_amount": 6666,
+      "first_seal": "11:04",
       "status": "封住"
     },
     {
-      "code": "603686",
-      "name": "福龙马",
+      "code": "000504",
+      "name": "南华生物",
+      "boards": 1,
+      "sector": "医疗服务",
+      "seal_amount": 7091,
+      "first_seal": "09:33",
+      "status": "封住"
+    },
+    {
+      "code": "000518",
+      "name": "四环生物",
+      "boards": 1,
+      "sector": "生物制品",
+      "seal_amount": 747,
+      "first_seal": "09:38",
+      "status": "封住"
+    },
+    {
+      "code": "000525",
+      "name": "红太阳",
+      "boards": 1,
+      "sector": "农化制品",
+      "seal_amount": 5599,
+      "first_seal": "11:24",
+      "status": "封住"
+    },
+    {
+      "code": "000544",
+      "name": "中原环保",
       "boards": 1,
       "sector": "环境治理",
-      "seal_amount": 7374,
-      "first_seal": "10:29",
+      "seal_amount": 11715,
+      "first_seal": "11:12",
       "status": "封住"
     },
     {
-      "code": "603880",
-      "name": "南卫股份",
+      "code": "000711",
+      "name": "京蓝科技",
       "boards": 1,
-      "sector": "医疗器械",
-      "seal_amount": 1026,
-      "first_seal": "10:26",
-      "status": "回封"
-    },
-    {
-      "code": "605018",
-      "name": "长华集团",
-      "boards": 1,
-      "sector": "汽车零部",
-      "seal_amount": 6935,
-      "first_seal": "09:35",
-      "status": "回封"
-    },
-    {
-      "code": "605133",
-      "name": "嵘泰股份",
-      "boards": 1,
-      "sector": "汽车零部",
-      "seal_amount": 8919,
-      "first_seal": "10:43",
-      "status": "回封"
-    },
-    {
-      "code": "605288",
-      "name": "凯迪股份",
-      "boards": 1,
-      "sector": "自动化设",
-      "seal_amount": 3851,
-      "first_seal": "11:09",
+      "sector": "环境治理",
+      "seal_amount": 7308,
+      "first_seal": "14:15",
       "status": "封住"
     },
     {
-      "code": "688179",
-      "name": "阿拉丁",
+      "code": "000823",
+      "name": "超声电子",
+      "boards": 1,
+      "sector": "元件",
+      "seal_amount": 7092,
+      "first_seal": "09:52",
+      "status": "回封"
+    },
+    {
+      "code": "000831",
+      "name": "中国稀土",
+      "boards": 1,
+      "sector": "小金属",
+      "seal_amount": 41122,
+      "first_seal": "13:54",
+      "status": "封住"
+    },
+    {
+      "code": "000993",
+      "name": "闽东电力",
+      "boards": 1,
+      "sector": "电力",
+      "seal_amount": 6220,
+      "first_seal": "14:30",
+      "status": "封住"
+    },
+    {
+      "code": "000995",
+      "name": "皇台酒业",
+      "boards": 1,
+      "sector": "白酒Ⅱ",
+      "seal_amount": 3923,
+      "first_seal": "13:11",
+      "status": "封住"
+    },
+    {
+      "code": "001233",
+      "name": "海安集团",
+      "boards": 1,
+      "sector": "汽车零部",
+      "seal_amount": 5538,
+      "first_seal": "13:50",
+      "status": "封住"
+    },
+    {
+      "code": "001318",
+      "name": "阳光乳业",
+      "boards": 1,
+      "sector": "饮料乳品",
+      "seal_amount": 2850,
+      "first_seal": "10:22",
+      "status": "回封"
+    },
+    {
+      "code": "002076",
+      "name": "星光股份",
+      "boards": 1,
+      "sector": "照明设备",
+      "seal_amount": 1819,
+      "first_seal": "09:31",
+      "status": "回封"
+    },
+    {
+      "code": "002105",
+      "name": "信隆健康",
+      "boards": 1,
+      "sector": "摩托车及",
+      "seal_amount": 4265,
+      "first_seal": "10:15",
+      "status": "封住"
+    },
+    {
+      "code": "002165",
+      "name": "红 宝 丽",
       "boards": 1,
       "sector": "化学制品",
-      "seal_amount": 3221,
-      "first_seal": "11:19",
+      "seal_amount": 6040,
+      "first_seal": "10:53",
       "status": "回封"
     },
     {
-      "code": "688203",
-      "name": "海正生材",
+      "code": "002166",
+      "name": "莱茵生物",
       "boards": 1,
-      "sector": "塑料",
-      "seal_amount": 6524,
-      "first_seal": "10:58",
+      "sector": "化学制品",
+      "seal_amount": 372,
+      "first_seal": "09:41",
+      "status": "回封"
+    },
+    {
+      "code": "002265",
+      "name": "建设工业",
+      "boards": 1,
+      "sector": "汽车零部",
+      "seal_amount": 9402,
+      "first_seal": "09:32",
       "status": "封住"
     },
     {
-      "code": "688489",
-      "name": "三未信安",
+      "code": "002457",
+      "name": "青龙管业",
       "boards": 1,
-      "sector": "计算机设",
-      "seal_amount": 1726,
-      "first_seal": "09:47",
+      "sector": "装修建材",
+      "seal_amount": 6062,
+      "first_seal": "09:32",
+      "status": "封住"
+    },
+    {
+      "code": "002585",
+      "name": "双星新材",
+      "boards": 1,
+      "sector": "塑料",
+      "seal_amount": 10395,
+      "first_seal": "09:56",
+      "status": "封住"
+    },
+    {
+      "code": "002742",
+      "name": "冀衡医药",
+      "boards": 1,
+      "sector": "化学制药",
+      "seal_amount": 5046,
+      "first_seal": "09:37",
+      "status": "封住"
+    },
+    {
+      "code": "002868",
+      "name": "绿康生化",
+      "boards": 1,
+      "sector": "动物保健",
+      "seal_amount": 2921,
+      "first_seal": "09:33",
+      "status": "封住"
+    },
+    {
+      "code": "002900",
+      "name": "哈三联",
+      "boards": 1,
+      "sector": "化学制药",
+      "seal_amount": 7484,
+      "first_seal": "09:35",
+      "status": "封住"
+    },
+    {
+      "code": "002943",
+      "name": "宇晶股份",
+      "boards": 1,
+      "sector": "通用设备",
+      "seal_amount": 6330,
+      "first_seal": "10:18",
+      "status": "封住"
+    },
+    {
+      "code": "002968",
+      "name": "新大正",
+      "boards": 1,
+      "sector": "房地产服",
+      "seal_amount": 1223,
+      "first_seal": "10:48",
       "status": "回封"
     },
     {
-      "code": "920870",
-      "name": "恒进感应",
+      "code": "002992",
+      "name": "宝明科技",
+      "boards": 1,
+      "sector": "光学光电",
+      "seal_amount": 4996,
+      "first_seal": "10:45",
+      "status": "封住"
+    },
+    {
+      "code": "300563",
+      "name": "神宇股份",
+      "boards": 1,
+      "sector": "通信设备",
+      "seal_amount": 6597,
+      "first_seal": "10:03",
+      "status": "回封"
+    },
+    {
+      "code": "301141",
+      "name": "中科磁业",
+      "boards": 1,
+      "sector": "金属新材",
+      "seal_amount": 4071,
+      "first_seal": "14:07",
+      "status": "封住"
+    },
+    {
+      "code": "600111",
+      "name": "北方稀土",
+      "boards": 1,
+      "sector": "小金属",
+      "seal_amount": 37578,
+      "first_seal": "14:08",
+      "status": "封住"
+    },
+    {
+      "code": "600130",
+      "name": "波导股份",
+      "boards": 1,
+      "sector": "消费电子",
+      "seal_amount": 2341,
+      "first_seal": "09:43",
+      "status": "回封"
+    },
+    {
+      "code": "600259",
+      "name": "中稀有色",
+      "boards": 1,
+      "sector": "小金属",
+      "seal_amount": 15335,
+      "first_seal": "14:06",
+      "status": "封住"
+    },
+    {
+      "code": "600366",
+      "name": "宁波韵升",
+      "boards": 1,
+      "sector": "金属新材",
+      "seal_amount": 4564,
+      "first_seal": "14:18",
+      "status": "回封"
+    },
+    {
+      "code": "600392",
+      "name": "盛和资源",
+      "boards": 1,
+      "sector": "小金属",
+      "seal_amount": 13253,
+      "first_seal": "14:07",
+      "status": "封住"
+    },
+    {
+      "code": "600505",
+      "name": "西昌电力",
+      "boards": 1,
+      "sector": "电力",
+      "seal_amount": 5581,
+      "first_seal": "09:43",
+      "status": "封住"
+    },
+    {
+      "code": "600738",
+      "name": "丽尚国潮",
+      "boards": 1,
+      "sector": "一般零售",
+      "seal_amount": 4605,
+      "first_seal": "09:25",
+      "status": "封住"
+    },
+    {
+      "code": "600743",
+      "name": "华远控股",
+      "boards": 1,
+      "sector": "房地产服",
+      "seal_amount": 2228,
+      "first_seal": "09:25",
+      "status": "回封"
+    },
+    {
+      "code": "600980",
+      "name": "北矿科技",
+      "boards": 1,
+      "sector": "专用设备",
+      "seal_amount": 3659,
+      "first_seal": "14:14",
+      "status": "回封"
+    },
+    {
+      "code": "603067",
+      "name": "振华股份",
+      "boards": 1,
+      "sector": "化学原料",
+      "seal_amount": 16690,
+      "first_seal": "09:30",
+      "status": "封住"
+    },
+    {
+      "code": "603072",
+      "name": "天和磁材",
+      "boards": 1,
+      "sector": "金属新材",
+      "seal_amount": 867,
+      "first_seal": "14:16",
+      "status": "封住"
+    },
+    {
+      "code": "603711",
+      "name": "香飘飘",
+      "boards": 1,
+      "sector": "饮料乳品",
+      "seal_amount": 1602,
+      "first_seal": "10:21",
+      "status": "封住"
+    },
+    {
+      "code": "605003",
+      "name": "众望布艺",
+      "boards": 1,
+      "sector": "服装家纺",
+      "seal_amount": 2002,
+      "first_seal": "13:48",
+      "status": "回封"
+    },
+    {
+      "code": "605033",
+      "name": "美邦股份",
+      "boards": 1,
+      "sector": "农化制品",
+      "seal_amount": 1564,
+      "first_seal": "10:53",
+      "status": "回封"
+    },
+    {
+      "code": "605378",
+      "name": "野马电池",
+      "boards": 1,
+      "sector": "电池",
+      "seal_amount": 6163,
+      "first_seal": "09:35",
+      "status": "封住"
+    },
+    {
+      "code": "688592",
+      "name": "司南导航",
+      "boards": 1,
+      "sector": "通信设备",
+      "seal_amount": 2519,
+      "first_seal": "13:43",
+      "status": "封住"
+    },
+    {
+      "code": "920505",
+      "name": "九菱科技",
       "boards": 1,
       "sector": "通用设备",
-      "seal_amount": 6670,
-      "first_seal": "10:09",
+      "seal_amount": 1769,
+      "first_seal": "14:07",
       "status": "封住"
     }
   ]

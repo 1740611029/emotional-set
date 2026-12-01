@@ -307,9 +307,17 @@ function normalize(c) {
   const info = c.info || {};
   const stat = c.stat || {};
   const tags = (c.tag && c.tag.tags) || [];
+  // 两个格子都看：
+  //   ① image.urls —— 普通发帖的配图
+  //   ② share.display_info.images[].url —— 「同花顺原图未经编辑」认证帖的配图（2026-12-01 实测）
+  // 同一条帖子的图可能分布在两个格子里，合并后去重，一起显示
   const imgs = (c.image && c.image.urls) || [];
+  const shareImgs = (c.share && c.share.display_info && c.share.display_info.images) || [];
+  const rawUrls = [...imgs, ...shareImgs.map((img) => img && img.url)];
   // 只保留合法的 http(s) 直链，页面直接热链加载（u.thsi.cn CDN 无防盗链，已实测）
-  const imageUrls = imgs.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u));
+  const imageUrls = [...new Set(rawUrls)].filter(
+    (u) => typeof u === 'string' && /^https?:\/\//.test(u),
+  );
   const raw = (c.abstract && c.abstract.content) || '';
   const text = raw
     .replace(/<br\s*\/?>/gi, '\n')
@@ -501,12 +509,16 @@ async function main() {
         fresh.push(item);
         continue;
       }
-      // 回填：接口每次返回最近一页内容，对已收录但缺图片 URL 的旧帖就地补齐（能补多少补多少）
+      // 回填：接口每次返回最近一页内容，对已收录的旧帖就地补齐图片 URL（能补多少补多少）
+      // 取两个格子的并集：保留已有 URL，只增不删（避免覆盖掉此前已抓到的图）
       const idx = posts.findIndex((p) => p.id === item.id);
-      if (idx >= 0 && item.image_urls.length && !(posts[idx].image_urls || []).length) {
-        posts[idx].image_urls = item.image_urls;
-        posts[idx].images = item.image_urls.length;
-        backfilled++;
+      if (idx >= 0 && item.image_urls.length) {
+        const merged = [...new Set([...(posts[idx].image_urls || []), ...item.image_urls])];
+        if (merged.length > (posts[idx].image_urls || []).length) {
+          posts[idx].image_urls = merged;
+          posts[idx].images = merged.length;
+          backfilled++;
+        }
       }
     }
 
