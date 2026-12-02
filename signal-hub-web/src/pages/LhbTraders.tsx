@@ -557,7 +557,7 @@ function DailyView({ dates, rowsFor }: { dates: string[]; rowsFor: (date: string
         >
           {dates.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
-        <span className="text-xs text-slate-400">共 {rows.length} 条操作（单日榜口径，按净额绝对值排序）</span>
+        <span className="text-xs text-slate-400">共 {rows.length} 条操作（单日榜口径，按游资名字拼音升序排序）</span>
       </div>
       <div className="overflow-auto rounded-lg border border-slate-100 flex-1 min-h-0">
         <table className="w-full min-w-[860px]">
@@ -661,7 +661,10 @@ export function LhbTraders() {
         else map.set(record.date, [row]);
       }
     }
-    for (const list of map.values()) list.sort((a, b) => Math.abs(b.net) - Math.abs(a.net));
+    // 每日动向按游资名字升序（中文按拼音，A→Z）；同名游资的多条记录沿用净额绝对值倒序
+    for (const list of map.values()) {
+      list.sort((a, b) => a.trader.localeCompare(b.trader, 'zh-CN') || Math.abs(b.net) - Math.abs(a.net));
+    }
     return map;
   }, [dailyView]);
 

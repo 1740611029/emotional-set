@@ -512,6 +512,30 @@ def update_display_snapshots(progress: Progress | None = None) -> dict:
     return results
 
 
+def update_lhb_traders(progress: Progress | None = None) -> dict:
+    """龙虎榜知名游资日更（只读展示层，不参与任何信号计算）。
+
+    供「重建信号数据.bat」手动重建入口调用：从本地最新日期补到今天并重算
+    lhb-traders.json，让点一个 bat 就能补齐全部展示数据。
+    与服务端 lhb_daily 定时任务是同一入口、互不冲突；失败只告警，
+    不阻断指数/板块/机构/ETF 主线。
+    """
+    progress = progress or Progress()
+    try:
+        from lhb_traders import run_daily_update  # noqa: PLC0415
+
+        result = run_daily_update()
+    except Exception as exc:  # noqa: BLE001  # 展示层失败不得阻断主链
+        detail = f"{type(exc).__name__}: {exc}"
+        print(f"[bootstrap] 龙虎榜游资更新失败（已跳过）：{detail}", flush=True)
+        return {"status": "failed", "error": detail}
+    if result.get("status") == "ok":
+        progress.update("lhb", f"龙虎榜游资更新至 {result['last']}")
+    elif result.get("error"):
+        print(f"[bootstrap] 龙虎榜游资更新告警：{result['error']}", flush=True)
+    return result
+
+
 def refresh_daily(progress: Progress | None = None) -> dict:
     """收盘后刷新：先补原始日线，再由调用方重建 JSON。
 

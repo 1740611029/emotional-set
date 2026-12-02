@@ -52,6 +52,12 @@ import pandas as pd
 sys_path = str(Path(__file__).resolve().parent)
 if sys_path not in sys.path:
     sys.path.insert(0, sys_path)
+# server 包在项目根目录。以 `python pipeline\xxx.py` 启动时 sys.path[0] 是 pipeline，
+# 当前工作目录（项目根）并不自动进入 sys.path，compute()/failed() 里的
+# `from server.snapshot import now_iso` 会报 No module named 'server'。显式补项目根。
+_project_root = str(Path(__file__).resolve().parents[1])
+if _project_root not in sys.path:
+    sys.path.insert(0, _project_root)
 
 from fetch_etf_share_flow import is_broad  # noqa: E402  复用同一白名单，避免两套口径漂移
 from fetch_market import EmRateLimitedError, call_with_retry  # noqa: E402

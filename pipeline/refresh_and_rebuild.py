@@ -23,6 +23,7 @@ from bootstrap import (  # noqa: E402
     update_display_snapshots,
     update_etf,
     update_etf_share_flow,
+    update_lhb_traders,
 )
 
 LABELS = {
@@ -137,6 +138,16 @@ def main(*, force: bool = False) -> int:
         as_of = item.get("as_of") or "—"
         detail = f"（{item.get('error')}）" if state == "失败" else ""
         print(f"[rebuild] 展示产物 {name}：{state}（as_of={as_of}）{detail}")
+    # 龙虎榜游资独立展示线：手动重建一并补齐，免得单点 bat 后还停在旧交易日。
+    # 失败只告警不阻断主链；与服务端 lhb_daily 定时任务共用同一入口、互不冲突。
+    lhb = update_lhb_traders(progress)
+    lhb_state = lhb.get("status")
+    if lhb_state == "ok":
+        print(f"[rebuild] 龙虎榜游资：更新至 {lhb.get('last')}（新拉 {len(lhb.get('fetched') or [])} 个交易日）")
+    elif lhb_state == "up_to_date":
+        print(f"[rebuild] 龙虎榜游资：已覆盖 {lhb.get('last')}，跳过")
+    else:
+        print(f"[rebuild] 龙虎榜游资：失败/跳过（{lhb.get('error') or lhb_state}）")
     report_after(result.get("after") or data_gap())
     return 0
 
