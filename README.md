@@ -1,7 +1,12 @@
-# SignalHub · 股市顶部/底部信号可视化
+﻿# SignalHub · 量化交易者辅助数据展示
 
-基于**确认型信号**（候选 → 1-3 个交易日 → 价格/动量/量能三层确认）的指数信号站点。
-前端为 React + Vite，后端为 Python + FastAPI，信号计算复用经过回归验证的确认型多因子算法。
+面向量化交易者的辅助数据展示站点。**原核心功能「指数顶底信号可视化 + 板块趋势」**
+（多因子评分 + 价格/动量/量能三层确认、板块四态判据）**已于 2026-11-20 关闭前端页面，
+2026-12-03 停止信号产物自动生成**（index-signals.json / sector-trends.json 不再写入）。
+当前在服役页面：ETF 放量、机构多空单、龙虎榜知名游资、连板周期、博主动态。
+顶底信号相关代码与研究文档完整保留，供后续研究/回归比对使用。
+
+前端为 React + Vite，后端为 Python + FastAPI。
 
 ## 快速开始
 
@@ -23,17 +28,17 @@ python start.py
 
 环境变量：`HOST`（默认 `127.0.0.1`）、`PORT`（默认 `8000`）、`REFRESH_SECONDS`（默认 `30`）。
 
-## 什么时候会重建信号
+## 什么时候会刷新数据（index-signals / sector-trends 已于 2026-12-03 停止生成）
 
 **每次启动都会先看数据有没有更新。** 本地日线落后于最近已完成交易日时，服务会**先补齐、补齐之后才出首屏数据**；
-页面消费的三条线（指数 / 机构 / ETF）阻塞补齐，板块日线无页面消费、全量补齐要 10-30 分钟，交给后台线程。
+页面消费的五条线（指数 / 机构 / ETF / 宽基净流入 / 6 年宽基净流入）阻塞补齐，板块日线无页面消费、全量补齐要 10-30 分钟，交给后台线程。
 补齐失败（无网络、或数据源当天尚未发布）不阻断启动，会用现有数据照常启动，**下一轮缺口检查会再试**。
 
 | 触发 | 时机 | 是否拉行情 | 是否写盘 |
 | --- | --- | --- | --- |
-| 启动 | 每次运行 | 落后于最近交易日时补齐（指数/机构/ETF 阻塞，板块后台） | 是 |
+| 启动 | 每次运行 | 落后于最近交易日时补齐（五主线阻塞，板块后台） | 是 |
 | 盘中与盘后 | 每 10 分钟检查一次缺口 | 仅落后时增量拉取；已覆盖时零请求 | 是 |
-| 收盘任务 | 交易日 17:00 起 | 是（增量拉日线 + 涨停池展示产物） | 是 |
+| 收盘任务 | 交易日 17:00 起 | 是（增量拉日线 + ETF 放量事件 + 涨停池展示产物） | 是 |
 | 龙虎榜日更 | 交易日 20:00 / 22:00 | 是（拉当日榜单） | 是 |
 | 手动 | 随时 | 可选（见下） | 是 |
 
@@ -41,23 +46,23 @@ python start.py
 > 按 10 分钟间隔继续重试（盘中同样重试），不会因为「17:00 试过一次」就当天放弃。
 > 补齐状态可在 `GET /api/health` 的 `freshness` / `fresh_check` / `progress` / `backfill` 字段查看。
 
-### 手动重建
+### 手动刷新（只重建 etf-volume-events.json）
 
 ```bat
-重建信号数据.bat              :: Windows，交互选择：回车=仅重建
-重建信号数据.bat fetch       :: 先补落后的日线，再重建
-重建信号数据.bat fetch --force :: 忽略“当日已补齐”标记，强制再拉一次
+更新数据.bat               :: Windows，补齐落后数据线 + 重建产物（默认）
+更新数据.bat --force       :: 忽略"今日已补齐"标记，强制再拉一次
 ```
 
 ```bash
-./rebuild.sh                   # macOS / Linux，仅重建
-./rebuild.sh fetch             # 先补数据再重建
+./update-data.sh               # macOS / Linux，先补数据再重建（默认）
+./update-data.sh rebuild       # 仅用磁盘现有 CSV 重建
 ```
 
 仅重建等价于 `.venv\Scripts\python.exe pipeline\build_dashboard.py`；
 先补数据再重建等价于 `.venv\Scripts\python.exe pipeline\refresh_and_rebuild.py`。
 
-- 重建前会打印当前生效的算法（`ACTIVE_ALGORITHM`）与版本号；
+- 2026-12-03 起：手动刷新**只重建 etf-volume-events.json**（ETF 放量页 L3 标记数据源）；
+- index-signals.json / sector-trends.json 已停止生成（对应页面下线）。如需手动生成信号产物供研究/回归，可单独调 build_dashboard.build_indices() / build_sectors() 后用 protected_write 落盘；
 - 校验失败时不会写盘，旧数据保持不变；
 - **重建后无需重启服务**，调度器检测到文件变化后 30 秒内自动刷新快照；
 - 重建是幂等的：数据未变化时产出字节级一致的文件。
@@ -128,7 +133,7 @@ pipeline/            信号流水线（扁平 import，保持与原研究项目�
   build_dashboard.py   组装前端 JSON
   io_utils.py, schemas.py  校验与原子写入
   bootstrap.py         原始数据补齐与增量刷新（含新鲜度判定）
-  refresh_and_rebuild.py 先补落后的日线再重建 JSON（供「重建信号数据.bat fetch」）
+  refresh_and_rebuild.py 先补落后的数据线再重建 JSON（供「更新数据.bat」默认入口）
   sector_source_survey.py 板块数据源换源影响调研（只出报告，不改口径）
   sector_source_migration.py, breadth_source_migration.py  换源前后四态/宽度/信号对照（只写 data/research/）
   compare_snapshot.py  信号事实回归比对
@@ -155,7 +160,7 @@ signal-hub-web/      前端（React + Vite + Tailwind）
 > `/api/sectors/{code}/stocks` 接口。根路径 `/` 现重定向至发文页。
 > 同批移除三项已无消费页面的定时任务：**刷新快照 / 盘中实时快照 / 晚间补齐**；
 > **收盘任务**改为只刷新机构、ETF、连板等仍在服役页面的数据，不再自动重算指数/板块信号产物
-> （如需重建走「重建信号数据.bat」手动触发）。龙虎榜日更、发文提醒保留。
+> （如需手动刷新走「更新数据.bat」）。龙虎榜日更、发文提醒保留。
 > 2026-11-24（sched-v5.0）：改为**启动即补齐**落后数据、**盘中每 10 分钟复查缺口**；
 > 收盘任务按「是否真的覆盖最近交易日」判完成（源未发布继续重试，不再当天放弃）；
 > 板块日线无页面消费，由启动后的后台线程补齐。
@@ -186,7 +191,11 @@ bigwave 算法）起不再输出旧 swing 口径的 precision 矩阵块，服务
 python pipeline/compare_snapshot.py --baseline <旧 index-signals.json> --current data/index-signals.json
 ```
 
-## 板块数据计算口径（原「板块趋势」页，页面已于 2026-11-20 下线；数据仍供快照与信号使用）
+## 板块数据计算口径（原「板块趋势」页，页面已于 2026-11-20 下线；2026-12-03 起 sector-trends.json 停止生成）
+
+> 本节为算法留痕文档。生产侧 2026-12-03 起 `build_dashboard.py` 不再调用 `build_sectors()`。
+> 如需手动生成板块产物，可单独调用 `build_dashboard.build_sectors()` 后用 `protected_write('sector-trends.json', ..., compact_arrays=True)` 落盘。
+> 以下口径说明逐行保留，供后续研究与回归比对。
 
 - **清单与数据源**：90 个同花顺细分行业指数（881xxx），清单由 akshare
   `stock_board_industry_name_ths` 动态返回并固化进 `data/raw/sectors-ths-industry-manifest.json`
@@ -258,7 +267,11 @@ python pipeline/compare_snapshot.py
 东财 v2.0 产物备份 `data/research/source-eval/manifests-before-migration-20261114/sector-trends.json.before-migration`
 （`v2.0-em-source`，as_of 2026-11-11）。
 
-## 信号算法（当前 `index-bigwave-bottom-v1.0`）
+## 信号算法（当前 `index-bigwave-bottom-v1.0`；2026-12-03 起 index-signals.json 停止生成）
+
+> 本节为算法留痕文档。生产侧 2026-12-03 起 `build_dashboard.py` 不再调用 `build_indices()`。
+> 如需手动生成指数信号产物，可单独调用 `build_dashboard.build_indices()` 后用 `protected_write('index-signals.json', ...)` 落盘。
+> 以下算法说明逐行保留，供后续研究与回归比对。
 
 生产信号由 `pipeline/confirmed_index_signals.py` 生成，`ACTIVE_ALGORITHM` 三选一：
 `bigwave`（现行）/ `swing`（回滚）/ `legacy`（回滚）。
@@ -372,3 +385,5 @@ python pipeline/institution_positions.py --force     # 忽略缓存重抓
 仍然异常时可 `启动.bat --restart`（等同默认，先结束再启动）；换端口：`set PORT=8080` 后重新运行。
 
 **只看到收盘数据？** 非交易时段（含周末与节假日）不会请求实时行情，属预期行为。
+
+

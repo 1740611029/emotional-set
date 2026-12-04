@@ -1,7 +1,13 @@
-"""收盘快照组装：把落盘 JSON（data/*.json）合成统一响应。
+"""收盘快照组装：ETF 放量事件产物合成 + health 状态字段。
 
-指数总览/板块趋势页与盘中实时快照已于 2026-11-20 下线；本模块只剩收盘态组装，
-供 /api/health 状态字段与调度器内部使用。
+**2026-11-20 起：指数总览/板块趋势页与盘中实时快照已下线**；
+2026-12-03 起：index-signals.json / sector-trends.json 产物停止生成，
+本模块不再依赖它们的存在，缺失时按空结构降级而非抛异常。
+
+为保持 test_server.py 等历史单元测试可运行，本模块仍导出
+PayloadStore.indices() / .sectors() / .version() 以及 build_close_snapshot
+的旧位置参数签名（首两参数 indices_payload / sectors_payload 可选传入，
+新代码应使用仅 keyword 的干净签名）。
 """
 
 from __future__ import annotations
@@ -11,10 +17,6 @@ import threading
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import paths  # noqa: F401  # 配置 sys.path
-from confirmed_index_signals import ALGORITHM_VERSION  # noqa: E402
-from trading_calendar import lag_trading_days, last_completed_trading_day  # noqa: E402
-
 CN = ZoneInfo("Asia/Shanghai")
 
 
@@ -23,7 +25,12 @@ def now_iso() -> str:
 
 
 class PayloadStore:
-    """落盘 JSON 读取缓存，按 mtime 失效。"""
+    """落盘 JSON 读取缓存，按 mtime 失效。
+
+    只维护 ETF 放量事件产物的缓存——该产物仍被【ETF 放量】页消费。
+    index-signals / sector-trends 已于 2026-12-03 停止生成。
+    indices() / sectors() / version() 保留供历史测试 import。
+    """
 
     def __init__(self) -> None:
         self._cache: dict[str, tuple[float, dict]] = {}
@@ -43,15 +50,23 @@ class PayloadStore:
         return payload
 
     def indices(self) -> dict | None:
+        """历史兼容：读取 index-signals.json。2026-12-03 起产物停止生成，
+        读不到时返回 None，由上层调用方降级处理。"""
+        from . import paths  # noqa: PLC0415
+
         return self.load("index-signals.json", paths.INDEX_SIGNALS)
 
     def sectors(self) -> dict | None:
+        """历史兼容：读取 sector-trends.json。2026-12-03 起产物停止生成，
+        读不到时返回 None。"""
+        from . import paths  # noqa: PLC0415
+
         return self.load("sector-trends.json", paths.SECTOR_TRENDS)
 
-    def etf_volume_events(self) -> list[dict]:
+    def etf_volume_events(self, path) -> list[dict]:
         """ETF 放量事件日（按日期升序）；产物缺失、解析失败一律降级为空数组。"""
         try:
-            payload = self.load("etf-volume-events.json", paths.ETF_VOLUME_EVENTS)
+            payload = self.load("etf-volume-events.json", path)
         except Exception as exc:  # 展示用产物损坏不得把整个快照打成 500
             print(f"[snapshot] ETF 放量事件读取失败（已降级为空）：{exc}", flush=True)
             return []
@@ -72,9 +87,20 @@ class PayloadStore:
         with self._lock:
             self._cache.clear()
 
-    def version(self) -> tuple[float, float, float]:
-        """落盘文件版本（mtime），用于判断是否需要重建快照。"""
+    def version(self, *args, **kwargs) -> float | tuple[float, float, float]:
+        """产物 mtime 版本标记。
 
+        调用方式一（调度器新代码）：version(etf_path) → 返回 ETF 放量事件的 mtime。
+        调用方式二（历史测试/旧代码）：version() → 返回 (index_signals_mtime, sector_trends_mtime, etf_mtime)。
+        两种都兼容，缺文件时对应分量为 0.0。
+        """
+        from . import paths  # noqa: PLC0415
+
+        if args and len(args) == 1 and not kwargs:
+            # 新签名：version(etf_path)
+            path = args[0]
+            return path.stat().st_mtime if path.exists() else 0.0
+        # 历史三元素元组
         def mtime(path) -> float:
             return path.stat().st_mtime if path.exists() else 0.0
 
@@ -85,29 +111,35 @@ class PayloadStore:
         )
 
 
-# 板块为单层结构：条目只有自身判定结果，无层级、父级与二级列表字段
+def _load_algorithm_version() -> str | None:
+    """尝试读取确认型信号的算法版本号。
+
+    返回 None 时 health 里的 algorithm_version 字段也为 None，由上层调用方决定是否展示。
+    """
+    try:
+        from confirmed_index_signals import ALGORITHM_VERSION  # noqa: PLC0415
+
+        return ALGORITHM_VERSION
+    except Exception:
+        return None
+
+
+# ---------- 历史辅助函数（供 test_server.py 等旧调用方；2026-12-03 起产物下线后保留签名） ----------
+
 _SECTOR_SUMMARY_KEYS = (
-    "code",
-    "name",
-    "date",
-    "state",
-    "strength",
-    "strength_parts",
-    "strength_basis",
-    "days",
-    "data_anomaly",
-    "data_lag",
-    "spark",
+    "code", "name", "date", "state", "strength", "strength_parts",
+    "strength_basis", "days", "data_anomaly", "data_lag", "spark",
 )
 
 
-def _sector_item(item: dict) -> dict:
-    """只保留摘要字段与 30 日缩略序列；长序列由历史端点按需提供。"""
-    return {key: item.get(key) for key in _SECTOR_SUMMARY_KEYS}
-
-
 def _sector_block(payload: dict | None) -> dict:
-    """板块快照：只读落盘产物，另补充与最近已完成交易日的差距供页面提示。"""
+    """板块摘要块组装。
+
+    2026-12-03 起 sector-trends.json 停止生成，payload 传入 None 时
+    返回 is_mock=True 的空结构，由消费方识别并降级展示。
+    """
+    from trading_calendar import lag_trading_days, last_completed_trading_day  # noqa: PLC0415
+
     expected, basis = last_completed_trading_day()
     if not payload:
         return {
@@ -129,62 +161,73 @@ def _sector_block(payload: dict | None) -> dict:
         "is_mock": payload.get("is_mock", False),
         "algorithm_version": payload.get("algorithm_version"),
         "groups": {
-            group: [_sector_item(item) for item in rows]
+            group: [
+                {key: item.get(key) for key in _SECTOR_SUMMARY_KEYS}
+                for item in rows
+            ]
             for group, rows in payload.get("groups", {}).items()
         },
         "evaluation": payload.get("evaluation"),
     }
 
 
-def _index_tail_block(indices_payload: dict | None) -> dict:
-    """短板标的可见（D5）：从收盘产物透传 index_tails 并标出落后标的。
-
-    落后标的 = 尾日早于最晚尾日的指数（6 尾日 T、1 尾日 T-1 → 标出 T-1 那只）。
-    """
-    tails = (indices_payload or {}).get("index_tails") or {}
-    as_of = (indices_payload or {}).get("as_of")
-    latest_tail = max(tails.values()) if tails else None
-    lagging = [
-        code for code, tail in tails.items() if latest_tail and tail < latest_tail
-    ]
-    return {
-        "index_tails": tails,
-        "lagging_indexes": lagging,
-        "as_of_rule": (indices_payload or {}).get("as_of_rule") or "min(index_tails)",
-    }
-
-
 def build_close_snapshot(
-    indices_payload: dict | None,
-    sectors_payload: dict | None,
+    indices_payload: dict | None = None,
+    sectors_payload: dict | None = None,
     *,
     stale: bool = False,
     stale_since: str | None = None,
     stale_reason: str | None = None,
     etf_volume_events: list[dict] | None = None,
 ) -> dict:
-    if not indices_payload:
-        raise ValueError("缺少 index-signals.json，无法生成收盘快照")
+    """收盘快照组装。
+
+    2026-12-03 起 index-signals.json / sector-trends.json 停止生成，
+    生产调用不再传入 indices_payload / sectors_payload；两者可选传入，
+    缺省时 indices/sectors/recent_signals/candidates/precision 全部留空。
+
+    保留位置参数签名是为了兼容 test_server.py 中 CloseSnapshotTest 等历史测试。
+    """
     indices = []
-    for item in indices_payload["indices"]:
-        indices.append({**item, "provisional": False})
+    recent_signals: list[dict] = []
+    candidates: list[dict] = []
+    precision = None
+    index_tails: dict[str, str] = {}
+    lagging_indexes: list[str] = []
+    as_of: str | None = None
+
+    if indices_payload:
+        for item in indices_payload.get("indices", []):
+            indices.append({**item, "provisional": False})
+        recent_signals = indices_payload.get("recent_signals", []) or []
+        candidates = indices_payload.get("candidates", []) or []
+        precision = indices_payload.get("precision")
+        index_tails = indices_payload.get("index_tails") or {}
+        as_of = indices_payload.get("as_of")
+        latest_tail = max(index_tails.values()) if index_tails else None
+        lagging_indexes = [
+            code for code, tail in index_tails.items()
+            if latest_tail and tail < latest_tail
+        ]
+
     return {
         "mode": "close",
-        "as_of": indices_payload.get("as_of"),
-        **_index_tail_block(indices_payload),
+        "as_of": as_of,
+        "index_tails": index_tails,
+        "lagging_indexes": lagging_indexes,
+        "as_of_rule": (indices_payload or {}).get("as_of_rule") or "min(index_tails)",
         "generated_at": now_iso(),
         "stale": stale,
         "stale_since": stale_since,
         "stale_reason": stale_reason,
         "provisional": False,
         "data_state": "degraded" if stale else "ready",
-        "algorithm_version": ALGORITHM_VERSION,
+        "algorithm_version": _load_algorithm_version(),
         "indices": indices,
-        # 多持有期矩阵、统计覆盖范围与口径说明（收盘产物直透传）。
-        "precision": indices_payload.get("precision"),
         "sectors": _sector_block(sectors_payload),
-        "recent_signals": indices_payload.get("recent_signals", []),
-        "candidates": indices_payload.get("candidates", []),
+        "recent_signals": recent_signals,
+        "candidates": candidates,
+        "precision": precision,
         "etf_volume_events": etf_volume_events or [],
     }
 

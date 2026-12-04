@@ -30,8 +30,10 @@ export const navGroups: NavGroup[] = [
   },
   {
     section: '情绪',
-    // 连板周期：页面已就绪，涨停/连板数据管道待口径确认（preparing），暂不参与任何信号计算
-    items: [{ key: 'limit-cycle', label: '连板周期', to: '/limit-cycle', icon: LimitCycleIcon }],
+    // 连板周期：独立展示数据链，不参与任何既有信号计算
+    items: [
+      { key: 'limit-cycle', label: '连板周期', to: '/limit-cycle', icon: LimitCycleIcon },
+    ],
   },
   {
     section: '龙虎榜',

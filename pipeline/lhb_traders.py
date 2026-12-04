@@ -181,14 +181,36 @@ def fetch_day(date8: str, errors: list[str]) -> bool:
     return True
 
 
+def _trading_day_set() -> set[str] | None:
+    """已缓存交易日历 → YYYYMMDD 集合；无日历时返回 None，由调用方按工作日近似。"""
+    from trading_calendar import trading_days  # noqa: PLC0415
+
+    days = trading_days()
+    return {day.strftime("%Y%m%d") for day in days} if days else None
+
+
+def _is_trading_day(date8: str, day_set: set[str] | None) -> bool:
+    """是否交易日：有日历按日历，无日历退回周一至周五。"""
+    if day_set is not None:
+        return date8 in day_set
+    return datetime.strptime(date8, "%Y%m%d").weekday() < 5
+
+
 def fetch_range(start8: str, end8: str, *, force: bool = False) -> list[str]:
-    """逐日拉取 [start, end] 内有数据的交易日。返回成功落盘的日期列表（YYYYMMDD）。"""
+    """逐交易日拉取 [start, end] 内有数据的日期。返回成功落盘的日期列表（YYYYMMDD）。
+
+    只遍历交易日：周末/节假日不请求，避免对根本没有榜单的日期发无效请求。
+    """
     RAW.mkdir(parents=True, exist_ok=True)
+    day_set = _trading_day_set()
     fetched: list[str] = []
     cur = datetime.strptime(start8, "%Y%m%d").date()
     end = datetime.strptime(end8, "%Y%m%d").date()
     while cur <= end:
         date8 = cur.strftime("%Y%m%d")
+        if not _is_trading_day(date8, day_set):
+            cur += timedelta(days=1)
+            continue
         # 汇总与席位明细都完整落盘才算已完成，缺一重拉（此前中断可能只留下汇总）
         if ((RAW / f"detail_{date8}.csv").exists()
                 and (RAW / f"seats_{date8}.csv").exists() and not force):
@@ -583,18 +605,26 @@ def latest_raw_date() -> str | None:
 
 
 def run_daily_update(*, force_board: bool = False) -> dict:
-    """服务端调度入口：补齐最近未拉取日期并重算产物。返回简要结果。"""
+    """服务端调度入口：补齐到最近已完成交易日并重算产物。返回简要结果。
+
+    终点不用 `today`：当日收盘前（以及龙虎榜尚未发布的时段）榜单并不存在，
+    按自然日请求会得到空结果并被误报成接口失败。与其余数据线统一用
+    `last_completed_trading_day()` 作口径，周末与节假日也不再请求。
+    """
+    from trading_calendar import last_completed_trading_day  # noqa: PLC0415
+
+    end = last_completed_trading_day()[0].replace("-", "")
     last = latest_raw_date()
-    today = datetime.now(CN).strftime("%Y%m%d")
     if last is None:
-        start = (datetime.now(CN) - timedelta(days=DEFAULT_WINDOW_DAYS)).strftime("%Y%m%d")
+        start = (datetime.strptime(end, "%Y%m%d") - timedelta(days=DEFAULT_WINDOW_DAYS)).strftime("%Y%m%d")
     else:
         start = (datetime.strptime(last, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
-    if start > today:
+    if start > end:
         return {"status": "up_to_date", "last": last}
     errors: list[str] = []
-    fetched = fetch_range(start, today)
-    print(f"[lhb] 日更拉取 {start}-{today}：{len(fetched)} 个交易日有数据", flush=True)
+    fetched = fetch_range(start, end)
+    print(f"[lhb] 日更拉取 {start}-{end}（截至最近已完成交易日）：{len(fetched)} 个交易日有数据",
+          flush=True)
     ensure_board_map(force=force_board)
     payload = rebuild_output()
     return {"status": "ok", "last": payload["as_of"], "fetched": fetched, "errors": errors}

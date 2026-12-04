@@ -1,8 +1,12 @@
-"""先补原始日线，再重建前端 JSON；供「重建信号数据.bat」的补数据开关调用。
+﻿"""先补原始日线，再重建前端 JSON；供「更新数据.bat」的补数据开关调用。
 
 判定口径与服务启动时完全一致：只有本地日线落后于最近已完成交易日才做增量拉取。
 没补到（源尚未发布或拉取失败）不会记为完成，下次运行还会再拉（`--force` 可强制）。
-本模块只做编排与日志，不参与任何顶部/底部信号或板块趋势计算。
+
+**2026-12-03 起**：build_dashboard.main() 只生成 etf-volume-events.json。
+index-signals.json / sector-trends.json 已停止生成（对应页面已于 2026-11-20 下线），
+如需手动生成信号产物（研究/回归用），可直接调 build_dashboard.build_indices()
+或 build_dashboard.build_sectors() 后用 io_utils.protected_write 落盘。
 """
 
 from __future__ import annotations
@@ -28,7 +32,6 @@ from bootstrap import (  # noqa: E402
 
 LABELS = {
     "indices": "指数",
-    "sectors": "板块",
     "institutions": "机构",
     "etf": "ETF",
     "etf_share_flow": "ETF净流入",
@@ -47,6 +50,8 @@ def report_after(gap: dict) -> None:
         print(f"[rebuild] 数据已覆盖最近交易日 {gap['expected']}，重建完成")
         return
     for key in gap["stale"]:
+        if key not in LABELS:  # 已下线的数据线（sectors 等）不再告警
+            continue
         lag = gap["lag"].get(key)
         print(
             f"[rebuild] WARNING：{LABELS.get(key, key)} 仍停在 {gap['local'].get(key) or '—'}，"
@@ -94,7 +99,11 @@ def describe_share_flow(flow: dict) -> str:
 def main(*, force: bool = False) -> int:
     progress = Progress()
     print(f"[rebuild] {describe(data_gap())}")
-    result = ensure_fresh_data(progress, force=force)
+    # 2026-12-03：sector-trends.json 停止生成，板块日线不再由手动补齐入口拉取
+    # （90 个同花顺板块 × 每批 5s 休息 ≈ 10-15 分钟，且无消费方）。
+    # 需要手动补板块日线时直接调 `python -m pipeline.bootstrap`。
+    LINES = ("indices", "institutions", "etf", "etf_share_flow", "etf_broad_inflow_6y")
+    result = ensure_fresh_data(progress, force=force, lines=LINES)
     refreshed = result.get("refreshed") or {}
     # ETF 单独一行，三条主线的文案与分支保持原样
     etf = refreshed.get("etf") or update_etf(progress)
@@ -108,8 +117,6 @@ def main(*, force: bool = False) -> int:
         parts = []
         if "indices" in core:
             parts.append(f"指数 {len(core['indices'] or [])} 个有更新")
-        if "sectors" in core:
-            parts.append(f"板块 {core['sectors'] or 0} 个有更新")
         if "institutions" in core:
             parts.append(f"机构 {(core['institutions'] or {}).get('status', '-')}")
         print(f"[rebuild] 增量拉取：{'、'.join(parts)}")
@@ -159,3 +166,4 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     sys.exit(main(force=args.force))
+

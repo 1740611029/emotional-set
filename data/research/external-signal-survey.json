@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T13:43:52+08:00",
+  "generated_at": "2026-12-03T16:41:44+08:00",
   "preregistered": {
     "correlation_threshold": 0.6,
     "correlation_min_samples": 30,
@@ -573,12 +573,12 @@
           "interval_overlap": true
         },
         {
-          "resolved": 41,
-          "rate": 0.902439,
-          "delta": -0.046279,
+          "resolved": 42,
+          "rate": 0.904762,
+          "delta": -0.043956,
           "wilson95": [
-            0.774523,
-            0.961403
+            0.779349,
+            0.962338
           ],
           "interval_overlap": true
         }
@@ -620,7 +620,7 @@
         "qvix_50": {
           "correlation": 0.46929,
           "correlation_dim": "volatility_bottom_bottom",
-          "coverage": 2808,
+          "coverage": 2811,
           "validation": {
             "0.1": {
               "total": 6,
@@ -660,7 +660,7 @@
         "below_net_asset_ratio": {
           "correlation": 0.42085,
           "correlation_dim": "trend_top_top",
-          "coverage": 5259,
+          "coverage": 5262,
           "validation": {
             "0.1": {
               "total": 8,
@@ -700,7 +700,7 @@
         "margin_balance": {
           "correlation": 0.525811,
           "correlation_dim": "trend_top_top",
-          "coverage": 3984,
+          "coverage": 3987,
           "validation": {
             "0.1": {
               "total": 6,
@@ -740,7 +740,7 @@
         "margin_turnover": {
           "correlation": 0.533461,
           "correlation_dim": "position_bottom_bottom",
-          "coverage": 3984,
+          "coverage": 3987,
           "validation": {
             "0.1": {
               "total": 6,
@@ -1340,7 +1340,7 @@
         "qvix_50": {
           "correlation": 0.252312,
           "correlation_dim": "volatility_bottom_bottom",
-          "coverage": 2808,
+          "coverage": 2811,
           "validation": {
             "0.1": {
               "total": 8,
@@ -1380,7 +1380,7 @@
         "below_net_asset_ratio": {
           "correlation": -0.211019,
           "correlation_dim": "position_top_top",
-          "coverage": 3946,
+          "coverage": 3949,
           "validation": {
             "0.1": {
               "total": 8,
@@ -1420,7 +1420,7 @@
         "margin_balance": {
           "correlation": 0.557966,
           "correlation_dim": "trend_top_top",
-          "coverage": 3946,
+          "coverage": 3949,
           "validation": {
             "0.1": {
               "total": 10,
@@ -1460,7 +1460,7 @@
         "margin_turnover": {
           "correlation": 0.471607,
           "correlation_dim": "position_bottom_bottom",
-          "coverage": 3946,
+          "coverage": 3949,
           "validation": {
             "0.1": {
               "total": 10,
@@ -1652,7 +1652,7 @@
         "qvix_50": {
           "correlation": -0.107989,
           "correlation_dim": "trend_top_top",
-          "coverage": 1614,
+          "coverage": 1617,
           "validation": {
             "0.1": {
               "total": 5,
@@ -1692,7 +1692,7 @@
         "below_net_asset_ratio": {
           "correlation": -0.222982,
           "correlation_dim": "position_top_top",
-          "coverage": 1614,
+          "coverage": 1617,
           "validation": {
             "0.1": {
               "total": 4,
@@ -1732,7 +1732,7 @@
         "margin_balance": {
           "correlation": 0.504606,
           "correlation_dim": "trend_top_top",
-          "coverage": 1614,
+          "coverage": 1617,
           "validation": {
             "0.1": {
               "total": 5,
@@ -1772,7 +1772,7 @@
         "margin_turnover": {
           "correlation": 0.552801,
           "correlation_dim": "position_bottom_bottom",
-          "coverage": 1614,
+          "coverage": 1617,
           "validation": {
             "0.1": {
               "total": 7,
@@ -1798,12 +1798,12 @@
             },
             "0.2": {
               "total": 8,
-              "resolved": 7,
-              "successes": 6,
-              "rate": 0.857143,
+              "resolved": 8,
+              "successes": 7,
+              "rate": 0.875,
               "wilson95": [
-                0.486872,
-                0.97432
+                0.529112,
+                0.977583
               ],
               "small_sample": true
             }
@@ -1855,9 +1855,9 @@
           "year": 2026,
           "segment": "outside",
           "total": 1,
-          "resolved": 0,
-          "successes": 0,
-          "rate": null
+          "resolved": 1,
+          "successes": 1,
+          "rate": 1.0
         },
         {
           "year": 2026,
@@ -1900,7 +1900,7 @@
         "qvix_50": {
           "correlation": 0.496336,
           "correlation_dim": "volatility_bottom_bottom",
-          "coverage": 2808,
+          "coverage": 2811,
           "validation": {
             "0.1": {
               "total": 4,
@@ -1940,7 +1940,7 @@
         "below_net_asset_ratio": {
           "correlation": 0.191947,
           "correlation_dim": "trend_top_top",
-          "coverage": 5259,
+          "coverage": 5262,
           "validation": {
             "0.1": {
               "total": 4,
@@ -1980,7 +1980,7 @@
         "margin_balance": {
           "correlation": 0.409575,
           "correlation_dim": "trend_top_top",
-          "coverage": 3984,
+          "coverage": 3987,
           "validation": {
             "0.1": {
               "total": 6,
@@ -2020,7 +2020,7 @@
         "margin_turnover": {
           "correlation": 0.414895,
           "correlation_dim": "position_bottom_bottom",
-          "coverage": 3984,
+          "coverage": 3987,
           "validation": {
             "0.1": {
               "total": 10,

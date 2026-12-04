@@ -1,8 +1,10 @@
-"""调度：启动/盘中/收盘都检查数据缺口并补齐，龙虎榜游资日更。
+﻿"""调度：启动/盘中/收盘都检查数据缺口并补齐，龙虎榜游资日更。
 
 2026-11-20：指数总览/板块趋势页下线，盘中实时快照任务移除。
 2026-11-24：启动即补齐（不再等 17:00）；盘中不再跳过调度；收盘任务按实际缺口判完成。
 2026-11-24：宽基 ETF 申购净流入纳入四条数据线，与其他页面同机制刷新（只读展示层）。
+2026-12-03：index-signals.json / sector-trends.json 顶底信号产物停止生成；
+              snapshot.py 不再强依赖它们，缺失时降级为不含信号数据的空快照。
 """
 
 from __future__ import annotations
@@ -29,7 +31,12 @@ DEFAULT_INTERVAL = 30
 # sched-v5.1：2026-11-24 宽基 ETF 申购净流入纳入与其他页面一致的数据线刷新（只读展示层）
 # sched-v5.2：2026-11-27 启动补齐移出 startup（后台执行），服务立刻监听端口；
 #             机构持仓无新增交易日时复用现有产物，不再每次重算 6 年窗口
-SCHEDULER_VERSION = "sched-v5.2"
+# sched-v5.3：2026-12-02 新增【妖股】前100热度榜独立日更（17:15首试、18:15兜底），
+#             使用独立锁，不参与既有收盘主链，不影响顶部/底部信号产物
+# sched-v5.4：2026-12-03 移除【妖股】页及其独立日更任务（妖股产物与前端入口一并下线）
+# sched-v5.5：2026-12-03 index-signals / sector-trends 顶底信号产物停止生成；
+#              调度器不再检查它们的 mtime，snapshot 降级为空结构
+SCHEDULER_VERSION = "sched-v5.5"
 # 收盘重算时刻声明：指数/ETF 源为新浪（全量 1 请求，定稿较早）。
 # 17:00 首试；未真的覆盖到最近已完成交易日（源未发布）不算完成，
 # 按 CLOSE_RETRY_MINUTES 间隔持续重试，直到补齐或进入下一个交易日。
@@ -41,11 +48,10 @@ MAX_CLOSE_ATTEMPTS = 3  # 保留供 health 观测/兼容，不再作为停止条
 CLOSE_RETRY_MINUTES = 10
 # 数据缺口检查节流：盘中与盘后一致，落后时每 N 分钟重试一次，已覆盖时零请求
 FRESH_CHECK_MINUTES = 10
-# 页面消费的数据线：启动与盘中补齐跑这四条，单线失败不影响其余线
+# 页面消费的数据线：启动与盘中补齐跑这几条，单线失败不影响其余线
 # etf_share_flow 为宽基 ETF 申购净流入（只读展示层），与 etf（6 只成交额日线）并列独立
+# sectors（同花顺行业指数）2026-12-03 起彻底下线：无消费方、无产物、无后台补齐线程
 CORE_LINES = ("indices", "institutions", "etf", "etf_share_flow", "etf_broad_inflow_6y")
-# 板块日线无页面消费且全量补齐慢（10-30 分钟），只在启动后由后台线程补齐
-SECTOR_LINES = ("sectors",)
 # 龙虎榜知名游资日更时刻：东财龙虎榜约 17:00-19:00 逐步发布，20:00 首试、22:00 兜底补试
 LHB_SLOTS = (("20:00", 20 * 60), ("22:00", 22 * 60))
 # 可由页面单独启停的服务端调度分支；网页侧轮询开关由前端自行管理，不在此登记。
@@ -151,29 +157,13 @@ class MarketScheduler:
         except Exception as exc:
             self.last_error = f"首屏数据构建失败：{type(exc).__name__}: {exc}"
             print(f"[scheduler] {self.last_error}", flush=True)
-        try:
-            if "sectors" in data_gap()["stale"]:
-                threading.Thread(
-                    target=self._backfill_sectors,
-                    name="sector-backfill",
-                    daemon=True,
-                ).start()
-        except Exception as exc:
-            print(
-                f"[scheduler] 板块后台补齐启动失败：{type(exc).__name__}: {exc}",
-                flush=True,
-            )
 
     def _backfill_sectors(self) -> None:
-        """板块日线后台补齐：无页面消费，失败只告警，不污染启动结果。"""
-        from bootstrap import ensure_fresh_data  # noqa: PLC0415
+        """板块日线后台补齐——2026-12-03 起彻底移除（无消费方、无产物）。
 
-        try:
-            result = ensure_fresh_data(self.progress, lines=SECTOR_LINES)
-            print(f"[scheduler] 板块后台补齐完成：{result.get('after')}", flush=True)
-        except Exception as exc:
-            self.last_error = f"板块后台补齐失败：{type(exc).__name__}: {exc}"
-            print(f"[scheduler] {self.last_error}", flush=True)
+        函数保留空壳以便历史测试脚本 import 不崩；不再有任何生产代码调用。
+        """
+        return
 
     # ---------- 收盘数据 ----------
 
@@ -193,20 +183,19 @@ class MarketScheduler:
         )
 
     def _rebuild_close(self, *, stale: bool = False, reason: str | None = None) -> None:
-        indices = self.payloads.indices()
-        sectors = self.payloads.sectors()
-        if indices is None:
-            return
+        """收盘态快照：2026-12-03 起不含 index-signals / sector-trends 数据。
+
+        但 payloads.invalidate() 仍需调用——ETF 放量事件、机构持仓等落盘文件变更
+        后要让 PayloadStore 失效缓存，否则 health 里还是旧版本。
+        """
         self.store.set(
             build_close_snapshot(
-                indices,
-                sectors,
                 stale=stale,
                 stale_since=None
                 if not stale
                 else datetime.now(CN).isoformat(timespec="seconds"),
                 stale_reason=reason,
-                etf_volume_events=self.payloads.etf_volume_events(),
+                etf_volume_events=self.payloads.etf_volume_events(paths.ETF_VOLUME_EVENTS),
             )
         )
 
@@ -317,10 +306,12 @@ class MarketScheduler:
 
     async def _tick_close(self, now: datetime) -> None:
         async with self._lock:
-            version = self.payloads.version()
-            if self.store.mode != "close" or version != self._close_version:
+            # 只用 ETF 放量事件的 mtime 判是否需要重建快照；
+            # index-signals / sector-trends 已于 2026-12-03 停止生成，不再检查
+            etf_mtime = self.payloads.version(paths.ETF_VOLUME_EVENTS)
+            if self.store.mode != "close" or etf_mtime != self._close_version:
                 self._rebuild_close()
-                self._close_version = version
+                self._close_version = etf_mtime
 
         # 开关只停 17:00 的日线重算/增量刷新；上面的快照重建是展示层同步，必须保留
         if not self.task_enabled["close_rebuild"]:
@@ -349,7 +340,7 @@ class MarketScheduler:
         # ETF 页上证指数对照线依赖，单只失败自带补偿重试且不影响其余指数）、
         # 机构持仓、ETF 日线、宽基 ETF 申购净流入（只读展示层）、ETF 放量事件
         # （L3 标记）、连板/涨停池展示产物。
-        # 信号产物如需重建，仍可用「重建信号数据.bat / pipeline 手动脚本」显式触发。
+        # 信号产物如需重建，仍可用「更新数据.bat / pipeline 手动脚本」显式触发。
         from bootstrap import (
             data_gap,
             ensure_raw_data,
@@ -497,9 +488,10 @@ class MarketScheduler:
 
     def status(self) -> dict:
         snapshot = self.store.get()
-        indices_payload = self.payloads.indices()
-        tails = (indices_payload or {}).get("index_tails") or {}
-        as_of = (indices_payload or {}).get("as_of")
+        # 2026-12-03：index-signals.json 已停止生成，index_tails / lagging_indexes
+        # 从 snapshot（build_close_snapshot 里始终返回空 dict / 空 list）取。
+        tails = snapshot.get("index_tails") if snapshot else {}
+        as_of = snapshot.get("as_of") if snapshot else None
         freshness = self._freshness()
         return {
             "alive": True,
@@ -565,3 +557,4 @@ class _Progress:
             "detail": self.detail,
             "started_at": self.started_at,
         }
+

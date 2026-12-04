@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -77,8 +78,22 @@ def etf_spot() -> dict[str, str]:
     return spot
 
 
+# 交易所除权除息临时标识：XD=除息、XR=除权、DR=除权除息，仅事件当日挂在简称前，
+# 下一交易日恢复。它不代表标的更换，校验时剥除后再与固化名称比较；剥除后仍不一致
+# （或代码消失）按原规则报错，绝不静默替换为其他标的。
+_CORPORATE_ACTION_PREFIX = re.compile(r"^(?:XD|XR|DR)+")
+
+
+def _normalize_spot_name(raw: str) -> str:
+    """剥掉行情简称开头的除权除息标识，其余名称差异一律保留。"""
+    return _CORPORATE_ACTION_PREFIX.sub("", raw)
+
+
 def check_etf_universe(spot: dict[str, str]) -> list[dict]:
-    """逐个校验固化代码仍存在且名称一致；不一致直接报错，不返回替代标的。"""
+    """逐个校验固化代码仍存在且名称一致；不一致直接报错，不返回替代标的。
+
+    名称比较前剥除交易所临时除权除息前缀（XD/XR/DR），剥除后仍不一致即报错。
+    """
     entries = []
     errors = []
     for item in ETF_UNIVERSE:
@@ -86,10 +101,15 @@ def check_etf_universe(spot: dict[str, str]) -> list[dict]:
         current = spot.get(code)
         if current is None:
             errors.append(f"{code}「{name}」在腾讯实时清单中已查不到")
-        elif current != name:
+            continue
+        normalized = _normalize_spot_name(current)
+        if normalized != name:
             errors.append(f"{code} 固化名称「{name}」与接口名称「{current}」不一致")
-        else:
-            entries.append({"code": code, "name": name, "index": item["index"]})
+            continue
+        if normalized != current:
+            print(f"[etf] {code} 接口名称带除权息标识，剥除后校验通过：{current} → {normalized}",
+                  flush=True)
+        entries.append({"code": code, "name": name, "index": item["index"]})
     if errors:
         raise ValueError(f"ETF 清单校验失败，保留上一版数据：{'；'.join(errors)}")
     return entries

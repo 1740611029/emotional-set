@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PIPELINE = ROOT / "pipeline"
 DATA = ROOT / "data"
 WEB_DIST = ROOT / "signal-hub-web" / "dist"
+# 2026-12-03：index-signals.json / sector-trends.json 已停止生成；
+# 路径常量保留供 test_server.py 等历史单元测试 import（它们仍模拟产物存在场景）
 INDEX_SIGNALS = DATA / "index-signals.json"
 SECTOR_TRENDS = DATA / "sector-trends.json"
 INSTITUTION_POSITIONS = DATA / "institution-positions.json"

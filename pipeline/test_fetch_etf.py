@@ -58,6 +58,24 @@ class UniverseTest(unittest.TestCase):
         self.assertEqual([entry["code"] for entry in entries],
                          [item["code"] for item in fetch_etf.ETF_UNIVERSE])
 
+    def test_corporate_action_prefixes_are_stripped(self):
+        """除权除息当日简称多出 XD/XR/DR，剥除后仍视为同一标的。"""
+        for prefix in ("XD", "XR", "DR", "XDXR"):
+            with self.subTest(prefix=prefix):
+                spot = dict(FROZEN_NAMES)
+                spot["510050"] = f"{prefix}{FROZEN_NAMES['510050']}"
+                entries = fetch_etf.check_etf_universe(spot)
+                self.assertEqual([entry["code"] for entry in entries],
+                                 [item["code"] for item in fetch_etf.ETF_UNIVERSE])
+                self.assertEqual(entries[3]["name"], FROZEN_NAMES["510050"])
+
+    def test_name_still_raises_when_only_stripping_prefix_is_not_enough(self):
+        """前缀剥除后仍改名，或换成了别家产品，必须继续报错。"""
+        spot = dict(FROZEN_NAMES, **{"510050": "XD上证50ETF易方达"})
+        with self.assertRaises(ValueError) as caught:
+            fetch_etf.check_etf_universe(spot)
+        self.assertIn("XD上证50ETF易方达", str(caught.exception))
+
     def test_missing_code_raises(self):
         spot = dict(FROZEN_NAMES)
         spot.pop("510300")

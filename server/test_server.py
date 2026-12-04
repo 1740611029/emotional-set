@@ -159,7 +159,7 @@ class EtfVolumeEventsTest(unittest.TestCase):
             target.write_text(
                 json.dumps({"days": rows}, ensure_ascii=False), encoding="utf-8"
             )
-            events = self._store(target).etf_volume_events()
+            events = self._store(target).etf_volume_events(paths.ETF_VOLUME_EVENTS)
         self.assertEqual([row["date"] for row in events], ["2024-09-30", "2026-11-03"])
         for row in events:
             self.assertEqual(set(row), {"date", "level", "etf_codes", "total_amount"})
@@ -169,7 +169,7 @@ class EtfVolumeEventsTest(unittest.TestCase):
 
     def test_missing_payload_degrades_to_empty(self):
         with tempfile.TemporaryDirectory() as temp:
-            events = self._store(Path(temp) / "missing.json").etf_volume_events()
+            events = self._store(Path(temp) / "missing.json").etf_volume_events(paths.ETF_VOLUME_EVENTS)
         self.assertEqual(events, [])
 
     def test_broken_payload_degrades_to_empty(self):
@@ -177,7 +177,7 @@ class EtfVolumeEventsTest(unittest.TestCase):
             target = Path(temp) / "etf-volume-events.json"
             target.write_text("{not json", encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
-                events = self._store(target).etf_volume_events()
+                events = self._store(target).etf_volume_events(paths.ETF_VOLUME_EVENTS)
         self.assertEqual(events, [])
 
     def test_version_tracks_event_product(self):

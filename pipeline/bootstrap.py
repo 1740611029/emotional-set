@@ -1,4 +1,4 @@
-"""原始行情补齐与增量刷新。
+﻿"""原始行情补齐与增量刷新。
 
 首次运行（`data/raw` 为空）时全量拉取；之后按交易日增量合并，避免重复下载历史。
 本模块只负责原始日线，不参与信号计算。
@@ -515,8 +515,8 @@ def update_display_snapshots(progress: Progress | None = None) -> dict:
 def update_lhb_traders(progress: Progress | None = None) -> dict:
     """龙虎榜知名游资日更（只读展示层，不参与任何信号计算）。
 
-    供「重建信号数据.bat」手动重建入口调用：从本地最新日期补到今天并重算
-    lhb-traders.json，让点一个 bat 就能补齐全部展示数据。
+    供「更新数据.bat」手动重建入口调用：从本地最新日期补到最近已完成
+    交易日并重算 lhb-traders.json，让点一个 bat 就能补齐全部展示数据。
     与服务端 lhb_daily 定时任务是同一入口、互不冲突；失败只告警，
     不阻断指数/板块/机构/ETF 主线。
     """
@@ -549,11 +549,8 @@ def refresh_daily(progress: Progress | None = None) -> dict:
     progress = progress or Progress()
     ensure_raw_data(progress)
     indices = update_indices(progress)
+    # 2026-12-03：sectors 彻底下线；update_sectors 保留供研究脚本单独 import。
     sectors = 0
-    try:
-        sectors = update_sectors(progress)
-    except Exception as exc:  # 板块线失败不拖累机构数据线（二者数据源无关）
-        print(f"[bootstrap] 板块增量失败（不影响指数与机构数据线）：{exc}", flush=True)
     institutions = update_institutions(progress)
     etf = update_etf(progress)
     share_flow = update_etf_share_flow(progress)
@@ -841,15 +838,13 @@ def _ensure_fresh_data_core(
     if "indices" in targets:
         refreshed["indices"] = update_indices(progress, force=force)
         _record_attempt(state, day, "indices")
+    # 2026-12-03：sectors 彻底下线，生产链不再触发 update_sectors()。
+    # 研究脚本（sector_source_migration.py 等）可单独 import update_sectors 调用。
     if "sectors" in targets:
-        try:
-            refreshed["sectors"] = update_sectors(progress)
-        except Exception as exc:  # 板块线失败不拖累机构数据线，失败也计入当日尝试
-            refreshed["sectors"] = 0
-            print(
-                f"[bootstrap] sectors 增量失败（不影响其余数据线）：{exc}", flush=True
-            )
-        _record_attempt(state, day, "sectors")
+        print(
+            "[bootstrap] sectors 已下线，跳过（如需手动拉取请用研究脚本单独调用 update_sectors）",
+            flush=True,
+        )
     if "institutions" in targets:
         refreshed["institutions"] = update_institutions(progress, force=force)
         _record_attempt(state, day, "institutions")
@@ -898,3 +893,4 @@ if __name__ == "__main__":
         )
     else:
         print(json.dumps(refresh_daily(), ensure_ascii=False, default=str))
+

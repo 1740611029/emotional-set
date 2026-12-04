@@ -1,4 +1,12 @@
-"""由原始行情生成前端 JSON；指数和板块使用确认版算法。"""
+"""由原始行情生成前端 JSON。
+
+**2026-12-03 起：index-signals.json（指数顶底信号）和 sector-trends.json（板块趋势）
+已停止生成**——对应页面已于 2026-11-20 下线，前端不再消费这两个产物。
+以下 build_indices() / build_sectors() / build_index_result() 等函数保留供研究脚本
+（compare_snapshot.py、run_pivot_comparison.py 等）单独调用，本模块 main() 不再落盘。
+
+当前 main() 只生成 etf-volume-events.json（ETF 放量事件，【ETF 放量】页 L3 标记数据源）。
+"""
 from __future__ import annotations
 
 import argparse
@@ -229,18 +237,18 @@ def build_etf_volume_events() -> dict:
 
 
 def main(validate_only: bool = False, output_dir: Path | str | None = None) -> None:
-    """重建产物；output_dir 用于自检或演练时把结果写到别处，缺省才写生产 data 目录。"""
-    names = ["index-signals.json", "sector-trends.json", "etf-volume-events.json"]
+    """重建产物；output_dir 用于自检或演练时把结果写到别处，缺省才写生产 data 目录。
+
+    2026-12-03：只生成 etf-volume-events.json。index-signals.json / sector-trends.json
+    已停止生成（对应页面已于 2026-11-20 下线）。
+    如需手动生成信号产物，可单独调用 build_indices() / build_sectors() 后用 protected_write 落盘。
+    """
+    name = "etf-volume-events.json"
     directory = None if output_dir is None else Path(output_dir)
     if validate_only:
-        for name in names:
-            validate_file(name, directory=directory)
+        validate_file(name, directory=directory)
         return
-    protected_write("index-signals.json", build_indices(), directory=directory)
-    # 板块产物含 31 × 250 的序列，标量数组压成一行以控制体积
-    protected_write("sector-trends.json", build_sectors(), directory=directory, compact_arrays=True)
-    protected_write("etf-volume-events.json", build_etf_volume_events(), directory=directory,
-                    compact_arrays=True)
+    protected_write(name, build_etf_volume_events(), directory=directory, compact_arrays=True)
 
 
 if __name__ == "__main__":

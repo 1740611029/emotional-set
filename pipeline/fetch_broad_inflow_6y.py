@@ -511,6 +511,11 @@ def compute(start: str = HISTORY_START, end: str | None = None) -> dict:
     prev_side_pool: dict[str, int] = {"sse": 0, "szse": 0}
 
     for position, day in enumerate(calendar):
+        if position and position % 250 == 0:
+            print(
+                f"[broad-inflow-6y] compute 进度 {position}/{len(calendar)}（{day}）",
+                flush=True,
+            )
         sse = _read_share_day("sse", day)
         szse = _read_share_day("szse", day)
         # 数据完整门禁：任一侧缺失、或某侧宽基只数较上次有效日骤降至 60% 以下
@@ -671,7 +676,7 @@ def failed(reason: str) -> dict:
     }
 
 
-def update_broad_inflow_6y() -> dict:
+def update_broad_inflow_6y(progress=None) -> dict:
     """增量刷新入口，供 bootstrap / 调度调用。
 
     与既有 `update_share_flow` 一样只返回状态、不把异常抛给调度层：
@@ -702,12 +707,15 @@ def update_broad_inflow_6y() -> dict:
     if previous_as_of and end <= previous_as_of:
         return {"status": "skipped", "as_of": previous_as_of, "error": None}
 
+    import time as _t
     try:
-        collected = collect_shares(HISTORY_START, end)
+        _s = _t.time(); collected = collect_shares(HISTORY_START, end)
         nav = sync_nav_daily(HISTORY_START, end)
         codes = _candidate_codes()
-        unseen = [c for c in codes if c not in _nav_seen_codes(HISTORY_START, end)]
+        seen = _nav_seen_codes(HISTORY_START, end)
+        unseen = [c for c in codes if c not in seen]
         patch = sync_nav_em(unseen, end)
+        print(f"[broad-inflow-6y] 份额+净值采集 {_t.time()-_s:.1f}s 完成", flush=True)
     except EmRateLimitedError as exc:
         return {
             "status": "rate_limited",
@@ -721,6 +729,33 @@ def update_broad_inflow_6y() -> dict:
             "error": f"份额/净值采集失败：{exc}",
         }
 
+    # 是否重算由「最新双侧齐备日」是否超过产物 as_of 决定，不能看本轮 fetched：
+    # 上一轮可能已把份额落缓存但 compute 未跑完（进程被杀），
+    # 此时 fetched=0 但 as_of 仍落后，必须补算，否则永远卡在旧日期。
+    latest_ready = next(
+        (
+            d
+            for d in reversed(_index_calendar())
+            if d <= end and _share_ready("sse", d) and _share_ready("szse", d)
+        ),
+        "",
+    )
+    if not latest_ready or latest_ready <= (previous_as_of or ""):
+        print(
+            f"[broad-inflow-6y] 份额最新齐备日 {latest_ready or '—'} 未超过"
+            f" as_of={previous_as_of or '—'}，跳过 compute，等待源发布",
+            flush=True,
+        )
+        return {
+            "status": "waiting_source",
+            "as_of": previous_as_of or None,
+            "error": "当日 ETF 份额尚未发布，等待源刷新",
+        }
+
+    print(
+        f"[broad-inflow-6y] 重算历史净流入至 {latest_ready}（约 50s，有进度输出）...",
+        flush=True,
+    )
     try:
         payload = compute(HISTORY_START, end)
     except Exception as exc:  # noqa: BLE001

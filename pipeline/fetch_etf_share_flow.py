@@ -262,13 +262,17 @@ def compute(start: str | None = None, end: str | None = None) -> dict:
         raise ValueError("净流入计算区间内无交易日")
 
     nav: dict[str, dict[str, float]] = {}
+    print(f"[etf-share-flow] 重算净流入 {len(calendar)} 个交易日（净值已缓存则不发请求）...", flush=True)
     for day in calendar:
+        cached = _nav_cache_path(day).exists()
         try:
             nav[day] = _nav_snapshot(day)
         except EmRateLimitedError as exc:
             print(f"[etf-share-flow] 净值限流，停止本轮：{exc}", flush=True)
             raise
-        time_sleep()
+        # 只有真发起了网络请求才需要限速；读本地缓存不占用接口配额
+        if not cached:
+            time_sleep()
 
     # 每只 ETF 的前一有份额交易日：用日历序定位，缺失日按最近已落盘的前一日
     last_share: dict[str, tuple[str, float]] = {}

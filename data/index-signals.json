@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "as_of_rule": "min(index_tails)",
   "index_tails": {
-    "sh000001": "2026-12-01",
-    "sz399006": "2026-12-01",
-    "sh000688": "2026-12-01"
+    "sh000001": "2026-12-02",
+    "sz399006": "2026-12-02",
+    "sh000688": "2026-12-02"
   },
   "lagging_indexes": [],
   "is_mock": false,
@@ -12,8 +12,8 @@
     {
       "code": "sh000001",
       "name": "上证指数",
-      "latest": 3653.223,
-      "change_pct": -0.5788,
+      "latest": 3667.755,
+      "change_pct": 0.3978,
       "current_signal": {
         "type": "none",
         "date": null
@@ -35118,6 +35118,10 @@
         {
           "date": "2026-12-01",
           "close": 3653.223
+        },
+        {
+          "date": "2026-12-02",
+          "close": 3667.755
         }
       ],
       "signals": [
@@ -35234,7 +35238,7 @@
             "segment": "exploratory_validation",
             "independent": false,
             "start": "2025-01-02",
-            "end": "2026-12-01",
+            "end": "2026-12-02",
             "summary": {
               "bottom": {
                 "total": 0,
@@ -35297,7 +35301,7 @@
       },
       "accuracy": {
         "start": "2020-10-30",
-        "end": "2026-12-01",
+        "end": "2026-12-02",
         "bottom": {
           "triggers": 0,
           "successes": 0,
@@ -35714,8 +35718,8 @@
     {
       "code": "sz399006",
       "name": "创业板指",
-      "latest": 2469.092,
-      "change_pct": -2.8751,
+      "latest": 2484.3,
+      "change_pct": 0.6159,
       "current_signal": {
         "type": "none",
         "date": null
@@ -51748,6 +51752,10 @@
         {
           "date": "2026-12-01",
           "close": 2469.092
+        },
+        {
+          "date": "2026-12-02",
+          "close": 2484.3
         }
       ],
       "signals": [
@@ -51969,7 +51977,7 @@
             "segment": "exploratory_validation",
             "independent": false,
             "start": "2025-01-02",
-            "end": "2026-12-01",
+            "end": "2026-12-02",
             "summary": {
               "bottom": {
                 "total": 0,
@@ -52032,7 +52040,7 @@
       },
       "accuracy": {
         "start": "2020-10-30",
-        "end": "2026-12-01",
+        "end": "2026-12-02",
         "bottom": {
           "triggers": 2,
           "successes": 2,
@@ -52359,8 +52367,8 @@
     {
       "code": "sh000688",
       "name": "科创50",
-      "latest": 1371.681,
-      "change_pct": -3.5387,
+      "latest": 1397.743,
+      "change_pct": 1.9,
       "current_signal": {
         "type": "none",
         "date": null
@@ -59065,6 +59073,10 @@
         {
           "date": "2026-12-01",
           "close": 1371.681
+        },
+        {
+          "date": "2026-12-02",
+          "close": 1397.743
         }
       ],
       "signals": [
@@ -59407,7 +59419,7 @@
             "segment": "exploratory_validation",
             "independent": false,
             "start": "2025-01-02",
-            "end": "2026-12-01",
+            "end": "2026-12-02",
             "summary": {
               "bottom": {
                 "total": 2,
@@ -59503,7 +59515,7 @@
       },
       "accuracy": {
         "start": "2020-10-30",
-        "end": "2026-12-01",
+        "end": "2026-12-02",
         "bottom": {
           "triggers": 4,
           "successes": 4,
@@ -59873,7 +59885,7 @@
       "price": 1422.228,
       "grade": "A",
       "max_drawdown_20": 0.0007896061672250099,
-      "change_since": -3.5541
+      "change_since": -1.7216
     },
     {
       "date": "2026-01-08",
@@ -59883,7 +59895,7 @@
       "price": 1455.173,
       "grade": "B",
       "max_drawdown_20": -0.015565846809966977,
-      "change_since": -5.7376
+      "change_since": -3.9466
     },
     {
       "date": "2024-09-27",
@@ -59893,7 +59905,7 @@
       "price": 1885.489,
       "grade": "B",
       "max_drawdown_20": 0.07849157433429732,
-      "change_since": 30.9523
+      "change_since": 31.7589
     },
     {
       "date": "2024-09-27",
@@ -59903,7 +59915,7 @@
       "price": 740.016,
       "grade": "B",
       "max_drawdown_20": 0.1788461330565827,
-      "change_since": 85.3583
+      "change_since": 88.8801
     },
     {
       "date": "2023-01-16",
@@ -59913,7 +59925,7 @@
       "price": 2539.521,
       "grade": "B",
       "max_drawdown_20": -0.03550669594777911,
-      "change_since": -2.7733
+      "change_since": -2.1745
     },
     {
       "date": "2021-05-27",
@@ -59923,7 +59935,7 @@
       "price": 1397.769,
       "grade": "B",
       "max_drawdown_20": -0.008391944591702893,
-      "change_since": -1.8664
+      "change_since": -0.0019
     },
     {
       "date": "2020-10-09",
@@ -59933,7 +59945,7 @@
       "price": 1465.959,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": -6.4311
+      "change_since": -4.6533
     },
     {
       "date": "2020-05-06",
@@ -59943,7 +59955,7 @@
       "price": 1247.513,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": 9.9532
+      "change_since": 12.0424
     },
     {
       "date": "2014-01-08",
@@ -59953,7 +59965,7 @@
       "price": 1405.023,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": 75.7332
+      "change_since": 76.8156
     },
     {
       "date": "2005-12-29",
@@ -59963,7 +59975,7 @@
       "price": 1169.862,
       "grade": "B",
       "max_drawdown_20": null,
-      "change_since": 212.2781
+      "change_since": 213.5203
     }
   ],
   "candidates": []

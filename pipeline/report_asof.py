@@ -1,6 +1,6 @@
-"""重建完成后输出三份产物的 as_of 与落后交易日数（不联网）。
+﻿"""重建完成后输出三份产物的 as_of 与落后交易日数（不联网）。
 
-供「重建信号数据.bat」选项 1（rebuild only）调用：只读磁盘，
+供「更新数据.bat」选项 1（rebuild only）调用：只读磁盘，
 原始数据仍落后时如实报告，不因生成时间更新而显示为最新。
 """
 from __future__ import annotations
@@ -17,10 +17,10 @@ from bootstrap import data_gap  # noqa: E402
 
 ROOT = PIPELINE.parent
 DATA = ROOT / "data"
-# 三份产物的 as_of 字段来源：指数/板块产物自带 as_of；ETF 放量事件产物亦自带
+# 2026-12-03 起 index-signals.json / sector-trends.json 停止生成，
+# 板块趋势行已按用户要求移除；指数信号行保留"已停止生成"标注。
 LINES = (
-    ("indices", "指数信号", "index-signals.json"),
-    ("sectors", "板块趋势", "sector-trends.json"),
+    ("indices", "指数信号（已停止生成）", "index-signals.json"),
     ("etf", "ETF 放量事件", "etf-volume-events.json"),
 )
 
@@ -49,3 +49,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

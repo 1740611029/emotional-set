@@ -83,7 +83,7 @@ def _assemble(universe: list[dict], events: PayloadStore) -> dict:
     aligned = [index_closes.get(day) for day in dates]
 
     # L3 只保留落在齐备区间内的日期；级别口径由生产产物唯一决定
-    l3_dates = sorted({row["date"] for row in events.etf_volume_events()
+    l3_dates = sorted({row["date"] for row in events.etf_volume_events(paths.ETF_VOLUME_EVENTS)
                        if row["level"] == "L3" and row["date"] in set(dates)})
 
     return {

@@ -1,4 +1,4 @@
-# etf-share-flow Specification
+﻿# etf-share-flow Specification
 
 ## Purpose
 
@@ -76,7 +76,7 @@
 命令入口：
 
 - 首次建库（仅一次）：`python -m pipeline.fetch_etf_share_flow build --start 2025-01-01`
-- 日常刷新：服务调度自动执行；手动触发可运行 `python -m pipeline.refresh_and_rebuild`（与"重建信号数据.bat"同一入口）
+- 日常刷新：服务调度自动执行；手动触发可运行 `python -m pipeline.refresh_and_rebuild`（与"更新数据.bat"同一入口）
 - 仅重算产物：`python -m pipeline.fetch_etf_share_flow compute --start 2025-01-01`
 
 份额与单位净值按交易日落 CSV 缓存，重建不重复请求，支持断点续传。宽基池在首次 `universe` 步骤固化到 `data/raw/etf-share-flow/universe.json`，之后不再变动；换池/换源等于换一套历史，须先经用户确认并在此留痕。
@@ -84,3 +84,4 @@
 ### Requirement: 与现有两图共存
 
 新增净流入图 MUST 作为【ETF 放量】页三图中的第一张，现有「合计成交额与上证指数」「6 只 ETF 单只成交额」两张图 MUST 保持不变、顺序不变。页面级时间下拉 MUST NOT 作用于净流入图（该图自带横向滑块，避免两套时间控件互相覆盖）。
+
