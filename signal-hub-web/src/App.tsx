@@ -1,7 +1,8 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useRef } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
+import { BackToTop } from './components/BackToTop';
 import { TaskControlProvider } from './data/TaskControlProvider';
 import { PageMetaProvider } from './data/PageMetaProvider';
 import { BloggerNotificationProvider } from './data/BloggerNotificationProvider';
@@ -15,6 +16,8 @@ const LimitCycle = lazy(() => import('./pages/LimitCycle').then((module) => ({ d
 const NewsRadar = lazy(() => import('./pages/NewsRadar').then((module) => ({ default: module.NewsRadar })));
 
 export default function App() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
   return (
     <TaskControlProvider>
       <PageMetaProvider>
@@ -25,7 +28,7 @@ export default function App() {
               <main className="flex-1 overflow-hidden flex flex-col">
                 <TopBar />
                 {/* flex flex-col：长内容页（/lhb）以 flex-1 锁定视口剩余高度；块级页面行为不变 */}
-                <div className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+                <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto flex flex-col">
                   <Suspense fallback={<div className="p-6 text-sm text-slate-500">加载中…</div>}>
                     <Routes>
                       {/* 指数总览 / 板块趋势已下线：根路径指向发文页，旧书签回落到首页避免空白 */}
@@ -43,6 +46,7 @@ export default function App() {
                   </Suspense>
                 </div>
               </main>
+              <BackToTop scrollRef={scrollRef} />
             </div>
           </BrowserRouter>
         </BloggerNotificationProvider>

@@ -47,6 +47,8 @@ def load(*, limit: int = 100, region: str | None = None, min_rank: int = 1) -> d
         "status": "ok",
         "as_of": payload.get("as_of"),
         "proxy": payload.get("proxy") or {},
+        # 海外源整体状态（含未启动代理导致的跳过原因），供页面提示而非报错
+        "overseas": payload.get("overseas") or {},
         "stats": payload.get("stats") or {},
         "sources": payload.get("sources") or [],
         # 英文译文状态（route/translated/pending/error），供页面标注机器翻译与待译数量

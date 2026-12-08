@@ -45,6 +45,8 @@ interface SourceStatus {
   count: number;
   route: string;
   error: string | null;
+  /** 代理未启动导致的跳过原因；有值时是「未抓取」而非「抓取失败」，不按报错展示 */
+  skip_reason?: string | null;
 }
 
 interface Payload {
@@ -52,6 +54,8 @@ interface Payload {
   message?: string;
   as_of?: string;
   proxy?: { available: boolean; endpoint: string };
+  /** 海外源整体状态：skipped=因代理跳过数，failed=抓取失败数，reason=跳过原因 */
+  overseas?: { skipped: number; failed: number; ok: number; reason: string | null };
   stats?: { fetched: number; kept: number; dropped: number; top: number; keep_hours: number };
   translate?: { route: string; translated: number; pending: number; error: string | null };
   sources?: SourceStatus[];
@@ -171,8 +175,7 @@ export function NewsRadar() {
     subtitle: '国内外会影响股市的消息（只读产物，不参与信号计算）',
     asOf: data?.as_of
       ? {
-        text: `产物更新 ${data.as_of}${proxyOk ? '' : ' · 代理不可用，本轮无海外源'}`,
-        warn: !proxyOk,
+        text: `产物更新 ${data.as_of}${proxyOk ? '' : ' · 海外源未更新（见提示）'}`,
       }
       : { text: loading ? '加载中…' : '--' },
     stats: data?.stats
@@ -203,9 +206,9 @@ export function NewsRadar() {
       )}
 
       {!proxyOk && data?.status === 'ok' && (
-        <Notice tone="warn">
-          本次抓取时本机代理（{data.proxy?.endpoint}）不可用，海外源全部跳过，列表只有国内消息。
-          开启代理后重新抓取即可补齐。
+        <Notice tone="info">
+          <b>海外源无法更新</b>（国内源正常）。原因：{data.overseas?.reason ?? `本机代理（${data.proxy?.endpoint}）未启动，需代理的海外源本轮未抓取`}。
+          本地启动代理后，下一轮抓取自动补齐，无需手动操作。此为正常提示，不代表抓取失败。
         </Notice>
       )}
 
@@ -223,8 +226,8 @@ export function NewsRadar() {
           <span>
             源 <b className="text-slate-700 tabular-nums">{okCount}/{sourceCount}</b> 可用
           </span>
-          <span className={proxyOk ? 'text-brand-600' : 'text-coral-600'}>
-            {proxyOk ? `代理可用（${data.proxy?.endpoint}）` : '代理不可用'}
+          <span className={proxyOk ? 'text-brand-600' : 'text-slate-400'}>
+            {proxyOk ? `代理可用（${data.proxy?.endpoint}）` : '代理未启动 · 海外源未抓'}
           </span>
           {!!data?.translate?.translated && (
             <span>
@@ -360,8 +363,12 @@ export function NewsRadar() {
                 className="flex items-baseline justify-between gap-2 rounded-lg bg-slate-50/70 px-3 py-1.5 text-xs"
               >
                 <span className="text-slate-600 truncate">{source.name}</span>
-                <span className={`tabular-nums shrink-0 ${source.ok ? 'text-slate-500' : 'text-coral-600'}`}>
-                  {source.ok ? `${source.count} 条 · ${source.route}` : (source.error ?? '失败')}
+                <span className={`tabular-nums shrink-0 ${source.ok || source.skip_reason ? 'text-slate-500' : 'text-coral-600'}`}>
+                  {source.ok
+                    ? `${source.count} 条 · ${source.route}`
+                    : source.skip_reason
+                      ? `未抓取 · ${source.skip_reason}`
+                      : (source.error ?? '失败')}
                 </span>
               </div>
             ))}

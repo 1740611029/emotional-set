@@ -742,18 +742,20 @@ def build(use_proxy: bool | None = None, max_workers: int = 4) -> dict[str, Any]
     source_status: list[dict[str, Any]] = []
     fetched = 0
 
-    def run(source: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]], str | None, str]:
+    def run(source: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]], str | None, str, str | None]:
+        # 代理未启动时需代理的源不抓：记为「跳过」并给出原因，不记为抓取失败（页面据此提示而非报错）
         if source["need_proxy"] and not proxy_ok:
-            return source, [], "代理不可用，未尝试", "skip"
+            return source, [], None, "skip", f"本地未启动代理（{PROXY_HOST}:{PROXY_PORT}）"
         rows, error, route = fetch_source(source, proxy_ok)
-        return source, rows, error, route
+        return source, rows, error, route, None
 
     # 并发抓取以缩短单轮耗时（2 分钟一轮必须跑得比周期快得多）
     with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
         results = list(pool.map(run, SOURCES))
 
-    for source, rows, error, route in results:
+    for source, rows, error, route, skip_reason in results:
         fetched += len(rows)
+        # ok 只表示「抓取成功」；跳过的源 ok=False 但带 skip_reason，与真正失败的源区分开
         source_status.append(
             {
                 "key": source["key"],
@@ -764,6 +766,7 @@ def build(use_proxy: bool | None = None, max_workers: int = 4) -> dict[str, Any]
                 "count": len(rows),
                 "route": route,
                 "error": error,
+                "skip_reason": skip_reason,
             }
         )
         items.extend(rows)
@@ -796,9 +799,23 @@ def build(use_proxy: bool | None = None, max_workers: int = 4) -> dict[str, Any]
     # 英文条目补中文译文（只翻标题/摘要，原文保留；翻不出来就留空）
     translate_status = translate_items(kept)
 
+    # 海外源整体状态：代理未启动导致跳过时给页面一个明确的「无法更新 + 原因」信号，
+    # 与「抓取失败」区分。页面据此提示，而不是把每个源都标红报错。
+    overseas_sources = [s for s in source_status if s["region"] == "overseas"]
+    skipped_overseas = [s for s in overseas_sources if s["skip_reason"]]
+    failed_overseas = [s for s in overseas_sources if s["error"] is not None]
+    overseas_status = {
+        "skipped": len(skipped_overseas),
+        "failed": len(failed_overseas),
+        "ok": sum(1 for s in overseas_sources if s["ok"]),
+        "reason": ("本地未启动代理（127.0.0.1:7897），需代理的海外源本轮未抓取"
+                   if skipped_overseas and not proxy_ok else None),
+    }
+
     return {
         "as_of": _now_text(),
         "proxy": {"available": proxy_ok, "endpoint": f"{PROXY_HOST}:{PROXY_PORT}"},
+        "overseas": overseas_status,
         "sources": source_status,
         "stats": {
             "fetched": fetched,
@@ -837,6 +854,20 @@ def _summary_line(payload: dict[str, Any], path: Path) -> str:
     )
 
 
+def _append_task_log(line: str) -> None:
+    """计划任务静默运行时，把每轮摘要追加到 logs/news-radar-task.log。
+
+    写日志失败不影响产物落盘；该日志只服务于排查，不是数据源。
+    """
+    target = ROOT / "logs" / "news-radar-task.log"
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("a", encoding="utf-8") as handle:
+            handle.write(f"[{_now_text()}] {line}\n")
+    except OSError:
+        pass
+
+
 def main(argv: list[str] | None = None) -> Path:
     parser = argparse.ArgumentParser(description="国内外汇总「会影响股市」的消息并落盘")
     parser.add_argument("--watch", action="store_true", help="常驻循环抓取（盘中 2 分钟一轮，非交易时段自动降频）")
@@ -866,7 +897,9 @@ def main(argv: list[str] | None = None) -> Path:
     if not args.watch:
         payload = build()
         path = _atomic_write(payload, OUTPUT)
-        print(_summary_line(payload, path))
+        line = _summary_line(payload, path)
+        print(line)
+        _append_task_log(line)
         return path
 
     interval = max(30, args.interval)

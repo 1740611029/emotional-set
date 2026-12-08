@@ -34,3 +34,7 @@ data/raw/refresh-state.json
 
 # ===== 启动器运行时状态（同端口互斥的锁文件，进程退出即释放，不入库）=====
 data/runtime/
+
+# ===== 消息雷达：每 2 分钟滚动更新的活数据，不入库（2026-12-08 用户确认）=====
+data/news-radar.json
+data/news-radar-translate-cache.json
