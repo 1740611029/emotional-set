@@ -1,0 +1,2134 @@
+- generic [ref=e1154]:
+  - complementary [ref=e1]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: S
+      - generic [ref=e5]:
+        - heading "SignalHub" [level=1] [ref=e6]
+        - paragraph [ref=e7]: 信号指标中心
+    - navigation [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: 大消息
+        - link "消息雷达" [ref=e11] [cursor=pointer]:
+          - /url: /news-radar
+          - img [ref=e12]
+          - text: 消息雷达
+      - generic [ref=e17]:
+        - generic [ref=e18]: 博主动态
+        - link "【全能的野人】发文" [ref=e19] [cursor=pointer]:
+          - /url: /blogger
+          - img [ref=e20]
+          - text: 【全能的野人】发文
+      - generic [ref=e23]:
+        - generic [ref=e24]: 情绪
+        - link "连板周期" [ref=e25] [cursor=pointer]:
+          - /url: /limit-cycle
+          - img [ref=e26]
+          - text: 连板周期
+      - generic [ref=e29]:
+        - generic [ref=e30]: 龙虎榜
+        - link "龙虎榜知名游资" [ref=e31] [cursor=pointer]:
+          - /url: /lhb
+          - img [ref=e32]
+          - text: 龙虎榜知名游资
+      - generic [ref=e35]:
+        - generic [ref=e36]: 量能
+        - link "ETF 放量" [ref=e37] [cursor=pointer]:
+          - /url: /etf-volume
+          - img [ref=e38]
+          - text: ETF 放量
+      - generic [ref=e40]:
+        - generic [ref=e41]: 机构持仓
+        - link "机构多空单" [ref=e42] [cursor=pointer]:
+          - /url: /institutions
+          - img [ref=e43]
+          - text: 机构多空单
+    - generic [ref=e46]:
+      - generic [ref=e49]: 系统状态
+      - paragraph [ref=e50]: 数据实时同步中
+  - main [ref=e1155]:
+    - generic [ref=e1156]:
+      - img [ref=e53]
+      - generic [ref=e1157]:
+        - generic [ref=e1158]:
+          - heading "消息雷达" [level=2] [ref=e58]
+          - generic [ref=e59]: "|"
+          - generic [ref=e60]: 产物更新 2026-12-07 17:48:04
+        - generic [ref=e1159]:
+          - paragraph [ref=e1160]: 国内外会影响股市的消息（只读产物，不参与信号计算）
+          - generic [ref=e76]: 源15/15
+          - generic [ref=e77]: 保留200 条
+          - generic [ref=e78]: 置顶77 条
+    - generic [ref=e61]:
+      - generic [ref=e79]:
+        - generic [ref=e80]: 抓取 2284 条，保留 200 条（48 小时窗口）
+        - generic [ref=e81]: 置顶 77 条
+        - generic [ref=e82]:
+          - text: 源
+          - generic [ref=e83]: 15/15
+          - text: 可用
+        - generic [ref=e84]: 代理可用（127.0.0.1:7897）
+      - generic [ref=e1162]:
+        - generic [ref=e62]:
+          - button "全部" [ref=e63]
+          - button "海外" [ref=e64]
+          - button "国内" [ref=e65]
+        - generic [ref=e66]:
+          - button "全部" [ref=e67]
+          - button "只看置顶" [ref=e68]
+          - button "去掉公告" [ref=e69]
+        - textbox "搜关键词：英伟达 / 出口管制 / 政治局" [ref=e70]
+        - generic [ref=e71]: 显示 198 条
+      - list [ref=e1163]:
+        - listitem [ref=e1164]:
+          - generic [ref=e86]: 2026-12-07 17:45
+          - generic [ref=e1165]:
+            - generic [ref=e1166]:
+              - generic [ref=e87]: 媒体
+              - generic [ref=e88]: 财联社
+              - generic [ref=e89]: 国内
+            - link "财政部、人社部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整" [ref=e1167] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948991240.html
+            - paragraph [ref=e1168]: 【财政部、人社部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。其中指出，根据全国社会保障基金投资运营需要以及金融市场变化，财政部、人力资源社会保障部商有关部门适时报请国务院对全国社会保障基金投资范围和比例进行调整。
+        - listitem [ref=e1169]:
+          - generic [ref=e91]: 2026-12-07 17:42
+          - generic [ref=e1170]:
+            - generic [ref=e1171]:
+              - generic [ref=e92]: 媒体
+              - generic [ref=e93]: 同花顺 7x24
+              - generic [ref=e94]: 国内
+            - link "两部门：应当建立健全对全国社会保障基金投资运营的长周期考核机制" [ref=e1172] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682616996.shtml
+            - paragraph [ref=e1173]: 财政部、人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，办法自2027年1月1日起施行。其中指出，社保基金会应当审慎、稳健管理运营全国社会保障基金，科学制定投资运营相关制度，并按照规定组织实施。财政部、人力资源社会保障部应当建立健全对全国社会保障基金投资运营的长周期考核机制，明确考核目标、原则和方式，推动树立长期业绩导向。
+        - listitem [ref=e1174]:
+          - generic [ref=e96]: 2026-12-07 17:41
+          - generic [ref=e1175]:
+            - generic [ref=e1176]:
+              - generic [ref=e97]: 媒体
+              - generic [ref=e98]: 财联社
+              - generic [ref=e99]: 国内
+            - link "两部门：全国社会保障基金投资股票、存托凭证、混合型证券投资基金等合计不得高于40%" [ref=e1177] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948988786.html
+            - paragraph [ref=e1178]: 【两部门：全国社会保障基金投资股票、存托凭证、混合型证券投资基金等合计不得高于40%】财政部等两部门发布全国社会保障基金境内投资管理办法。办法提出，股票、存托凭证、混合型证券投资基金、股票型证券投资基金、基础设施领域不动产投资信托基金、上市公司优先股，合计不得高于40%。直接股权投资、非上市公司优先股合计不得高于20%；产业投资基金和股权投资基金合计不得高于10%；上市公司优先股和非上市公司优先股合计不得高于5%。
+        - listitem [ref=e1179]:
+          - generic [ref=e101]: 2026-12-07 17:41
+          - generic [ref=e1180]:
+            - generic [ref=e1181]:
+              - generic [ref=e102]: 媒体
+              - generic [ref=e103]: 同花顺 7x24
+              - generic [ref=e104]: 国内
+            - link "两部门：股票、存托凭证、混合型证券投资基金、股票型证券投资基金、基础设施领域不动产投资信托基金、上市公司优先股，合计不得高于40%" [ref=e1182] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682616896.shtml
+            - paragraph [ref=e1183]: 财政部、 人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，办法自2027年1月1日起施行。社保基金会应当持续加强资产配置能力建设，分散投资风险，对全国社会保障基金境内和境外投资全口径管理。投资境内和境外各类产品和工具的比例，按成本计算，应当符合下列规定：（一）银行存款、同业存单，国债，中央银行票据，国家开发银行、中国进出口银行、中国农业发展银行债券，地方政府债券，政府债券回购，中国国家铁路集团有限公司发行的铁路债券、汇金债，
+        - listitem [ref=e1184]:
+          - generic [ref=e106]: 2026-12-07 17:41
+          - generic [ref=e1185]:
+            - generic [ref=e1186]:
+              - generic [ref=e107]: 媒体
+              - generic [ref=e108]: 新浪财经 7x24
+              - generic [ref=e109]: 国内
+            - link "【财政部等两部门：应当建立健全对全国社会保障基金投资运营的长周期考核机制】今日，《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。其中指出，社保基金会应当审慎、稳健管理运营全国社会保障基金，科学制定投资运营相关制度，并按照规定组织实施。财政部、人力资源社会保障部应当建立健全对全国社会保障基金投资运营的长周期考核机制，明确考核目标、原则和方式，推动树立长期业绩导向。" [ref=e1187] [cursor=pointer]:
+              - /url: https://finance.sina.cn/7x24/2026-12-07/detail-inkchzem3503395.d.html
+        - listitem [ref=e1188]:
+          - generic [ref=e111]: 2026-12-07 17:40
+          - generic [ref=e1189]:
+            - generic [ref=e1190]:
+              - generic [ref=e112]: 媒体
+              - generic [ref=e113]: FinTech Global
+              - generic [ref=e114]: 海外
+            - link "Fed opens FedNow to intermediaries for cross-border flows - FinTech Global" [ref=e1191] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMilwFBVV95cUxNZkZMcHhydmxVVFVyZHdQMEc4ZloxM3A0MDFYUFV6ajlwMjJhM2c3cFBZcERaZ3FxbnU4Q2s1UTAxcUZRa3FuT2RVaXZWNGIyZDI0TU5uazcySlB4clY2bnRWVXhvX29TY1JaczdnLWFLZC0ya1NJZ2pJRXhqVWxMUUhaRGpIZjlMVHl6cDFSNVRFUC1RclRV?oc=5
+            - paragraph [ref=e1192]: Fed opens FedNow to intermediaries for cross-border flows FinTech Global
+        - listitem [ref=e1193]:
+          - generic [ref=e116]: 2026-12-07 17:37
+          - generic [ref=e1194]:
+            - generic [ref=e1195]:
+              - generic [ref=e117]: 媒体
+              - generic [ref=e118]: 财政部
+              - generic [ref=e119]: 国内
+            - link "财政部等两部门发布全国社会保障基金境内投资管理办法" [ref=e1196] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948978719.html
+            - paragraph [ref=e1197]: 【财政部等两部门发布全国社会保障基金境内投资管理办法】《全国社会保障基金境内投资管理办法》已经财政部部务会议审议通过和人力资源社会保障部同意，并报经国务院批准，现予公布，自2027年1月1日起施行。
+        - listitem [ref=e1198]:
+          - generic [ref=e121]: 2026-12-07 17:37
+          - generic [ref=e1199]:
+            - generic [ref=e1200]:
+              - generic [ref=e122]: 媒体
+              - generic [ref=e123]: 新浪财经 7x24
+              - generic [ref=e124]: 国内
+            - link "【两部门：股票类产品管理费年费不得高于净值的0.8%】财政部、 人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，办法自2027年1月1日起施行。单个委托投资合同中，股票类产品的管理费年费不得高于委托资产净值的0.8%，其中基础管理费率不得高于0.5%；债券类产品的管理费年费不得高于委托资产净值的0.3%，货币现金类产品不得高于0.1%。（财政部）" [ref=e1201] [cursor=pointer]:
+              - /url: https://finance.sina.cn/7x24/2026-12-07/detail-inkchzfi7119649.d.html
+        - listitem [ref=e1202]:
+          - generic [ref=e126]: 2026-12-07 17:37
+          - generic [ref=e1203]:
+            - generic [ref=e1204]:
+              - generic [ref=e127]: 媒体
+              - generic [ref=e128]: 同花顺 7x24
+              - generic [ref=e129]: 国内
+            - link "两部门：股票类产品管理费年费不得高于净值的0.8%" [ref=e1205] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682616639.shtml
+            - paragraph [ref=e1206]: 财政部、 人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，办法自2027年1月1日起施行。单个委托投资合同中，股票类产品的管理费年费不得高于委托资产净值的0.8%，其中基础管理费率不得高于0.5%；债券类产品的管理费年费不得高于委托资产净值的0.3%，货币现金类产品不得高于0.1%。（财政部）
+        - listitem [ref=e1207]:
+          - generic [ref=e131]: 2026-12-07 17:35
+          - generic [ref=e1208]:
+            - generic [ref=e1209]:
+              - generic [ref=e132]: 媒体
+              - generic [ref=e133]: TradingView
+              - generic [ref=e134]: 海外
+            - link "Stock futures mixed as traders look ahead to Fed policy decision - TradingView" [ref=e1210] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMixgFBVV95cUxQTmVkNngyN3Vfdjk2cDhZU0U3c2x3Y0stbnNDczU0cDlkdGRGS2REVVlPNHhsZnBIYjAwb2JFSmpNLURZdVpuLXZLeFNjLTVfT3hRdXo4M2hJUDdMeEE0TEVMVUJSTTJiX2xoblhJaVRMa1VSS3cwMlFwVTlXdC1zT2hjTXp6MVhGOVBpcmZyRVlaeUxwTDRsMllyRmlkb0RfcDNTTmFqNHViOWhiUVRfeXpDSHIyRmJsbGx6RGo3VVlFaDlkY2c?oc=5
+            - paragraph [ref=e1211]: Stock futures mixed as traders look ahead to Fed policy decision TradingView
+        - listitem [ref=e1212]:
+          - generic [ref=e136]: 2026-12-07 17:35
+          - generic [ref=e1213]:
+            - generic [ref=e1214]:
+              - generic [ref=e137]: 置顶
+              - generic [ref=e138]: 媒体
+              - generic [ref=e139]: BigGo Finance
+              - generic [ref=e140]: 海外
+            - link "Dollar Holds Near Year's Highs as Markets Await Fed Decision and Wave of Central Bank Meetings - BigGo Finance" [ref=e1215] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMidkFVX3lxTE1PNnZsUzlkUWlFV3JMSzFLbkZJNFBJcnZkRVIxYUU0c01XblB3NkQzYW5zeXZGYWNQU1l1UDlUYkkxblljbU9oQm83WlN6ODRUM1NELUpubWwwZE5wd2g5VkpNSGJqT0p5T05QNHkxZi1wRkx4Mnc?oc=5
+            - paragraph [ref=e1216]: Dollar Holds Near Year's Highs as Markets Await Fed Decision and Wave of Central Bank Meetings BigGo Finance
+        - listitem [ref=e1217]:
+          - generic [ref=e142]: 2026-12-07 17:33
+          - generic [ref=e1218]:
+            - generic [ref=e1219]:
+              - generic [ref=e143]: 媒体
+              - generic [ref=e144]: 新浪财经 7x24
+              - generic [ref=e145]: 国内
+            - generic [ref=e1220]: 印尼财政部长：寻求议会批准，向Danantara旗下的国家汽车项目注资3.05万亿印尼盾、
+        - listitem [ref=e1221]:
+          - generic [ref=e147]: 2026-12-07 17:32
+          - generic [ref=e1222]:
+            - generic [ref=e1223]:
+              - generic [ref=e148]: 媒体
+              - generic [ref=e149]: 新浪财经 7x24
+              - generic [ref=e150]: 国内
+            - link "【英国央行行长贝利：代币化路线图是里程碑而非终点】英国央行行长Andrew Bailey在伦敦一场会议上表示，英国金融行为监管局（FCA）与英国央行周一联合发布通过代币化改造批发市场的路线图，“这份路线图的发布是一个重要里程碑，但不是终点”。他强调，央行无法创造市场本身，这一责任最终在于行业，市场参与者必须找到代币化在商业上可行的应用、进行必要投资，并在真实金融交易中使用该技术。Bailey称方向明确：从实验走向采用，从单个演示走向端到端交易，并从数字证券沙盒迈向到2028年中期建立永久性结算框架。他还表示，审慎监管局（PRA）正加快对代币化资产敞口的审慎处理工作，计划于2027年第四季度征求意见，并于2028年中期左右敲定政策。一个重要的早期里程碑将是英国首个数字原生政府债券DIGIT，英国财政部预计其将于2027年第一季度发行。" [ref=e1224] [cursor=pointer]:
+              - /url: https://finance.sina.cn/7x24/2026-12-07/detail-inkchzes3438510.d.html
+        - listitem [ref=e1225]:
+          - generic [ref=e152]: 2026-12-07 17:30
+          - generic [ref=e1226]:
+            - generic [ref=e1227]:
+              - generic [ref=e153]: 媒体
+              - generic [ref=e154]: Bloomberg.com
+              - generic [ref=e155]: 海外
+            - link "Morgan Stanley’s Wilson Sees Fed Adding Fuel to Stocks Rebound - Bloomberg.com" [ref=e1228] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiswFBVV95cUxQa2xyaHJBZVhPQ09IdWdkZ3FkMHN2cnU4Z1BQaWE0eF9obk1DN3BkbU5wSDdQbVFpMzQ4MENOUElQQUxaUjlIRzFaLTF3bV9PcTQ3WW9vM3ljQk1IY3RnTTdqRklzRWlpQmpCWlRYNzBnb19qM0xZcWMxME1xZGpZS29OSWtJTXZnZUtjbG5WRGZUYzNPa2hWTWNISGhxUUJrZG5HVTA1U0tPazU0N0h6YVllaw?oc=5
+            - paragraph [ref=e1229]: Morgan Stanley’s Wilson Sees Fed Adding Fuel to Stocks Rebound Bloomberg.com
+        - listitem [ref=e1230]:
+          - generic [ref=e157]: 2026-12-07 17:30
+          - generic [ref=e1231]:
+            - generic [ref=e1232]:
+              - generic [ref=e158]: 置顶
+              - generic [ref=e159]: 媒体
+              - generic [ref=e160]: Seeking Alpha
+              - generic [ref=e161]: 海外
+            - link "FOMC Meeting Wednesday, November CPI Release Thursday, Corporate Earnings For This Week, And Nvidia - Seeking Alpha" [ref=e1233] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVFZxZzVQNWZBSkJlUTd6aWRwYlhkNU1PS2RITzhEVTMzeDJiejg3MHdObGRpY0RNUFQwb1VDUGRPY09FTGQ1eW9DVkc2b3B3M0YyZG9hdzIxb1N6NDZCOTVKbWU1TXA2d3V1V0xZWDZQeUxhV1VQY1M1ZEM0ZG1DZGdrdDM3cHBDYUg3NUJWdnpQNmV3ZDRNdUhhdWlQY1R5U3p2SVZ2MlpkZVhjdlcyMXl5dVA5eHRpWHBBdklvX2F4eEk0VEpYeQ?oc=5
+            - paragraph [ref=e1234]: FOMC Meeting Wednesday, November CPI Release Thursday, Corporate Earnings For This Week, And Nvidia Seeking Alpha
+        - listitem [ref=e1235]:
+          - generic [ref=e163]: 2026-12-07 17:28
+          - generic [ref=e1236]:
+            - generic [ref=e1237]:
+              - generic [ref=e164]: 媒体
+              - generic [ref=e165]: 新浪财经 7x24
+              - generic [ref=e166]: 国内
+            - link "【机构：2027年个人电脑出货量将降至2005年以来的最低水平】继2026年第三季度下降20.1%之后，IDC最新预测显示，2026年全年全球个人电脑出货量将下降13.9%，至2.55亿台。预计2027年还将进一步下降11.2%，使总出货量降至2.27亿台。这将是自2005年以来的最低年度出货量，IDC表示（不包括疫情期间），此前从未出现过如此大幅度的下滑，更遑论连续两年下滑。预计这两年，商用电脑出货量将下降24%，消费级电脑出货量将下降22%。价格方面，IDC预计2026年第四季度全球PC平均售价将同比增长34.8%，2027年还将再上涨15.7%。IDC还预计，价格将永远无法恢复到内存危机爆发前的水平。" [ref=e1238] [cursor=pointer]:
+              - /url: https://finance.sina.cn/7x24/2026-12-07/detail-inkchzes3435759.d.html
+        - listitem [ref=e1239]:
+          - generic [ref=e168]: 2026-12-07 17:28
+          - generic [ref=e1240]:
+            - generic [ref=e1241]:
+              - generic [ref=e169]: 置顶
+              - generic [ref=e170]: 媒体
+              - generic [ref=e171]: Yahoo Finance · NVDA/TSM
+              - generic [ref=e172]: 海外
+            - 'link "Stock market today: Dow, S&P 500, Nasdaq futures dip ahead of busy week, bitcoin stabilizes" [ref=e1242] [cursor=pointer]':
+              - /url: https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html?.tsrc=rss
+            - paragraph [ref=e1243]: Stock futures slipped as the major stock exchanges moved to 23-hour stock trading and investors geared up for a busy week, featuring chip earnings, a Fed decision, and more Nvidia (NVDA) intrigue.
+        - listitem [ref=e1244]:
+          - generic [ref=e174]: 2026-12-07 17:27
+          - generic [ref=e1245]:
+            - generic [ref=e1246]:
+              - generic [ref=e175]: 媒体
+              - generic [ref=e176]: 同花顺 7x24
+              - generic [ref=e177]: 国内
+            - link "振江股份：控股子公司上海底特已提交北交所上市辅导备案材料" [ref=e1247] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615950.shtml
+            - paragraph [ref=e1248]: 振江股份公告，控股子公司上海底特于2026年12月1日与东吴证券签订辅导协议，并于2026年12月7日向中国证监会上海监管局提交向不特定合格投资者公开发行股票并在北交所上市的辅导备案材料。上海底特将根据辅导进度，在满足相关法律法规条件及要求后择机启动上市申报流程；该事项存在无法通过北交所发行上市审核或中国证监会注册、因公开发行失败而无法在北交所上市的风险。
+        - listitem [ref=e1249]:
+          - generic [ref=e179]: 2026-12-07 17:27
+          - generic [ref=e1250]:
+            - generic [ref=e1251]:
+              - generic [ref=e180]: 媒体
+              - generic [ref=e181]: 新浪财经 7x24
+              - generic [ref=e182]: 国内
+            - link "【振江股份：控股子上海底特拟北交所上市 已辅导备案】振江股份公告称，公司控股子公司上海底特精密紧固件股份有限公司已与东吴证券签订辅导协议，并向中国证监会上海监管局提交向不特定合格投资者公开发行股票并在北京证券交易所上市的辅导备案材料，辅导机构为东吴证券。上海底特将在满足相关条件后择机启动上市申报流程，该事项受多因素影响存在不确定性，可能无法通过发行上市审核或注册，公司将根据进展及时履行信息披露义务。" [ref=e1252] [cursor=pointer]:
+              - /url: https://finance.sina.cn/7x24/2026-12-07/detail-inkchzes3434958.d.html
+        - listitem [ref=e1253]:
+          - generic [ref=e184]: 2026-12-07 17:27
+          - generic [ref=e1254]:
+            - generic [ref=e1255]:
+              - generic [ref=e185]: 置顶
+              - generic [ref=e186]: 媒体
+              - generic [ref=e187]: 同花顺 7x24
+              - generic [ref=e188]: 国内
+            - link "高盛谨慎预测：英伟达面临监管逆风 股价短期内将跑输同行" [ref=e1256] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615938.shtml
+            - paragraph [ref=e1257]: 高盛分析师詹姆斯·施耐德在研报中维持对英伟达的“买入”评级，目标价220美元，按上周五收盘股价测算，对应约51%的上涨空间。不过，这份研报同时提出两大制约因素：持续不断的监管审查压力和2028年之后业务增长前景的不确定性。施耐德对英伟达的基本面观点并未发生改变。他认为英伟达“在AI训练业务上拥有相对于同行可持续的模式优势”，同时也是各大云巨头上调资本开支预算的主要受益者之一。高盛还预计，在可预见的未来，英伟达在GPU领域的技术与成本优势
+        - listitem [ref=e1258]:
+          - generic [ref=e190]: 2026-12-07 17:27
+          - generic [ref=e1259]:
+            - generic [ref=e1260]:
+              - generic [ref=e191]: 置顶
+              - generic [ref=e192]: 媒体
+              - generic [ref=e193]: TIKR.com
+              - generic [ref=e194]: 海外
+            - link "Nvidia Is “Half of Next Year’s Earnings Growth” for the S&P 500, per Citi. The Stock Trades Like It’s Peaked - TIKR.com" [ref=e1261] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ0lIZjY1VkpqQkd1YjNpbXpjcVRsWkxZZEJLV0M4NWxDV0taM2VrWndRbmt2SEJDS3lRVndONERHME1lazZaY0cxNDZIX3F6TldRSXYtcm0tVkxYc0RnZElhdEtIOFVfSHJaQTNORTZGbFRXVm10SDdTeGlRSDlzeC1GekFNNUxPQzlkX0lSSTJtU2JuN2pnWXEzWmNLZEZqd1V1NC1pd2ZwVjdYd2I5ZmpRX0ZKZC15RHJpOF95Wk0tSUE0MHc?oc=5
+            - paragraph [ref=e1262]: Nvidia Is “Half of Next Year’s Earnings Growth” for the S&P 500, per Citi. The Stock Trades Like It’s Peaked TIKR.com
+        - listitem [ref=e1263]:
+          - generic [ref=e196]: 2026-12-07 17:26
+          - generic [ref=e1264]:
+            - generic [ref=e1265]:
+              - generic [ref=e197]: 媒体
+              - generic [ref=e198]: 新浪财经 7x24
+              - generic [ref=e199]: 国内
+            - link "瑞银全球研究预计，英国央行将在2026年12月加息25个基点，而此前预测为2027年2月加息。" [ref=e1266] [cursor=pointer]:
+              - /url: https://finance.sina.cn/7x24/2026-12-07/detail-inkchzes3434138.d.html
+        - listitem [ref=e1267]:
+          - generic [ref=e201]: 2026-12-07 17:26
+          - generic [ref=e1268]:
+            - generic [ref=e1269]:
+              - generic [ref=e202]: 媒体
+              - generic [ref=e203]: Yahoo Finance · NVDA/TSM
+              - generic [ref=e204]: 海外
+            - link "Buckle Up! Here's How Many Federal Reserve Rate Hikes Are Forecast for 2027." [ref=e1270] [cursor=pointer]:
+              - /url: https://www.fool.com/investing/2026/12/07/buckle-up-heres-how-many-federal-reserve-rate-hikes-are-forecast-for-2027/?.tsrc=rss
+            - paragraph [ref=e1271]: Kevin Warsh and the Federal Open Market Committee (FOMC) may get aggressive in the new year.
+        - listitem [ref=e1272]:
+          - generic [ref=e206]: 2026-12-07 17:25
+          - generic [ref=e1273]:
+            - generic [ref=e1274]:
+              - generic [ref=e207]: 媒体
+              - generic [ref=e208]: 同花顺 7x24
+              - generic [ref=e209]: 国内
+            - link "博士眼镜：LOUISA FAN减持博士转债38.74万张，占发行总量10.33%" [ref=e1275] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615838.shtml
+            - paragraph [ref=e1276]: 博士眼镜公告，此前控股股东、实际控制人之一LOUISA FAN及其一致行动人等持有博士转债。2026年11月27日至2026年12月7日期间，LOUISA FAN通过深圳证券交易所系统以集中竞价交易方式累计减持38.74万张，占公司可转债发行总量的10.33%；减持后持有41.11万张，占发行总量的10.96%。
+        - listitem [ref=e1277]:
+          - generic [ref=e211]: 2026-12-07 17:24
+          - generic [ref=e1278]:
+            - generic [ref=e1279]:
+              - generic [ref=e212]: 置顶
+              - generic [ref=e213]: 媒体
+              - generic [ref=e214]: marketscreener.com
+              - generic [ref=e215]: 海外
+            - link "Google, OpenAI, Anthropic Halt Sensitive AI Cryptography Work at NSA's Request - marketscreener.com" [ref=e1280] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWkFkakx3cXhXZDRac1Job3dBcENvTVBKa1JRWC1MbFNhNndGX2dLR3RvTlhWZ3FxYlVSN1RHS05VZTR3WlFKYjEyZ29JaWVTZmlnTWdwZG5HbXFWcldFNnRLZUdSdzktTEVRSndTMFFGSjVXY1JSNjRBbWJZME5zTVZVR3pldGNscmVBQThJbnVWdlZpekpPamhCUXVPaUpjM0Y1cno2Q1k5OGJWcHF3WUZBTkRyUTI3M1N5dDIzVFljNzNwNXpGYg?oc=5
+            - paragraph [ref=e1281]: Google, OpenAI, Anthropic Halt Sensitive AI Cryptography Work at NSA's Request marketscreener.com
+        - listitem [ref=e1282]:
+          - generic [ref=e217]: 2026-12-07 17:24
+          - generic [ref=e1283]:
+            - generic [ref=e1284]:
+              - generic [ref=e218]: 置顶
+              - generic [ref=e219]: 媒体
+              - generic [ref=e220]: Reuters
+              - generic [ref=e221]: 海外
+            - link "Stocks ease as caution prevails before Nvidia earnings, Fed meeting - Reuters" [ref=e1285] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMigwFBVV95cUxQRjl1dU1ObkZRWVdHZ1VuZkNpU3NJeW5JS1BtSU95X3lXS01yXzY0MHBNWGZWbzItZTYwYUZBNzY2ZHMxUlMtWm5yUGUwMTduMjFkVWhCd2Y2QmhpaThLNG9hUVRXQ3ZyZnE4WGNPQUw4bko2eGFrdl8xeG14REJkdExaOA?oc=5
+            - paragraph [ref=e1286]: Stocks ease as caution prevails before Nvidia earnings, Fed meeting Reuters
+        - listitem [ref=e1287]:
+          - generic [ref=e223]: 2026-12-07 17:23
+          - generic [ref=e1288]:
+            - generic [ref=e1289]:
+              - generic [ref=e224]: 媒体
+              - generic [ref=e225]: سانا
+              - generic [ref=e226]: 海外
+            - link "Gold slips on strong dollar ahead of Fed rate decision - سانا" [ref=e1290] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiTEFVX3lxTFA0NUt1bEY0dEZ5eENmRTFjQy1HLWpzeFA5aVlWcTVLNnUtNTRTNGl4NVg5WnJtaUdvY2ZIcmt6NjFfSzB2LU1mUm1nbGU?oc=5
+            - paragraph [ref=e1291]: Gold slips on strong dollar ahead of Fed rate decision سانا
+        - listitem [ref=e1292]:
+          - generic [ref=e228]: 2026-12-07 17:21
+          - generic [ref=e1293]:
+            - generic [ref=e1294]:
+              - generic [ref=e229]: 媒体
+              - generic [ref=e230]: PYMNTS.com
+              - generic [ref=e231]: 海外
+            - link "The Fed’s $400 Emergency Test Is Showing Its Age - PYMNTS.com" [ref=e1295] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimAFBVV95cUxNcURfV0wyMGFkdXgwQ01CT21DYzh3SU9Wc3NnaVFZeTY2dElpMUZHbXZUYlRNU1djXzJTSngyQ0dYM2U0NWxmdGdoZG1qQWRmODVFNDBlUWlkSTNfX2FkWHVKVzlFdmx2NjFoRHNiZW9VT1lHTVZJTlZLSWY5RGkxRU1kSDZxWnZrMUFwaVpvQXljVDZnbkg4WQ?oc=5
+            - paragraph [ref=e1296]: The Fed’s $400 Emergency Test Is Showing Its Age PYMNTS.com
+        - listitem [ref=e1297]:
+          - generic [ref=e233]: 2026-12-07 17:19
+          - generic [ref=e1298]:
+            - generic [ref=e1299]:
+              - generic [ref=e234]: 置顶
+              - generic [ref=e235]: 媒体
+              - generic [ref=e236]: WSJ
+              - generic [ref=e237]: 海外
+            - link "Opinion | Congress Can Make a Deal on Tariffs - WSJ" [ref=e1300] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMifEFVX3lxTE4teFBwdjFzQUxCeGRaS1ZBZE1CTWtVNXpleFl5dF9zLWo5cTZzQWZJVG5HNER6NDM3ZjNhTW1jMjhReXRlN3NDelpuX0tvSGRiWHFtYzRiQjQ2UHhydm9OWDJzZ0l2MnUzdDh4OVJrTmxZak1NRU90UHhtMHg?oc=5
+            - paragraph [ref=e1301]: Opinion | Congress Can Make a Deal on Tariffs WSJ
+        - listitem [ref=e1302]:
+          - generic [ref=e239]: 2026-12-07 17:19
+          - generic [ref=e1303]:
+            - generic [ref=e1304]:
+              - generic [ref=e240]: 媒体
+              - generic [ref=e241]: 同花顺 7x24
+              - generic [ref=e242]: 国内
+            - link "永杉锂业：向特定对象发行A股股票申请获上交所审核通过" [ref=e1305] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615438.shtml
+            - paragraph [ref=e1306]: 永杉锂业公告，公司向特定对象发行A股股票申请符合发行条件、上市条件和信息披露要求，已获上海证券交易所审核通过。该事项尚需获得中国证券监督管理委员会同意注册后方可实施，最终能否获得同意注册及其时间尚存在不确定性。
+        - listitem [ref=e1307]:
+          - generic [ref=e244]: 2026-12-07 17:19
+          - generic [ref=e1308]:
+            - generic [ref=e1309]:
+              - generic [ref=e245]: 置顶
+              - generic [ref=e246]: 媒体
+              - generic [ref=e247]: Anadolu Ajansı
+              - generic [ref=e248]: 海外
+            - link "Global markets start week lower amid Nvidia investigation, AI fears - Anadolu Ajansı" [ref=e1310] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRTQ5Ql81cHZnVU9oM2NpNWZrNUI4SkVQRVJYdjR4MFFpMDNZRnh3Y1V2TUZUa2VPV3l0TFZkaWdWSU5LRW12MndVYzlNMDEtZmE3OVI4SGU1aHZSZ1l6SGozbDNzeVBDTERVUV9fc19MakxoSkVIMXE2aHpkbGpfaGxjNzJfUDlacEkzUEpRQWUtRDNGZDlMZzFiWFJTTlpYVV9QQk1HUHhhT00?oc=5
+            - paragraph [ref=e1311]: Global markets start week lower amid Nvidia investigation, AI fears Anadolu Ajansı
+        - listitem [ref=e1312]:
+          - generic [ref=e250]: 2026-12-07 17:15
+          - generic [ref=e1313]:
+            - generic [ref=e1314]:
+              - generic [ref=e251]: 媒体
+              - generic [ref=e252]: 同花顺 7x24
+              - generic [ref=e253]: 国内
+            - link "贝莱德（BlackRock）对小米集团-W的多头持仓比例降至4.98%" [ref=e1315] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615084.shtml
+            - paragraph [ref=e1316]: 据香港交易所披露，贝莱德（BlackRock）对小米集团 - W的多头持仓比例于2026年12月2日从5.01%降至4.98%，交易的平均股价为25.9336港元。
+        - listitem [ref=e1317]:
+          - generic [ref=e255]: 2026-12-07 17:14
+          - generic [ref=e1318]:
+            - generic [ref=e1319]:
+              - generic [ref=e256]: 媒体
+              - generic [ref=e257]: 同花顺 7x24
+              - generic [ref=e258]: 国内
+            - link "贝莱德（BlackRock）对万洲国际的多头持仓比例降至6.68%" [ref=e1320] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615011.shtml
+            - paragraph [ref=e1321]: 据香港交易所披露，贝莱德（BlackRock）对万洲国际有限公司的多头持仓比例于2026年12月2日从7.15%降至6.68%。
+        - listitem [ref=e1322]:
+          - generic [ref=e260]: 2026-12-07 17:14
+          - generic [ref=e1323]:
+            - generic [ref=e1324]:
+              - generic [ref=e261]: 媒体
+              - generic [ref=e262]: 同花顺 7x24
+              - generic [ref=e263]: 国内
+            - link "贝莱德（BlackRock）对联想集团的多头持仓比例降至4.69%" [ref=e1325] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682615007.shtml
+            - paragraph [ref=e1326]: 据香港交易所披露，贝莱德（BlackRock）对联想集团有限公司的多头持仓比例于2026年12月2日从5.08%降至4.69%。
+        - listitem [ref=e1327]:
+          - generic [ref=e265]: 2026-12-07 17:14
+          - generic [ref=e1328]:
+            - generic [ref=e1329]:
+              - generic [ref=e266]: 媒体
+              - generic [ref=e267]: 同花顺 7x24
+              - generic [ref=e268]: 国内
+            - link "贝莱德（BlackRock）对美团-W的多头持仓比例降至5.85%" [ref=e1330] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682614998.shtml
+            - paragraph [ref=e1331]: 据香港交易所披露，贝莱德（BlackRock）对美团 - W的多头持仓比例于2026年12月2日从6.11%降至5.85%。
+        - listitem [ref=e1332]:
+          - generic [ref=e270]: 2026-12-07 17:14
+          - generic [ref=e1333]:
+            - generic [ref=e1334]:
+              - generic [ref=e271]: 媒体
+              - generic [ref=e272]: Realtor.com
+              - generic [ref=e273]: 海外
+            - 'link "Housing Week Ahead: Top Markets of 2027, Home Sales, and Fed Rate Decision - Realtor.com" [ref=e1335] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMigwFBVV95cUxPRlBUSWIyU25PZzBxc2VnZml6UmRoQ3FJeEg1bV9TUzB1dWhQWTJQN1Z5ZzhaQ0txM3VYdFhzeG5pbGdlMkJvOTQxVU5xWDd0UTFteDdvaklGUXNZek10ai1QWE9jbnBiOHlWM3U5RXRtdlNjaXkyYUdvUTJHRDF0aFhiUQ?oc=5
+            - paragraph [ref=e1336]: "Housing Week Ahead: Top Markets of 2027, Home Sales, and Fed Rate Decision Realtor.com"
+        - listitem [ref=e1337]:
+          - generic [ref=e275]: 2026-12-07 17:13
+          - generic [ref=e1338]:
+            - generic [ref=e1339]:
+              - generic [ref=e276]: 置顶
+              - generic [ref=e277]: 媒体
+              - generic [ref=e278]: Yahoo Finance · NVDA/TSM
+              - generic [ref=e279]: 海外
+            - 'link "Market Chatter: DOJ Probes Alice Huang for Possible Crimes Tied to Acting as Foreign Government Agent" [ref=e1340] [cursor=pointer]':
+              - /url: https://finance.yahoo.com/technology/ai/articles/market-chatter-doj-probes-alice-091342297.html?.tsrc=rss
+            - paragraph [ref=e1341]: Nvidia (NVDA) could face additional scrutiny after the US Department of Justice opened an investigat
+        - listitem [ref=e1342]:
+          - generic [ref=e281]: 2026-12-07 17:08
+          - generic [ref=e1343]:
+            - generic [ref=e1344]:
+              - generic [ref=e282]: 置顶
+              - generic [ref=e283]: 媒体
+              - generic [ref=e284]: marketscreener.com
+              - generic [ref=e285]: 海外
+            - link "Anthropic, OpenAI May Face EU Scrutiny After Agentic AI Breaches This Summer - marketscreener.com" [ref=e1345] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMixwFBVV95cUxPZm1BRmw0Z2ZrMmNXX25DbTNjN3lkOVN3Zzd3ZmVneXJwaUFvU3c3dUp1dUVDWm1uaTZvWk13bzE2ZmU0RVk2TmhhYTFxTV9HR1lDNTNYOEZfWjVBeXNrWTk0NlB4WjdFY3dyczVwMjZJdUZOM3ZPbTE3RncybkhGNUVFZ3FHNjFQWVFMbmdvNXM3ajFxVHBPT2pGX2pXNHFyUWJYZUhXUldORkktLWgteGdRT29wWGJ0RVYzSFoxbjNST1pLREQw?oc=5
+            - paragraph [ref=e1346]: Anthropic, OpenAI May Face EU Scrutiny After Agentic AI Breaches This Summer marketscreener.com
+        - listitem [ref=e1347]:
+          - generic [ref=e287]: 2026-12-07 17:08
+          - generic [ref=e1348]:
+            - generic [ref=e1349]:
+              - generic [ref=e288]: 媒体
+              - generic [ref=e289]: 同花顺 7x24
+              - generic [ref=e290]: 国内
+            - link "华康洁净：预中标净化工程项目，投标总报价7456.16万元" [ref=e1350] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682614469.shtml
+            - paragraph [ref=e1351]: 华康洁净公告，公司预中标山东第一医科大学附属省立医院（山东省立医院）病房综合楼建设项目（二期）净化工程，投标总报价为7456.16万元。该项目目前处于中标候选人公示阶段，公司尚未取得《中标通知书》；项目总金额、具体实施内容以正式合同为准，最终形成实际订单并完成交货仍存在不确定性。
+        - listitem [ref=e1352]:
+          - generic [ref=e292]: 2026-12-07 17:07
+          - generic [ref=e1353]:
+            - generic [ref=e1354]:
+              - generic [ref=e293]: 媒体
+              - generic [ref=e294]: 同花顺 7x24
+              - generic [ref=e295]: 国内
+            - link "超达装备：部分董事及高管拟增持公司股份，金额不低于1050万元且不超过2100万元" [ref=e1355] [cursor=pointer]:
+              - /url: https://news.10jqka.com.cn/20261207/c682614343.shtml
+            - paragraph [ref=e1356]: 超达装备公告，公司董事、总经理吴浩，董事会秘书、副总经理郭巍巍，副总经理陈飞、周福亮、顾志伟、薛文静、樊芳蓉，财务总监韩晓红，职工董事阮春煜计划自本公告披露之日起6个月内（即2026年12月8日至2027年6月6日），使用自有资金及自筹资金通过深圳证券交易所交易系统以集中竞价方式增持公司股份，增持金额合计不低于人民币1050万元且不超过人民币2100万元。其中，吴浩、郭巍巍、陈飞、周福亮、顾志伟、薛文静拟增持金额均不低于人民币150万元
+        - listitem [ref=e1357]:
+          - generic [ref=e297]: 2026-12-07 17:03
+          - generic [ref=e1358]:
+            - generic [ref=e1359]:
+              - generic [ref=e298]: 媒体
+              - generic [ref=e299]: Real Investment Advice
+              - generic [ref=e300]: 海外
+            - link "Making Sense Of A Fed Hike Coupled With Easing - Real Investment Advice" [ref=e1360] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimwFBVV95cUxOVnpwVFBlMVNRVjdWRHp6R3lFN1hJanBldlpFbW9rakY2UGR3akI5WGRxU0VsaGNYX1RyYTRwSWR0R2FPOUtBOTgwM2h2dkdtX19GT3Z4Y0xlNl90ZjVwdGxXU19LWGpXV2pQS1BIR3lOTWxpbUFpR0E1RzM5Wmc4TURPaXJKcXVoSzZwOHJXVnZ5RnFkVVVYdmJTNA?oc=5
+            - paragraph [ref=e1361]: Making Sense Of A Fed Hike Coupled With Easing Real Investment Advice
+        - listitem [ref=e1362]:
+          - generic [ref=e302]: 2026-12-07 17:01
+          - generic [ref=e1363]:
+            - generic [ref=e1364]:
+              - generic [ref=e303]: 置顶
+              - generic [ref=e304]: 媒体
+              - generic [ref=e305]: Tech Times
+              - generic [ref=e306]: 海外
+            - link "Nvidia Taiwan Shipments Under Compliance Review, SEC Notice Says; ASUS, Compal Deny Shipment Halt - Tech Times" [ref=e1365] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUV9NNmFrUURFRzhreXpyWWtfNXJndHBGVm1aMzZReWhJczR1X2FIZGdSTUgyUWZaMnNfZ0dmWEZpeE9Ea0E4Rnh5Y0cxSVd6T25mdjlhQTVrcnpOWHI4YkM0d1VPNEFBVlpRQ0FleHdrc01NREw5MVpyUUNaNXJRdW5FZkdkT3ZaOHNVUnVodnRQVnNtYUNmbnZvMmNmcnhWM244UnZhS1JtUEJwcXRfS3ZPbm44SXBhTnJTZTlDX3l2WUxuSUszNXZOTHBWX3BnWlVsQVJSb21iLUMwWHNqeGRZdw?oc=5
+            - paragraph [ref=e1366]: Nvidia Taiwan Shipments Under Compliance Review, SEC Notice Says; ASUS, Compal Deny Shipment Halt Tech Times
+        - listitem [ref=e1367]:
+          - generic [ref=e308]: 2026-12-07 17:00
+          - generic [ref=e1368]:
+            - generic [ref=e1369]:
+              - generic [ref=e309]: 媒体
+              - generic [ref=e310]: StoneX
+              - generic [ref=e311]: 海外
+            - link "Treasury Yields vs U.S. Stocks and the Gap in Fed Tightening - StoneX" [ref=e1370] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMinwFBVV95cUxQSjlUMXYtVTlpa3BfU3dMZFdrbWlpSVpJQ29ka0pPNDJMN1RodzJCTVViOUY3dk1FNnR4a0hUTUFxYzlva20tNU9YdDVQd3BLRHhsem1EWk1yaUVIVnNfeFlPSVJfVHQ2WS1YMWs1S2lQYnF5bUIwUjgybkFRUHlOYmJmVG54VUZOU2p4a3dtRDZrb2NjSkRGblZPRm1FclU?oc=5
+            - paragraph [ref=e1371]: Treasury Yields vs U.S. Stocks and the Gap in Fed Tightening StoneX
+        - listitem [ref=e1372]:
+          - generic [ref=e313]: 2026-12-07 17:00
+          - generic [ref=e1373]:
+            - generic [ref=e1374]:
+              - generic [ref=e314]: 置顶
+              - generic [ref=e315]: 媒体
+              - generic [ref=e316]: BitKE
+              - generic [ref=e317]: 海外
+            - link "REALITY CHECK | Google, OpenAI, and Anthropic Reportedly Halt AI-Powered Cryptography Research Amid Further Breakthrough Fears - BitKE" [ref=e1375] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMihwFBVV95cUxORF9XNjlvYUlZWGhkZ2JOWmVxUjBDWFhCemJvcERQTml1RFB0LWVUNENNMHJpZEY1YW9PYTdaelJQQkFEUTFIUEVnRHpVeFRUVXlVbmN6d3picXlueVNRSGhHWTloSHF6MlJJdzVjRTRjWHVlLVNIbHZJOHdhMWpPbnIxN2ZDOFU?oc=5
+            - paragraph [ref=e1376]: REALITY CHECK | Google, OpenAI, and Anthropic Reportedly Halt AI-Powered Cryptography Research Amid Further Breakthrough Fears BitKE
+        - listitem [ref=e1377]:
+          - generic [ref=e319]: 2026-12-07 16:59
+          - generic [ref=e1378]:
+            - generic [ref=e1379]:
+              - generic [ref=e320]: 媒体
+              - generic [ref=e321]: Investing.com
+              - generic [ref=e322]: 海外
+            - link "Nvidia scrutiny, Fed decision and AI risks - What’s moving markets - Investing.com" [ref=e1380] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMitgFBVV95cUxOdlBlVXpNdXpYVWVqVE9CY2JYSWtpeVY4V1VmOFo4aTRET1RrWXo2dmR0anN3R1JDQzJZNks5UjlwRFpuc3M4emdMZS1jRXh1cWRVSWpBUlF2Ry04QURFaTZzZG11bWFaRkFGTEE4eHliRko0LWxnMWk2SGNqY2JJT2pPQkFiVWNXSlFjdUZ2LXZBZUNHR04yNVVZWVU0dWtUVGtoYWp4Z01wVkFRamd6cDN6ZHhwUQ?oc=5
+            - paragraph [ref=e1381]: Nvidia scrutiny, Fed decision and AI risks - What’s moving markets Investing.com
+        - listitem [ref=e1382]:
+          - generic [ref=e324]: 2026-12-07 16:54
+          - generic [ref=e1383]:
+            - generic [ref=e1384]:
+              - generic [ref=e325]: 置顶
+              - generic [ref=e326]: 媒体
+              - generic [ref=e327]: Seeking Alpha
+              - generic [ref=e328]: 海外
+            - link "European stocks slip as Nvidia disclosure raises investor concerns (EUR:USD:) - Seeking Alpha" [ref=e1385] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMipwFBVV95cUxPNV95MzZkV0V0ZkItRHNGaHRfU1FFVDJOYlBRVlNqNUVpUGZqT1kxeUl4SWVPZDRzcEozNW5aZGg1QXY3NFFJUTNveF9ZN2JaUFdaYVczcjVsaU1VZnBQWmRZSGJDbVFfQ0ZOeWVRTzR4QXNEaTh3bS1Id2RZdFYtSVpVWTFsWUlhemJMYTBqaUY0T1lSNFpTd2h1ZmtuUGcyV1UtYVl2NA?oc=5
+            - paragraph [ref=e1386]: European stocks slip as Nvidia disclosure raises investor concerns (EUR:USD:) Seeking Alpha
+        - listitem [ref=e1387]:
+          - generic [ref=e330]: 2026-12-07 16:51
+          - generic [ref=e1388]:
+            - generic [ref=e1389]:
+              - generic [ref=e331]: 媒体
+              - generic [ref=e332]: marketscreener.com
+              - generic [ref=e333]: 海外
+            - link "Subdued start on US tech strife, pre-Fed nerves - marketscreener.com" [ref=e1390] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMioAFBVV95cUxPTi14LUNlUXplTXF1ZUF1bEVHUTB1TkJCQVRxXzFZVER2T2pVQWN4aXpDanJqNEFENU5JVUFnNWVtTmxoUENUS21rN2Zxbm1NRkVPTE5CQ3NrNGtnNzB3TlJJN1V2dENJUFBFSWZfcnJ4dnEydWNaNTlTS2d5WDlzREpoNHQzbFJ0YVBnMUp4cHpRb2lleFd6bnFKRGRILUZs?oc=5
+            - paragraph [ref=e1391]: Subdued start on US tech strife, pre-Fed nerves marketscreener.com
+        - listitem [ref=e1392]:
+          - generic [ref=e335]: 2026-12-07 16:44
+          - generic [ref=e1393]:
+            - generic [ref=e1394]:
+              - generic [ref=e336]: 媒体
+              - generic [ref=e337]: FXEmpire
+              - generic [ref=e338]: 海外
+            - 'link "Platinum Price Forecast: Weak Jobs Fuel Rebound as Fed Decision Nears - FXEmpire" [ref=e1395] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTWEySTRBT2NaeFdIeV8zVWRPTkFKUTJJb0RwSTJzamJsUkkwWWpPUEhpU0xuc3IyRkx1RVU1WXJ1WVNqbmdvMUFYblV5MUFSSGppMGV1U3Z4bjlFRWdIc1lhcmQ5UHpBM0swa1Q5X0xyZ0g4LV9Idk15WUl5U1RmVWZFMzVZcEZHZjdmRHFkREZleHRVd2Znc1lFZzVEcXlpcFAwM195c0d0ODV1WERnb0ttVzNrd1hRZlJB?oc=5
+            - paragraph [ref=e1396]: "Platinum Price Forecast: Weak Jobs Fuel Rebound as Fed Decision Nears FXEmpire"
+        - listitem [ref=e1397]:
+          - generic [ref=e340]: 2026-12-07 16:41
+          - generic [ref=e1398]:
+            - generic [ref=e1399]:
+              - generic [ref=e341]: 媒体
+              - generic [ref=e342]: MarketForces Africa
+              - generic [ref=e343]: 海外
+            - link "U.S. Markets Dip Ahead Of Fed Policy, European Stocks Rally - MarketForces Africa" [ref=e1400] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMijAFBVV95cUxPYWRsSGVkcTNBMU9ZRHFKa1dJMFp0OFhCdW15bG0waktTbldLdGRGaFRNZFA3YlpzOTRFeXViN3hHSHo1MmFaWTRScVhPdW9CSXZEUEVwQlpLNFJUVVpQSDBob3VwZC1nMjhzczhuc3V3Yzk4MEloVHNjVEZ1eTN6WVI3Wl9pWVgwYXE2eQ?oc=5
+            - paragraph [ref=e1401]: U.S. Markets Dip Ahead Of Fed Policy, European Stocks Rally MarketForces Africa
+        - listitem [ref=e1402]:
+          - generic [ref=e345]: 2026-12-07 16:36
+          - generic [ref=e1403]:
+            - generic [ref=e1404]:
+              - generic [ref=e346]: 媒体
+              - generic [ref=e347]: 财联社
+              - generic [ref=e348]: 国内
+            - link "香港交易所拟推人民币黄金期货 由上海黄金交易所提供实物交割支持" [ref=e1405] [cursor=pointer]:
+              - /url: https://futures.eastmoney.com/news/1512,202612073948926013.html
+            - paragraph [ref=e1406]: 【香港交易所拟推人民币黄金期货 由上海黄金交易所提供实物交割支持】香港交易所今天宣布，计划与上海黄金交易所合作推出以人民币计价、实物交割的黄金期货合约。新合约拟于2027年下半年推出，待监管批准。合约标的是纯度不低于99.99%的1公斤金锭。该合约计划在香港交易所旗下的香港期货交易所（香港期交所）交易，支持收市后交易及假期交易。实物交割将通过上海黄金交易所的黄金账户系统及其国际板的指定金库进行。
+        - listitem [ref=e1407]:
+          - generic [ref=e350]: 2026-12-07 16:35
+          - generic [ref=e1408]:
+            - generic [ref=e1409]:
+              - generic [ref=e351]: 置顶
+              - generic [ref=e352]: 媒体
+              - generic [ref=e353]: Yahoo Finance
+              - generic [ref=e354]: 海外
+            - link "European shares slip as Nvidia jitters, central bank rate-hike week weigh - Yahoo Finance" [ref=e1410] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWkhXNHJFOHpsTGI4YTZCQzVkZFl0cHE3bHkxNVZCbFV1VzNfdTNqbjc0NkRPR3h1dHl2Z1Jfam1QSnlYSHFXZXJUTElaRENlVEJ4cnBjLWJTcGlGWHdOdE1xZTEzUk9oOG9hTzRZZDEtWWJXdHRJSkNtNnRFTGJGNEFkbTN6elUwNUtzR25pR1Q3QzhaN18yNDdiazJ1UDVGcllYMG5NS1BScGM?oc=5
+            - paragraph [ref=e1411]: European shares slip as Nvidia jitters, central bank rate-hike week weigh Yahoo Finance
+        - listitem [ref=e1412]:
+          - generic [ref=e356]: 2026-12-07 16:33
+          - generic [ref=e1413]:
+            - generic [ref=e1414]:
+              - generic [ref=e357]: 置顶
+              - generic [ref=e358]: 媒体
+              - generic [ref=e359]: Cryptonews.net
+              - generic [ref=e360]: 海外
+            - link "Chris Van Hollen threatens to block Commerce Department funds over Nvidia export controls - Cryptonews.net" [ref=e1415] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiVkFVX3lxTE1wdzU1OXdjNm9XM2x6VFhweGx4TFU5MEZwZEpUdDhhT2YwM3FRUHBpQVlST05NWGhOSnpKdUhtcnpnN2dMdllfVEFsWmRseHFrZWJGNmVR?oc=5
+            - paragraph [ref=e1416]: Chris Van Hollen threatens to block Commerce Department funds over Nvidia export controls Cryptonews.net
+        - listitem [ref=e1417]:
+          - generic [ref=e362]: 2026-12-07 16:32
+          - generic [ref=e1418]:
+            - generic [ref=e1419]:
+              - generic [ref=e363]: 媒体
+              - generic [ref=e364]: 东方财富研究中心
+              - generic [ref=e365]: 国内
+            - link "机构调研丨算力租赁+词元出海 这家公司已签超200亿元算力订单 近半个月有数十台服务器到货" [ref=e1420] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/11822,202612073948928263.html
+            - paragraph [ref=e1421]: 算力租赁+词元出海，这家公司已签超200亿元算力订单，近半个月有数十台服务器到货。
+        - listitem [ref=e1422]:
+          - generic [ref=e367]: 2026-12-07 16:25
+          - generic [ref=e1423]:
+            - generic [ref=e1424]:
+              - generic [ref=e368]: 媒体
+              - generic [ref=e369]: Yahoo Finance
+              - generic [ref=e370]: 海外
+            - link "European shares edge lower as tech weighs; GDP data, Fed in focus - Yahoo Finance" [ref=e1425] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMinAFBVV95cUxNMGZzZzRIOXlDS2FXcnRwNVBHdFM5cFpzWHpvNXVQNXhUUXdQODZzS2tCQjhQQ2FZNWJ2YkoxYUVHbUFsWGgtVGVXbnIzT3ZJVzNWcnlCQzVobUh1X1BHMDRzaENQeURBbnJKVDl1c3RMUXBVMkkxcXkxSlZwYXVNX2o3cFF3RG1RYkM1X1Nsc1hVandEWUg4WWtyaVY?oc=5
+            - paragraph [ref=e1426]: European shares edge lower as tech weighs; GDP data, Fed in focus Yahoo Finance
+        - listitem [ref=e1427]:
+          - generic [ref=e372]: 2026-12-07 16:25
+          - generic [ref=e1428]:
+            - generic [ref=e1429]:
+              - generic [ref=e373]: 置顶
+              - generic [ref=e374]: 媒体
+              - generic [ref=e375]: BigGo Finance
+              - generic [ref=e376]: 海外
+            - link "Bitcoin Rebounds Above $48,000 as Fed Decision, CPI and AI Earnings Loom - BigGo Finance" [ref=e1430] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMidkFVX3lxTE82dG9GdWpkUjNxalZCMFlDb2FESFlodGJmWmFDN2tNeDh2WGVlT3EtV0FrcmtzUTZheUhjNWhfSFd2dUZldmh5Y0tYbzBfM0Y4c21qLVB3OGlSdTF4NzdrSlNtT2FhU2NpOXFDRnQtZFUta0N2bUE?oc=5
+            - paragraph [ref=e1431]: Bitcoin Rebounds Above $48,000 as Fed Decision, CPI and AI Earnings Loom BigGo Finance
+        - listitem [ref=e1432]:
+          - generic [ref=e378]: 2026-12-07 16:25
+          - generic [ref=e1433]:
+            - generic [ref=e1434]:
+              - generic [ref=e379]: 媒体
+              - generic [ref=e380]: BigGo Finance
+              - generic [ref=e381]: 海外
+            - link "Wall Street Braces for Fed Decision and CPI as Futures Slide, 23-Hour Trading Debuts - BigGo Finance" [ref=e1435] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMidkFVX3lxTE9lSnJaMVhQdm05LWpPMW14Q1RtY1BCYmhocnEweFlpUGNjOTZ6YTdVcWdSdThGNDNrZ1FtejJ5WngwVmR4UGZkWVRra05BeFBCZUhFTVMzQ2hYUnZFV1lfNVBNVnNKUmNWZGExWHVnYWtqdFBMLXc?oc=5
+            - paragraph [ref=e1436]: Wall Street Braces for Fed Decision and CPI as Futures Slide, 23-Hour Trading Debuts BigGo Finance
+        - listitem [ref=e1437]:
+          - generic [ref=e383]: 2026-12-07 16:12
+          - generic [ref=e1438]:
+            - generic [ref=e1439]:
+              - generic [ref=e384]: 媒体
+              - generic [ref=e385]: CNBC 科技
+              - generic [ref=e386]: 海外
+            - 'link "Nasdaq futures fall as traders eye tech trade and wait for Fed rate decision: Live updates" [ref=e1440] [cursor=pointer]':
+              - /url: https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html
+            - paragraph [ref=e1441]: Traders are watching for fresh signals on the path of interest rates in 2027.
+        - listitem [ref=e1442]:
+          - generic [ref=e388]: 2026-12-07 16:10
+          - generic [ref=e1443]:
+            - generic [ref=e1444]:
+              - generic [ref=e389]: 媒体
+              - generic [ref=e390]: AzerNews
+              - generic [ref=e391]: 海外
+            - link "Trump demands massive interest rate cut from FED - AzerNews" [ref=e1445] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiVEFVX3lxTE45dVNJY0tCTDNhNDFPQTkxbElCeWlaOHJ1UW5naWdoRUZVaFFnV2FRdU45WnhKUlZrUzlHSWdDeV85NDB5RkFvRG8wbkF3bTFmSDctLQ?oc=5
+            - paragraph [ref=e1446]: Trump demands massive interest rate cut from FED AzerNews
+        - listitem [ref=e1447]:
+          - generic [ref=e393]: 2026-12-07 16:09
+          - generic [ref=e1448]:
+            - generic [ref=e1449]:
+              - generic [ref=e394]: 媒体
+              - generic [ref=e395]: Touchdown Alabama
+              - generic [ref=e396]: 海外
+            - 'link "Former Alabama QB fed up with DeBoer to Michigan Buzz: “If he wants to go to Michigan, let him go\" - Touchdown Alabama" [ref=e1450] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiywFBVV95cUxPOXNJa0tYS2U3UFItakswVkltb3llVEM2VEE3blFNeTg1RF9pUWJPMVcxU3Q3LUVCMFBQTnk4Y2NqVnZQaHNUYnpRUHhwZm9kTHJxMmhqVmlkblotOVdZbTV4UjZaOUd4WnNHLWRxU1FSdldyb0xsY29UZ3pncXJJVUdQTXFsOUxLNmluN1gwVUpyWl9WZ01SazJFaENHbFRpbU1TTjBFc2pRek5obGVrZXVMU1hLMllJd1oyTC1RTDZnczFQUlpNeUQtWQ?oc=5
+            - paragraph [ref=e1451]: "Former Alabama QB fed up with DeBoer to Michigan Buzz: “If he wants to go to Michigan, let him go\" Touchdown Alabama"
+        - listitem [ref=e1452]:
+          - generic [ref=e398]: 2026-12-07 16:08
+          - generic [ref=e1453]:
+            - generic [ref=e1454]:
+              - generic [ref=e399]: 媒体
+              - generic [ref=e400]: NHKニュース
+              - generic [ref=e401]: 海外
+            - link "Markets pricing in FED rate hike this week | NHK WORLD-JAPAN News - NHKニュース" [ref=e1455] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiY0FVX3lxTE1aUDMtb250RWJZSjQtUXJhWGRTLXpZWHdvMTFFMEQzNWUtWURrSTFKUlZYUjdzcU9UTjlHUmpPSFI3VmpNSUhtV2ZpTjhCNVNVRlZadnBDYkVneDZfNDRPX1NsVQ?oc=5
+            - paragraph [ref=e1456]: Markets pricing in FED rate hike this week | NHK WORLD-JAPAN News NHKニュース
+        - listitem [ref=e1457]:
+          - generic [ref=e403]: 2026-12-07 16:07
+          - generic [ref=e1458]:
+            - generic [ref=e1459]:
+              - generic [ref=e404]: 置顶
+              - generic [ref=e405]: 媒体
+              - generic [ref=e406]: Yahoo Finance
+              - generic [ref=e407]: 海外
+            - link "Jensen Huang Returns To Washington As Nvidia Risks Loom; Adobe And Broadcom Earnings To Keep Investors Clued In - Yahoo Finance" [ref=e1460] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMipAFBVV95cUxPaWxGaU1HMEhMVXZmQWpzWnBmUXAwNWI1bTJ0c29aWXJpOFBFVzNlV1pmT2xsLXlIQThNd3RGV2RlY01uQW1tNGRZeXZ5S3Vud2I4T1loM2FrSWlZU1hKRWlpY1RxdFdzeTIyTUVYR3FxNXJCcnQ4MjBrMU9YZUFCOFcwOXl6cDJ2SV9SSC1oaGpjdjNMQ2NCdm9SR21KSjkwcWJkMg?oc=5
+            - paragraph [ref=e1461]: Jensen Huang Returns To Washington As Nvidia Risks Loom; Adobe And Broadcom Earnings To Keep Investors Clued In Yahoo Finance
+        - listitem [ref=e1462]:
+          - generic [ref=e409]: 2026-12-07 16:05
+          - generic [ref=e1463]:
+            - generic [ref=e1464]:
+              - generic [ref=e410]: 媒体
+              - generic [ref=e411]: 英为财情 Investing.com
+              - generic [ref=e412]: 国内
+            - link "欧洲股市周一走低，英伟达公司财务隐忧与央行密集加息周压制风险情绪 提供者 Investing.com - 英为财情 Investing.com" [ref=e1465] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMicEFVX3lxTE9zVF9oYld3RVNNRDZZem1pSXFZUG5QN3ktVExNVnRWY054VXF3RlpveVkyd21wMjhuQUt6VDNBUU1rOU5ETlZxYVNYQm1CWkJsUGhDaThmT0o3NDhKS1BfOHRUR3ZXV1poM3dxTGRZMkc?oc=5
+            - paragraph [ref=e1466]: 欧洲股市周一走低，英伟达公司财务隐忧与央行密集加息周压制风险情绪 提供者 Investing.com 英为财情 Investing.com
+        - listitem [ref=e1467]:
+          - generic [ref=e414]: 2026-12-07 16:03
+          - generic [ref=e1468]:
+            - generic [ref=e1469]:
+              - generic [ref=e415]: 媒体
+              - generic [ref=e416]: 界面新闻
+              - generic [ref=e417]: 国内
+            - link "中国央行连续第25个月增持黄金" [ref=e1470] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948900019.html
+            - paragraph [ref=e1471]: 【中国央行连续第25个月增持黄金】12月7日消息，中国央行公布数据显示，中国11月末黄金储备报7894万盎司，环比增加64万盎司。中国央行已连续第25个月增持黄金。
+        - listitem [ref=e1472]:
+          - generic [ref=e419]: 2026-12-07 16:00
+          - generic [ref=e1473]:
+            - generic [ref=e1474]:
+              - generic [ref=e420]: 媒体
+              - generic [ref=e421]: NPR
+              - generic [ref=e422]: 海外
+            - 'link "Women are fed up with the medical system. : It''s Been a Minute - NPR" [ref=e1475] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMijgFBVV95cUxPTFBsQ1RYU3M0Ri1mQ0ZZOEdqRDZSUmVWQ1BsdmFmTEplODE4ZURwN1Z2OGRzQkp5UEJ4akVlRExVbmYwMFNDWTZ5UnRIejItM3otLUwxeEpfTlYwYU9kV2pQQ1FuZDZIWkNkeTd3aXBRbTFpc3hiWnd4QXBMN1lPcl9OdFk2ZEs3SkptWFFB?oc=5
+            - paragraph [ref=e1476]: "Women are fed up with the medical system. : It's Been a Minute NPR"
+        - listitem [ref=e1477]:
+          - generic [ref=e424]: 2026-12-07 15:56
+          - generic [ref=e1478]:
+            - generic [ref=e1479]:
+              - generic [ref=e425]: 置顶
+              - generic [ref=e426]: 媒体
+              - generic [ref=e427]: Investing.com
+              - generic [ref=e428]: 海外
+            - 'link "Economic Week Ahead: Fed Decision, CPI and 7 Central Bank Meetings in Focus - Investing.com" [ref=e1480] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ1JJeW9RMEo0ZERIUTBrQVNhajhZaUUwYlFMZ3U5VHMxNGRJb0pXZXJTbnBrU2VxS1ktUnBtZktoLXE2c29WYXo3SDNMRUJJNGRnaEw2VlRpc2ZBSjZONGo4c0NMaEtXbTctMnprNC1HWnhMZVpvTFN4aEQyZVAzTTBKbmV3TjF4blYtODRSbFNRUUVEOTk1QXRxVWhNN05HUHhIaF8yQkhoeVg1OWNpV193WElsYm5uQ3c?oc=5
+            - paragraph [ref=e1481]: "Economic Week Ahead: Fed Decision, CPI and 7 Central Bank Meetings in Focus Investing.com"
+        - listitem [ref=e1482]:
+          - generic [ref=e430]: 2026-12-07 15:53
+          - generic [ref=e1483]:
+            - generic [ref=e1484]:
+              - generic [ref=e431]: 媒体
+              - generic [ref=e432]: TradingPedia
+              - generic [ref=e433]: 海外
+            - link "AUD Near Yearly Lows as RBA Pause and Fed Hike Loom - TradingPedia" [ref=e1485] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMilwFBVV95cUxQYmZ0LVB4NXFZYzVDaWF4R3RFbUZudG5MTUwxQ0pxNUJrczFtQXlhV0hlOXR2M0xJMkhkcXRNMktzR0ctN25QZzVvZy1rRkItbDktVGJWUVI2aTAxVzFYZXlqb3RuUlNiSEVDMF9jMFVLWUo4aVpYc1hra2RRZ0k4bVNfZzlLSmtuZjFIWHdTWHpObFIzUkZj?oc=5
+            - paragraph [ref=e1486]: AUD Near Yearly Lows as RBA Pause and Fed Hike Loom TradingPedia
+        - listitem [ref=e1487]:
+          - generic [ref=e435]: 2026-12-07 15:53
+          - generic [ref=e1488]:
+            - generic [ref=e1489]:
+              - generic [ref=e436]: 媒体
+              - generic [ref=e437]: 中新经纬
+              - generic [ref=e438]: 国内
+            - link "年内全球最后一轮议息潮来袭：美联储或无视特朗普施压 加息25个基点" [ref=e1490] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948891098.html
+            - paragraph [ref=e1491]: 随着全球各大央行加大遏制通胀的力度，美联储和加拿大央行预计将在本周加息，拉开年末一轮全球加息潮的序幕。本周，澳大利亚、新西兰、瑞士、巴西、土耳其将举行央行议息会议。市场预计，包括欧洲、英国、日本央行在内的其他央行，也将在未来几周内加息。市场押注美联储加息25个基点市场数据方面，上周五（当地时间12月4日）公布的美国非农就业数据意外疲软。
+        - listitem [ref=e1492]:
+          - generic [ref=e440]: 2026-12-07 15:52
+          - generic [ref=e1493]:
+            - generic [ref=e1494]:
+              - generic [ref=e441]: 媒体
+              - generic [ref=e442]: Trefis
+              - generic [ref=e443]: 海外
+            - link "6 Of 8 Fed-Hike Dips Ended Higher. Buy Now? - Trefis" [ref=e1495] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiowFBVV95cUxOMXAzTTdaTWN1NmdDNXY3MkdRRkJOTzU4ZlRlOE9XXzgzaTRmMmNpMjBnakZpRjEweTVPUGp2ZkRXNUpNekRrRUczMVF0WmoyV3NTcHB5OTI1dktuSDZJa0pnY0U2WlZDWHJQb3pxcVpGblpHdVNBd0FjalVBbHNVZ2VPanRRUG9BOGF0eEZVUEM1V2t5YUZpVEdpOUtLamZ2Tmg0?oc=5
+            - paragraph [ref=e1496]: 6 Of 8 Fed-Hike Dips Ended Higher. Buy Now? Trefis
+        - listitem [ref=e1497]:
+          - generic [ref=e445]: 2026-12-07 15:52
+          - generic [ref=e1498]:
+            - generic [ref=e1499]:
+              - generic [ref=e446]: 媒体
+              - generic [ref=e447]: Trefis
+              - generic [ref=e448]: 海外
+            - link "Rent Cooled To 2.8%. So Why A Fed Hike? - Trefis" [ref=e1500] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMingFBVV95cUxPTXE3bFQ3bEotbmdEc3RmRXpFM01tdy0wMFZhWnNjMFMwUEtvb2gzZnVQYzZEQ0lmaV9kY2JPMjVaTWpwOGp1NWVMb3M2aHhkSE9zVkduYktyRlBpWDVINzJjS19hb0lhUmU5V1hHVmRhZ0tCa0JiV19tOFJia0x4UWZvM256QkZNUFdHbklXbGIxa1FsOENtaEFlT1VHZw?oc=5
+            - paragraph [ref=e1501]: Rent Cooled To 2.8%. So Why A Fed Hike? Trefis
+        - listitem [ref=e1502]:
+          - generic [ref=e450]: 2026-12-07 15:52
+          - generic [ref=e1503]:
+            - generic [ref=e1504]:
+              - generic [ref=e451]: 媒体
+              - generic [ref=e452]: Trefis
+              - generic [ref=e453]: 海外
+            - link "November’s Job Loss May Not Stop a Fed Hike - Trefis" [ref=e1505] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMipgFBVV95cUxPcWdaVUM4R092NnFLNnViSmkwdVZOYzh3U1B6TzZmZWhJLTR0eF9CMmxJY0Mxai1ySHh3SEZNMUg5VU5BaEttT3Z5bGVISkxJX3pqZzhVdWdaVEY2NzFQUXFRYURxZWw3RHc4VWZTcWhFd2w0OV9GOHhpaTZ0LUliZjA0TXFpN2ttYUdKMzNVR3owUUYtVENSSDU4OFZoNndfUDNScS1R?oc=5
+            - paragraph [ref=e1506]: November’s Job Loss May Not Stop a Fed Hike Trefis
+        - listitem [ref=e1507]:
+          - generic [ref=e455]: 2026-12-07 15:50
+          - generic [ref=e1508]:
+            - generic [ref=e1509]:
+              - generic [ref=e456]: 媒体
+              - generic [ref=e457]: TradingView
+              - generic [ref=e458]: 海外
+            - 'link "Before the bell: Europe slips at the start of Fed week - TradingView" [ref=e1510] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWlptR2lFcno4dDFFaUFVSm1aOUl2TGMxaXhrOUJ5dER2T1JCNTFvNGtLLU1nRUluVmdSaTBHU19Wb1RSNmV4YUJGZ3VfX3RKSUhjeGRDT21fVEFRVnp0YW5TOUNpZzFDUmJyNWxsWEpCejlYLUtMUVlJY3dsbS02bVNPaWlZNG02c05VYzdxa1YtRjVtWTJGenMxRTQyWlc3X3lndGxTblk0ZXRVQU41eVBrbEdSQ1ZBNHdBTzJMVTY?oc=5
+            - paragraph [ref=e1511]: "Before the bell: Europe slips at the start of Fed week TradingView"
+        - listitem [ref=e1512]:
+          - generic [ref=e460]: 2026-12-07 15:49
+          - generic [ref=e1513]:
+            - generic [ref=e1514]:
+              - generic [ref=e461]: 媒体
+              - generic [ref=e462]: Reuters
+              - generic [ref=e463]: 海外
+            - link "Gold falls as firm dollar shifts focus to Fed meeting - Reuters" [ref=e1515] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5
+            - paragraph [ref=e1516]: Gold falls as firm dollar shifts focus to Fed meeting Reuters
+        - listitem [ref=e1517]:
+          - generic [ref=e465]: 2026-12-07 15:47
+          - generic [ref=e1518]:
+            - generic [ref=e1519]:
+              - generic [ref=e466]: 媒体
+              - generic [ref=e467]: The Verge
+              - generic [ref=e468]: 海外
+            - link "Nvidia CEO Jensen Huang testifies before Congress - The Verge" [ref=e1520] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiogFBVV95cUxOU2llVFEzTzBjQ2VGVjBFbTFScmR1NjVfbFY1MHc3eHFEc3NMWHIySnZZVEUtb2xKc0p5UmRoYkFSbWpuVldIMHNRVFJhc2tlaHUzVDNfZ3p6MkprcDZ4MTI5V2JrTDhXSG9Ja211enlHd201SmFxemZvbHF5ZTVMNHpYTmlRVDZMQmR1dG1fWGhXWnFqU1NLcy11WENrV3haVWc?oc=5
+            - paragraph [ref=e1521]: Nvidia CEO Jensen Huang testifies before Congress The Verge
+        - listitem [ref=e1522]:
+          - generic [ref=e470]: 2026-12-07 15:46
+          - generic [ref=e1523]:
+            - generic [ref=e1524]:
+              - generic [ref=e471]: 置顶
+              - generic [ref=e472]: 媒体
+              - generic [ref=e473]: marketscreener.com
+              - generic [ref=e474]: 海外
+            - link "Brussels Opens Investigation Into Anthropic and OpenAI - marketscreener.com" [ref=e1525] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSFpZSU5GS3YxQ3RTUVI3alVzZ2NIQ29rUV83YkZXcXlCY2tVc1lmSVNJSHFVME43clN6NmVWMnpHYXpGZUVBQlpxOWRQaHA2SUVZXzBZcm1RZF9SZmoyWTcwd0lSUHctXy1VUlhWT3RSVTRINjJVc2xBNEJ3QXZKcU1jWkNOd2RMOEJ4cTNBWGNQZkFkV05Qd0cwdWx5b1dWUUVSQWxkc3Y0VVU?oc=5
+            - paragraph [ref=e1526]: Brussels Opens Investigation Into Anthropic and OpenAI marketscreener.com
+        - listitem [ref=e1527]:
+          - generic [ref=e476]: 2026-12-07 15:44
+          - generic [ref=e1528]:
+            - generic [ref=e1529]:
+              - generic [ref=e477]: 媒体
+              - generic [ref=e478]: 大河财立方
+              - generic [ref=e479]: 国内
+            - link "红板科技：800G及1.6T高速光模块PCB已批量供货 赣州高阶HDI项目预计2027年初逐步投产 - 大河财立方" [ref=e1530] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiU0FVX3lxTE9hb2xrOENBS0NvQkxCNmtNQnFfQWFNbUFHMHF0bDRfZVEzZTNuNTJ5TTE0dklEczlIN3BHYm9ob2pDQU45NHRZZHA1VEdTcXNIQUxZ?oc=5
+            - paragraph [ref=e1531]: 红板科技：800G及1.6T高速光模块PCB已批量供货 赣州高阶HDI项目预计2027年初逐步投产 大河财立方
+        - listitem [ref=e1532]:
+          - generic [ref=e481]: 2026-12-07 15:35
+          - generic [ref=e1533]:
+            - generic [ref=e1534]:
+              - generic [ref=e482]: 媒体
+              - generic [ref=e483]: FXEmpire
+              - generic [ref=e484]: 海外
+            - 'link "The Week Ahead: Fed Decision, CPI and Broadcom Test Stock Market Rebound - FXEmpire" [ref=e1535] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMivgFBVV95cUxNM3VVR0ZidF9BaWZ5VzJJZWRmaUxHOUVreHE0cE9IWndhRE11MVRqeXA4LXZGUzRQY3dUWlVSODFUQVZhNHNVVnFKMDJ1cWVBRmRBT3NMdGxZa29Bbmh2M1g5TVBSMWlOUnJpWE85S0d4SjE1OWNMZ1NLQ0p6RVBOVHh3VDJad3huNDA0UV90ay1HcEtuM0gtdkpuSDk1ZzB5WG1IZVhQeFdHSko2RXJlbEd4RVV3Y1E2WUsxLTJ3?oc=5
+            - paragraph [ref=e1536]: "The Week Ahead: Fed Decision, CPI and Broadcom Test Stock Market Rebound FXEmpire"
+        - listitem [ref=e1537]:
+          - generic [ref=e486]: 2026-12-07 15:32
+          - generic [ref=e1538]:
+            - generic [ref=e1539]:
+              - generic [ref=e487]: 媒体
+              - generic [ref=e488]: FXStreet
+              - generic [ref=e489]: 海外
+            - 'link "Forex Today: US Dollar holds steady to start critical Fed week - FXStreet" [ref=e1540] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMipwFBVV95cUxNMzZ2NkJPQ0plTkg5M0hFWVUtRUllUFNxN2l2bWtVR2ZWM0swdWstX2JKTzZQWVpxa0tETE53QlhHSFNfNTZCaGkteEJzekozTjlDSEhFZ2V2Q2s0RUFVR19nRXJXdllPd0tDRmpwY0xTbk9FNWVRc2JnQ3Uxc2JJYmkwdXlLY3V1dXNya3hKVjJNbVJPSlZLeHNFRzVxamsxMGtvSkVoRQ?oc=5
+            - paragraph [ref=e1541]: "Forex Today: US Dollar holds steady to start critical Fed week FXStreet"
+        - listitem [ref=e1542]:
+          - generic [ref=e491]: 2026-12-07 15:31
+          - generic [ref=e1543]:
+            - generic [ref=e1544]:
+              - generic [ref=e492]: 置顶
+              - generic [ref=e493]: 媒体
+              - generic [ref=e494]: Dataconomy
+              - generic [ref=e495]: 海外
+            - link "EU Prepares OpenAI And Anthropic Probes Over AI Agent Breaches - Dataconomy" [ref=e1545] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMikgFBVV95cUxPbTRiQS10Y0ljQnhZUE5uT1Jkd2VOaWozT2lkMnBkdUhmR1NqeXFncDREWGpPRlAyalR3ZzVNaGdwLW5GaU5nZ1pOcE5ITm80TFZLS1FsX2ljcklyMGlHNENkaEZFdnpodHpfWjJ4LW11bkxSTTF3czZVRVppQkE3ZWZsVVZIeF9TUzJEWXdhUENtdw?oc=5
+            - paragraph [ref=e1546]: EU Prepares OpenAI And Anthropic Probes Over AI Agent Breaches Dataconomy
+        - listitem [ref=e1547]:
+          - generic [ref=e497]: 2026-12-07 15:28
+          - generic [ref=e1548]:
+            - generic [ref=e1549]:
+              - generic [ref=e498]: 置顶
+              - generic [ref=e499]: 媒体
+              - generic [ref=e500]: 澎湃新闻
+              - generic [ref=e501]: 国内
+            - link "英伟达称正重新评估部分专业级产品对台出货情况 外交部回应" [ref=e1550] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948875367.html
+            - paragraph [ref=e1551]: 【外交部：对美方的出口管制措施 中方立场是一贯的】12月7日，外交部发言人毛宁主持例行记者会。有记者就英伟达正重新评估其产品出口一事提问。毛宁表示，对美方的出口管制措施，中方的立场是一贯的。
+        - listitem [ref=e1552]:
+          - generic [ref=e503]: 2026-12-07 15:28
+          - generic [ref=e1553]:
+            - generic [ref=e1554]:
+              - generic [ref=e504]: 媒体
+              - generic [ref=e505]: The Korea Times
+              - generic [ref=e506]: 海外
+            - link "Korean won strengthens against US dollar ahead of Fed meeting - The Korea Times" [ref=e1555] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkJMYjhNWVJ1TUEybmRxSk10MjFtX05CcVhuRTlZd096Q0Z5enB5eWZFVEV4V0l2QUMyTUxKbFp3bm9oZzkwa0xCb2Z2aXRkZE9MQ3lGYVlCTGN3b2Y5YXYzcHo4My1NNUVpTTRiZHprblFQalREbFpTai1ZRHM1MXJPTThXX1ZIbDVvNkNJWS1QRXJXMFFwMGlLSl9IUU5NQ0xTTlM3ajBQVzVsaEgyY9IBsAFBVV95cUxPdkJMYjhNWVJ1TUEybmRxSk10MjFtX05CcVhuRTlZd096Q0Z5enB5eWZFVEV4V0l2QUMyTUxKbFp3bm9oZzkwa0xCb2Z2aXRkZE9MQ3lGYVlCTGN3b2Y5YXYzcHo4My1NNUVpTTRiZHprblFQalREbFpTai1ZRHM1MXJPTThXX1ZIbDVvNkNJWS1QRXJXMFFwMGlLSl9IUU5NQ0xTTlM3ajBQVzVsaEgyYw?oc=5
+            - paragraph [ref=e1556]: Korean won strengthens against US dollar ahead of Fed meeting The Korea Times
+        - listitem [ref=e1557]:
+          - generic [ref=e508]: 2026-12-07 15:25
+          - generic [ref=e1558]:
+            - generic [ref=e1559]:
+              - generic [ref=e509]: 置顶
+              - generic [ref=e510]: 媒体
+              - generic [ref=e511]: Dataconomy
+              - generic [ref=e512]: 海外
+            - link "NHN Cloud Confirms Nvidia GPU Driver Breach At AI Data Center - Dataconomy" [ref=e1560] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMikwFBVV95cUxQNnFFN2dpd3pzbmNJVFBiVGZmRE51MVQxeElHbVZmLXFsT3pnclFfZ3JETjRIVlFza1JvazNTVXMwNV9iVlR5cm9aMlRnRWxKSUVNWGU4RWhVNFBmTlBwNUdzSnVJck1tcmh5d0JJNVVfMC1XMjlqV3QzM09oZFZENm9rdTdHaUNwSHZKZ1RqbXdlejg?oc=5
+            - paragraph [ref=e1561]: NHN Cloud Confirms Nvidia GPU Driver Breach At AI Data Center Dataconomy
+        - listitem [ref=e1562]:
+          - generic [ref=e514]: 2026-12-07 15:24
+          - generic [ref=e1563]:
+            - generic [ref=e1564]:
+              - generic [ref=e515]: 置顶
+              - generic [ref=e516]: 媒体
+              - generic [ref=e517]: marketscreener.com
+              - generic [ref=e518]: 海外
+            - link "Anthropic's and OpenAI's AIs poorly protected against hacking - marketscreener.com" [ref=e1565] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMi2wFBVV95cUxOV0l1NDg0Vm5RQUFKZXo0NGs2STV1cnhYT1Z1Z3pQdkdvS29vRkdkbHRwVF9KX3U5WkFJUkpoaE9ncE9iS2VKNW1SdTNsTTN5YXNSa3RxY25kRFVkTHR2bGgwWGhkb2xQVnp4OS16blc1eXNxRGtYS1pCZS1uWHJxUHJiUml3Sjgyd0pWcGxjRjVJMS1ETlZmSWFuNTBKQXFRMTVtZjFwS1RMS1BXN3R5aEVJVlBWQzJpN3pvRUs1WmV6ZW5zSTVpT2JHd1FMS3FIdmZuVHVKRC0xQm8?oc=5
+            - paragraph [ref=e1566]: Anthropic's and OpenAI's AIs poorly protected against hacking marketscreener.com
+        - listitem [ref=e1567]:
+          - generic [ref=e520]: 2026-12-07 15:13
+          - generic [ref=e1568]:
+            - generic [ref=e1569]:
+              - generic [ref=e521]: 媒体
+              - generic [ref=e522]: Chosunbiz
+              - generic [ref=e523]: 海外
+            - link "Fed expected to raise rates despite Trump pressure for cuts - Chosunbiz" [ref=e1570] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZmRWWEtyOGgwUmk3ZnRQZDJWeE9MeHpidUhhbmFreVVzVmRqU3ZSZlNXbXJNeUJRVmg1R2Rwczh2X1RxdEZUTGdfVGFQNWpYSG93REVTMmJwMkZWWmtXSllFQ294OW9KR1FGT19yQTNoaktkWDh2ek1ETEg0MUc0bWo3NnlmczM10gGcAUFVX3lxTFBGaG1TaWpKT2FoNmh3MDlqTlZ3N0V1LXVKZWFBMTRqRnNGaUhWd0NJYkhWZlhPck9BNXROODhmVFAxazVuYXFpTFJucWZ5RlJJZURQMXhrcjVJeFUyUGNiY1RMdXdzd1hHQks3UFJGVzBrVWNzTnQ4cERuMjdSUmpFVlA0RXJ2V1dad25JUndpTE12RFU5enF5dGJXeQ?oc=5
+            - paragraph [ref=e1571]: Fed expected to raise rates despite Trump pressure for cuts Chosunbiz
+        - listitem [ref=e1572]:
+          - generic [ref=e525]: 2026-12-07 15:11
+          - generic [ref=e1573]:
+            - generic [ref=e1574]:
+              - generic [ref=e526]: 媒体
+              - generic [ref=e527]: TradingPedia
+              - generic [ref=e528]: 海外
+            - link "Cable Stalls Below 1.3000 Before Fed and Mideast Risks - TradingPedia" [ref=e1575] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimwFBVV95cUxNZHVGa2dxTHN2LVJUbUFPZEJVVlhUalRzSXlhSzhMaHJmUi1zR0Z1MjlYcUNlODRXZXUycUY2VG9IWVNlcHFyRmFYLTRCbDhWSXpFbmdiVERXM3pvSml6Y0dQRloxMnc3Xzh4Wm5uNFdkUXlwUzgwX0JNR3dDTVJxbnJjd041VDQtS0lPZVE2b0FlbC02c21oMVdYSQ?oc=5
+            - paragraph [ref=e1576]: Cable Stalls Below 1.3000 Before Fed and Mideast Risks TradingPedia
+        - listitem [ref=e1577]:
+          - generic [ref=e530]: 2026-12-07 15:11
+          - generic [ref=e1578]:
+            - generic [ref=e1579]:
+              - generic [ref=e531]: 媒体
+              - generic [ref=e532]: FXStreet
+              - generic [ref=e533]: 海外
+            - link "Swiss Franc weakens against US Dollar, focus is on Fed-SNB policy - FXStreet" [ref=e1580] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaVRGcmUyWk5wc1FxVTJ4djU4WDhfWldWMHFycjZMcE9LMkFFajM3M1RQcWY5TURFN0o4LThsS0k3NWlrd1FmSEhyUVVZWlRXMFlCTzRjMWR5djVQVi1YVWxkWGQ2clVNaE5ORFhyLVRPTHlXVGpYNkI0X1FyYjh0cmdJaUxNTTZtSnBUSVdfLTJmNkxkNzV4eVUzbm9INEZZQkF0YnYzVVJxQ1k?oc=5
+            - paragraph [ref=e1581]: Swiss Franc weakens against US Dollar, focus is on Fed-SNB policy FXStreet
+        - listitem [ref=e1582]:
+          - generic [ref=e535]: 2026-12-07 15:10
+          - generic [ref=e1583]:
+            - generic [ref=e1584]:
+              - generic [ref=e536]: 置顶
+              - generic [ref=e537]: 媒体
+              - generic [ref=e538]: 东方财富研究中心
+              - generic [ref=e539]: 国内
+            - link "【风口研报】重磅会议部署稳地产! 百强房企销售降幅收窄 行业止跌回稳进程有望加快" [ref=e1585] [cursor=pointer]:
+              - /url: https://stock.eastmoney.com/news/1405,202612073948867890.html
+            - paragraph [ref=e1586]: 中共中央政治局12月7日召开会议。会议指出，要推动房地产发展新模式基础制度平稳落地，努力稳住房地产市场。行业基本面上也呈积极变化。据中指研究院数据，今年前11个月，百强房企销售总额27730.7亿元，同比降幅较1-10月收窄0.4个百分点。机构表示，房地产市场止跌回稳进程有望加快
+        - listitem [ref=e1587]:
+          - generic [ref=e541]: 2026-12-07 15:07
+          - generic [ref=e1588]:
+            - generic [ref=e1589]:
+              - generic [ref=e542]: 媒体
+              - generic [ref=e543]: WSJ
+              - generic [ref=e544]: 海外
+            - link "U.S. Treasury Yields Edge Up, Fed’s Wednesday Policy Decision Awaited - WSJ" [ref=e1590] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5
+            - paragraph [ref=e1591]: U.S. Treasury Yields Edge Up, Fed’s Wednesday Policy Decision Awaited WSJ
+        - listitem [ref=e1592]:
+          - generic [ref=e546]: 2026-12-07 15:06
+          - generic [ref=e1593]:
+            - generic [ref=e1594]:
+              - generic [ref=e547]: 媒体
+              - generic [ref=e548]: FOREX.com
+              - generic [ref=e549]: 海外
+            - link "Dow Jones evening star flags downside risk ahead of Fed - FOREX.com" [ref=e1595] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMioAFBVV95cUxOR0l0d2tCRnl0OGxNbndNaEN6UGpXOEIwLXlRX3dxTFhSWDhJRkNBYndCLWFNSGxSYlZGU3ZGXzQwaXM1dzMxU1llbGQ4V3pQbzR5ZkZxbGtobWRJbnN6RVZDcmF0REZRNVppOTdGUDVVbFlYQlBhNkpzbl8xTFFwWnJfWUVEbGUzYm1jOTZNYlA0WWdpTGNtVjNhXzNlbk55?oc=5
+            - paragraph [ref=e1596]: Dow Jones evening star flags downside risk ahead of Fed FOREX.com
+        - listitem [ref=e1597]:
+          - generic [ref=e551]: 2026-12-07 15:06
+          - generic [ref=e1598]:
+            - generic [ref=e1599]:
+              - generic [ref=e552]: 媒体
+              - generic [ref=e553]: BigGo Finance
+              - generic [ref=e554]: 海外
+            - link "84% of Economists Expect Fed to Raise Rates 25bp in December; 42% Call for a Big Step - BigGo Finance" [ref=e1600] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMidkFVX3lxTE1GdWxPc1ZtSUlQY0FOS0Q2Yks1ZVRpOUlVaWFyLXBBU20zXzQ3X1Y5QkF5bDloTVlBaURnU1AtWFN1Qy1hZklKYWQ5RFV2UnFya3hoRXctRHpRelBOcWZCNEJxOTBuUkpDRXM0c0JLVXlTdTgtX2c?oc=5
+            - paragraph [ref=e1601]: 84% of Economists Expect Fed to Raise Rates 25bp in December; 42% Call for a Big Step BigGo Finance
+        - listitem [ref=e1602]:
+          - generic [ref=e556]: 2026-12-07 15:05
+          - generic [ref=e1603]:
+            - generic [ref=e1604]:
+              - generic [ref=e557]: 置顶
+              - generic [ref=e558]: 媒体
+              - generic [ref=e559]: FXEmpire
+              - generic [ref=e560]: 海外
+            - link "Central Bank Week – Fed Hike Looms as Bitcoin Sinks Below US$50K - FXEmpire" [ref=e1605] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMisgFBVV95cUxNWGhYb2JLRDVacU9QdUhlNjRjaU5mcm9NQTM1MEpScVRDOERjaml3ckgxeEo4Vm1PTFl6bWtIS2xmYi1La2dha3lHalVFMXN6eWQzMFBCVklMQk53bnZHbzVuWXg5Z18xcnlfeTdqbVRWcjZNRzlrUDVPeWpOWUZtMzJOcFZpMW9PZU92WmM1YVctMlJGVldSRTJONnhrRXhveENSLWxlR1J6bjlPdFRXSEp3?oc=5
+            - paragraph [ref=e1606]: Central Bank Week – Fed Hike Looms as Bitcoin Sinks Below US$50K FXEmpire
+        - listitem [ref=e1607]:
+          - generic [ref=e562]: 2026-12-07 15:05
+          - generic [ref=e1608]:
+            - generic [ref=e1609]:
+              - generic [ref=e563]: 媒体
+              - generic [ref=e564]: LinkedIn
+              - generic [ref=e565]: 海外
+            - link "Next week's Fed meeting, inflation data could be the year's last major catalysts. Here's what's ahead - CNBC TV18 - LinkedIn" [ref=e1610] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiugFBVV95cUxQdWkyNWg4Rk9uX3puVlBnYWRZdzh1OXVTMTUyM0ctMTlhcWdycXJCSVA1bkRPQTVHaWZjRDQwRjNFT042c3ZCRW9Vcm5aR0lrUkI0YTc1dXE0RVlKZU91cUdJVl9YaUR5d1VrUFVhRFF0cWlWRzM3a0FtejJ3WjRxTVl4enc3R09oUWhPUms5LWduemV6azNIX3Q2LVpBLWd6WXA2aDhNaEtLVzVPbUZlTDlNRkVSSGhSYmc?oc=5
+            - paragraph [ref=e1611]: Next week's Fed meeting, inflation data could be the year's last major catalysts. Here's what's ahead - CNBC TV18 LinkedIn
+        - listitem [ref=e1612]:
+          - generic [ref=e567]: 2026-12-07 15:05
+          - generic [ref=e1613]:
+            - generic [ref=e1614]:
+              - generic [ref=e568]: 置顶
+              - generic [ref=e569]: 媒体
+              - generic [ref=e570]: Yahoo Finance · NVDA/TSM
+              - generic [ref=e571]: 海外
+            - link "NVDA Slips After South Korean Cloud Hack Linked To GPU Flaw — CEO Jensen Huang Faces Another Congressional Hearing" [ref=e1615] [cursor=pointer]:
+              - /url: https://stocktwits.com/news-articles/markets/equity/nvda-slips-after-south-korean-cloud-hack-linked-to-gpu-flaw-ceo-jensen-huang-faces-another-congressional-hearing/cN5WJWgR9to?.tsrc=rss
+            - paragraph [ref=e1616]: South Korea’s national cloud operator, NHN Cloud said that it faced an intrusion through a “vulnerability in certain NVIDIA GPU drivers.”
+        - listitem [ref=e1617]:
+          - generic [ref=e573]: 2026-12-07 15:05
+          - generic [ref=e1618]:
+            - generic [ref=e1619]:
+              - generic [ref=e574]: 媒体
+              - generic [ref=e575]: BigGo Finance
+              - generic [ref=e576]: 海外
+            - link "Silver Slips as Dollar Firms; Traders Brace for Fed Decision and CPI - BigGo Finance" [ref=e1620] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMidkFVX3lxTE10V0tubDkzdmU0cHp2dWIwaDlOY3F1andfWkpzRl80dWhMaE1UN0NwTjl1ajJUTFJqbVhsV1RWV2ZXUnh1dnFuSjUzNDZjYjFZZl91ZTJ4WGd6NDV4NVN0TjRNZFp5UURrU2hCMm9kUEZWSnN3LUE?oc=5
+            - paragraph [ref=e1621]: Silver Slips as Dollar Firms; Traders Brace for Fed Decision and CPI BigGo Finance
+        - listitem [ref=e1622]:
+          - generic [ref=e578]: 2026-12-07 15:03
+          - generic [ref=e1623]:
+            - generic [ref=e1624]:
+              - generic [ref=e579]: 置顶
+              - generic [ref=e580]: 媒体
+              - generic [ref=e581]: Investing.com
+              - generic [ref=e582]: 海外
+            - link "FOMC Meeting, November CPI, Earnings and Nvidia in Focus This Week - Investing.com" [ref=e1625] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMirgFBVV95cUxNcjNCY2ZsaTFHcTY0OWlmcElVbXF4dmM1d09udjZxS19pWEczSXdYUFdxUUxiNjZveU8zREZIcjI5LXd1TGZWM3o0Z2RVN0N6QW83ZnU5bWhpbk5SaXNBV0V5VjNxU3JISzhFNUQ0N1VsWm03WXFUbEpGbGdZTjYtc3hWemVDeE1BNGdwa0VlVTJCSE9pTjI5THIzNDkwQXBBQ21NMlUwRi1MTk1fMlE?oc=5
+            - paragraph [ref=e1626]: FOMC Meeting, November CPI, Earnings and Nvidia in Focus This Week Investing.com
+        - listitem [ref=e1627]:
+          - generic [ref=e584]: 2026-12-07 15:02
+          - generic [ref=e1628]:
+            - generic [ref=e1629]:
+              - generic [ref=e585]: 媒体
+              - generic [ref=e586]: PrimeXBT
+              - generic [ref=e587]: 海外
+            - link "Bitcoin Faces Fed Rate Decision and CPI Data After Brutal Week for Crypto - PrimeXBT" [ref=e1630] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiogFBVV95cUxOVjUzTjJCMEtCNVZNZXUzQjU4MkF5WXJ4eGE1NzNYOXFBVE43X09GRkpfMlhPVXptcTJHS3g2alZZMk9MdHpONTdJM2R3d0hoOF9PN0VEV0wyc25leE1oblVtTWRqRWdwTFBfUklFeThYMHRZMDVFLWtGM1RCMm1LZkZ1NVQ5YTYtajlrM1BhVklPeXl1X1plaHhXS2dxWG5vWVE?oc=5
+            - paragraph [ref=e1631]: Bitcoin Faces Fed Rate Decision and CPI Data After Brutal Week for Crypto PrimeXBT
+        - listitem [ref=e1632]:
+          - generic [ref=e589]: 2026-12-07 14:56
+          - generic [ref=e1633]:
+            - generic [ref=e1634]:
+              - generic [ref=e590]: 置顶
+              - generic [ref=e591]: 媒体
+              - generic [ref=e592]: Money Morning
+              - generic [ref=e593]: 海外
+            - link "Broadcom's Fed-Day Earnings Test After Friday's AI Drop - Money Morning" [ref=e1635] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMie0FVX3lxTE5MMUk2LTZMWjN3UDFCbG5NNTh2UGFUMHB6dFh2UDFNeXQ4aTFxc25ndTVoODdhemgtVENuZFZtQThBc0FaOFJ2cGdPNnFtYnZkTTlOeFhRT3NOV1RTa1BjYUIxSTc0d0lId1c5Q2dkYndaZndWS2Q3emVPdw?oc=5
+            - paragraph [ref=e1636]: Broadcom's Fed-Day Earnings Test After Friday's AI Drop Money Morning
+        - listitem [ref=e1637]:
+          - generic [ref=e595]: 2026-12-07 14:55
+          - generic [ref=e1638]:
+            - generic [ref=e1639]:
+              - generic [ref=e596]: 媒体
+              - generic [ref=e597]: BigGo Finance
+              - generic [ref=e598]: 海外
+            - link "Goldman Sachs Expects Fed to Hike 25 Basis Points This Week; 2027 Dot Plot May Show Only One More Increase - BigGo Finance" [ref=e1640] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMidkFVX3lxTE9aajJnd3VWM2NBUjNOVUdHRVBKaDVDZUxlLU94WjdqUkhCc2VsLTN6SnA2YVllUmI2ODhYRFJoUTBWZHNGOUo5QTMwYy1FdFVmLUhvU2lXVFBlRXpZa0tZY0hISE53ZnFJN29ueVR5clZBN01oV3c?oc=5
+            - paragraph [ref=e1641]: Goldman Sachs Expects Fed to Hike 25 Basis Points This Week; 2027 Dot Plot May Show Only One More Increase BigGo Finance
+        - listitem [ref=e1642]:
+          - generic [ref=e600]: 2026-12-07 14:53
+          - generic [ref=e1643]:
+            - generic [ref=e1644]:
+              - generic [ref=e601]: 媒体
+              - generic [ref=e602]: The Defiant
+              - generic [ref=e603]: 海外
+            - link "Taiwan Stocks Fall 5% Early After Nvidia Discloses Shipment Review - The Defiant" [ref=e1645] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMipwFBVV95cUxPVFU4UUNyci1fSm9peFFEakNUMWNkRlZ0ZHpra0R6MzBpeEU2Yng1end6ek8yQVlhNmwxR3VhV1ctaHd6Z3N6NUdCRkJiOVJ3NDBJY0hCWVEzVGlGM3o3QjltSWxyaGpVSlItMEdDc2hjNUVIM3pmRE1la2tReFZ6UTlzTkRJM0RPWVo5YXpuUzJUZ1V5dXM1SUQ4NnZmOTJwTDBfLWFWdw?oc=5
+            - paragraph [ref=e1646]: Taiwan Stocks Fall 5% Early After Nvidia Discloses Shipment Review The Defiant
+        - listitem [ref=e1647]:
+          - generic [ref=e605]: 2026-12-07 14:50
+          - generic [ref=e1648]:
+            - generic [ref=e1649]:
+              - generic [ref=e606]: 媒体
+              - generic [ref=e607]: FinanceFeeds
+              - generic [ref=e608]: 海外
+            - 'link "Sandisk Stock $102.46: After a 20% Week, Fed and CPI Next - FinanceFeeds" [ref=e1650] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxPLXQ3RUFMdERzRFYxazVwaXRCV0k5TmJ0OEZiRkU3czYzb3oyS0JVLVFBUWlraHItaWVKNmpEQTI4SWpUZVlmRHNPNmlxbTBRSzZjM3JuU1pJMWpmdVZmMmtOSnZSSnNXcUFDRXlCa09ROVRVUXF3TWhsQUhuS0pVVEVXSkJYX0xVMkFFdXhScjFFd2lXSmFhT1RRTkplWjBTWkVWVU93Q19EaFE?oc=5
+            - paragraph [ref=e1651]: "Sandisk Stock $102.46: After a 20% Week, Fed and CPI Next FinanceFeeds"
+        - listitem [ref=e1652]:
+          - generic [ref=e610]: 2026-12-07 14:50
+          - generic [ref=e1653]:
+            - generic [ref=e1654]:
+              - generic [ref=e611]: 媒体
+              - generic [ref=e612]: Saxo
+              - generic [ref=e613]: 海外
+            - 'link "Fed FX playbook: A rate hike is priced in, but is the dollar rally running out of steam? - Saxo" [ref=e1655] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMigAFBVV95cUxNbjVURDJud1d6X1U2R3VSSjZpNjJWak91RU5VcWRYRjZZZHVPSWtFM3NWeFA1cTRBd1RyeVluRHNmamt4OTVhRzlfQ3RaNXVyYUdmU04tU1RabFZVVVFyREJFRUVIWHZ0dFU3enZ3TG1LR0lLenktaUo2bVdpVk5ETw?oc=5
+            - paragraph [ref=e1656]: "Fed FX playbook: A rate hike is priced in, but is the dollar rally running out of steam? Saxo"
+        - listitem [ref=e1657]:
+          - generic [ref=e615]: 2026-12-07 14:49
+          - generic [ref=e1658]:
+            - generic [ref=e1659]:
+              - generic [ref=e616]: 置顶
+              - generic [ref=e617]: 媒体
+              - generic [ref=e618]: The New Indian Express
+              - generic [ref=e619]: 海外
+            - link "Taiwan reviews chip export controls after Nvidia scandal - The New Indian Express" [ref=e1660] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRWJ2RUZpWTUtUTl2ZUE0T2cybFVTdXJSV284eG82R09zWHNkYWxqdG9Vak10NGtSbHd5RUJFemNYQzA4WUp3b1RpXzhuRVZsVlByWHR3QW15NE1td3MyeVdSTm1QcU02ejdicWtWTkh3ZWRqaWdfUDJRakh4bV9NMDdSQTZtaGwycmhXUDItMzJyNFUtRFF4MkxIT2hjTkJBM2RJS0pnSU1HZEHSAbgBQVVfeXFMUHNRLWZWSTZiUmZwWFJxSXVWU0hQbnpfRk1ETk1UVUlzR1ZnSUdMdGZialN1SDVQZFNob2RxQWhTSVh1V19rbG1GcnZyakt4NEFZa3RsRF9FSFVObDk5YkcwM0NOb2dDSmpLU255eV9KWU1uRWVMQXpraUUybWdwYm9DZG9lT2gyTlVXU2NEZXZabVZzSFVRVzI3Y3AyalItRFZPU3EtV1hMOTJfcnRXSXM2RzBNTjJIVw?oc=5
+            - paragraph [ref=e1661]: Taiwan reviews chip export controls after Nvidia scandal The New Indian Express
+        - listitem [ref=e1662]:
+          - generic [ref=e621]: 2026-12-07 14:49
+          - generic [ref=e1663]:
+            - generic [ref=e1664]:
+              - generic [ref=e622]: 媒体
+              - generic [ref=e623]: TradingView
+              - generic [ref=e624]: 海外
+            - 'link "Gold Prices Retreat After 3 Days Of Gains On Fed Rate Hike Fears: Peter Schiff Says ‘Buy’ Before Prices Climb Higher - TradingView" [ref=e1665] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMihAJBVV95cUxOSmdtU3VNbTNKNkJ3c0JYRUQ1WmhIUXhPQTJzZ2Fra2FUR0otQU14TmRsN3l3ckoybXFDcnQ2aENhWF8tZkZaejAtZEExaWdCeUJWTlVSLWZITFg2NzhmeWVlSDZiOVBsdWRWU0lKMDJJZjZCY3BIbENEYXdrSzdGUk05eDJjYndkaC1IdTVmZmVkY24tWWRTVGVmdmlaLW9KRDlQbUdoMWpJVmZndzZnNGNFT2N5aVlHamNnRFg3QVdpekRjLTY0cFB6ZkR1UXhscDdtYVZzNTJVOTFrZ19pYVFxZnN3LUVUdENkcGZjemF5RWxvUk84bFZRb1hYcDllR0kwaw?oc=5
+            - paragraph [ref=e1666]: "Gold Prices Retreat After 3 Days Of Gains On Fed Rate Hike Fears: Peter Schiff Says ‘Buy’ Before Prices Climb Higher TradingView"
+        - listitem [ref=e1667]:
+          - generic [ref=e626]: 2026-12-07 14:48
+          - generic [ref=e1668]:
+            - generic [ref=e1669]:
+              - generic [ref=e627]: 媒体
+              - generic [ref=e628]: Phemex
+              - generic [ref=e629]: 海外
+            - link "When Is the Next CPI Report? The Day After the Fed Decides - Phemex" [ref=e1670] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiZEFVX3lxTE9iV1FLYWc4Y1czZ1BHUDZJeDlLOFhZd0NCQUs5ZWhkaDBnVjIzeUZXUjEyQXlWeFo5MXQySlN3NnhqcEp5LTZ0TXpRRVJVc19PM3dHR19tNjBRb3hVVnhRdUhwRWI?oc=5
+            - paragraph [ref=e1671]: When Is the Next CPI Report? The Day After the Fed Decides Phemex
+        - listitem [ref=e1672]:
+          - generic [ref=e631]: 2026-12-07 14:46
+          - generic [ref=e1673]:
+            - generic [ref=e1674]:
+              - generic [ref=e632]: 媒体
+              - generic [ref=e633]: شفق نيوز
+              - generic [ref=e634]: 海外
+            - link "Shafaq News..Gold dips on dollar strength before Fed meeting - شفق نيوز" [ref=e1675] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVkN5V0VWb1gwRGxhdTdMeC1wSEEwSl9SRWFJZXBEelZUa1gtdXFmeHdlc3ZLR1RTbEZJN080RklCVjFxa2VlSnV2RFk1VzQyc3IyUlZCN1prRFg5UmtKTVJBT1NKbzZKYU5lQmROVzNFckQ2bG53RGVXa05vUU1UZXRKQ0N6YjhG?oc=5
+            - paragraph [ref=e1676]: Shafaq News..Gold dips on dollar strength before Fed meeting شفق نيوز
+        - listitem [ref=e1677]:
+          - generic [ref=e636]: 2026-12-07 14:44
+          - generic [ref=e1678]:
+            - generic [ref=e1679]:
+              - generic [ref=e637]: 媒体
+              - generic [ref=e638]: Anadolu Ajansı
+              - generic [ref=e639]: 海外
+            - link "Spot gold trades around $3,750 ahead of Fed policy decision - Anadolu Ajansı" [ref=e1680] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimwFBVV95cUxQdWp6RzdJeUp1VTFwcTV2SW0yYXA0NXhWc3hORk5zWjZEVmhVdTkzS2hpbGJEOVNlUjNsNzlOZWZwdEtSSjQ5YVEyeUItcmdweGE4UG14eW44dFVPcWZEREw2WklkTWVOZ1EtVUFrQk82dVBRZGYtazgyUVRHaExTd3dPZXJZalZaNk9XWUZzNEhsSVdpdzJza3Rfaw?oc=5
+            - paragraph [ref=e1681]: Spot gold trades around $3,750 ahead of Fed policy decision Anadolu Ajansı
+        - listitem [ref=e1682]:
+          - generic [ref=e641]: 2026-12-07 14:41
+          - generic [ref=e1683]:
+            - generic [ref=e1684]:
+              - generic [ref=e642]: 媒体
+              - generic [ref=e643]: Investing.com
+              - generic [ref=e644]: 海外
+            - link "Asia stocks subdued amid AI, Fed rate concerns; Taiwan underperforms - Investing.com" [ref=e1685] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMitAFBVV95cUxPVUlPNGxzUElGZ01yM0RmNzhwajk5Ri0tS0FFbE9KeVdTS3RqNzZVU0E2djZlQWlrd054M24zaTFOalFMWG9FNDRZY1c4MVpqM3l6X1BhVmxkSlZIMHc4TGhpRUtEdmNpbkwzbEpMMGdfQ0ktazJPeHRUV180d2JEcl9pV092OHQyS2dtcERiRkJYSXN0Q3IxSmVoRGRhU1NuUXAzTXBYNWNVVU9IbmtaTGhhNUY?oc=5
+            - paragraph [ref=e1686]: Asia stocks subdued amid AI, Fed rate concerns; Taiwan underperforms Investing.com
+        - listitem [ref=e1687]:
+          - generic [ref=e646]: 2026-12-07 14:41
+          - generic [ref=e1688]:
+            - generic [ref=e1689]:
+              - generic [ref=e647]: 置顶
+              - generic [ref=e648]: 媒体
+              - generic [ref=e649]: Legal Desire
+              - generic [ref=e650]: 海外
+            - 'link "Raw Story v. OpenAI: Second Circuit Revives DMCA Lawsuit Over ChatGPT Training - Legal Desire" [ref=e1690] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiakFVX3lxTE9CR0JPQTRrUTh0dDRxWUY4QmJWbWtCTmthSTRTV1pWM1NjX3N6SkptaWlSaDREMkRfaVc0NjNMQm10d3hYZm9HaDFGZXhwamNMNGdMSXlHRzVUeTZRMk1pQ2F3T3F3SjF3ZFE?oc=5
+            - paragraph [ref=e1691]: "Raw Story v. OpenAI: Second Circuit Revives DMCA Lawsuit Over ChatGPT Training Legal Desire"
+        - listitem [ref=e1692]:
+          - generic [ref=e652]: 2026-12-07 14:36
+          - generic [ref=e1693]:
+            - generic [ref=e1694]:
+              - generic [ref=e653]: 媒体
+              - generic [ref=e654]: FXStreet
+              - generic [ref=e655]: 海外
+            - link "Japanese Yen weakens ahead of Fed rate decision, intervention risks in focus - FXStreet" [ref=e1695] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiugFBVV95cUxPem1YYzc5STUxbGs0c2JoR2RWMmVHMnRwdHVlUTFnUWdBR1QxODVpeXZWNXMyb2luMUlBMTVOc2ZrQWhkNjJib1RaVnBWa2Z6a2sycVJvZUlRWS1jT2lBV2dRMmxiYUpYWThheW1lbkVpSzVKTmJKRDVWNHpPNmhfN0VXZWFySlp0UkFJNWVzWWwxNnN1RE5DTzdrNldVSm9FSUFIVFZ4QkVmMXdlb3hGUFNNeHFlejk2Tnc?oc=5
+            - paragraph [ref=e1696]: Japanese Yen weakens ahead of Fed rate decision, intervention risks in focus FXStreet
+        - listitem [ref=e1697]:
+          - generic [ref=e657]: 2026-12-07 14:34
+          - generic [ref=e1698]:
+            - generic [ref=e1699]:
+              - generic [ref=e658]: 媒体
+              - generic [ref=e659]: 财联社
+              - generic [ref=e660]: 国内
+            - link "美股平稳开启“23/5交易”：英伟达遭当头棒喝 全球流动性影响待观察" [ref=e1700] [cursor=pointer]:
+              - /url: https://hk.eastmoney.com/news/11223,202612073948845929.html
+            - paragraph [ref=e1701]: 本周一，随着纳斯达克与纽约证券交易所旗下NYSEArca等五家美国证券交易所，正式上线了新的夜盘交易时段，这也标志着全球最大股票市场彻底迈入了“23/5”近乎全天候交易的新纪元。这些交易所的首个夜盘交易时段于美东时间周日晚9点(北京时间周一早上10点)打响，恰好无缝切入亚洲新一周交易日的开盘窗口。
+        - listitem [ref=e1702]:
+          - generic [ref=e662]: 2026-12-07 14:25
+          - generic [ref=e1703]:
+            - generic [ref=e1704]:
+              - generic [ref=e663]: 媒体
+              - generic [ref=e664]: Investing.com
+              - generic [ref=e665]: 海外
+            - 'link "+35%, +28%, +18%: Tech sell-off a buying chance before the Fed? 3 AI picks lead - Investing.com" [ref=e1705] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdU53S1hJNFB0V1dVbHh3QWFhVnNqZzR5T2JmZVlPcXFxRHNWd2tNMWh4VXZid0lGMkJGSkdHcExnc0ZSVFRwTXNqRDhESWhvbzljLURtNXpBNGRBZUdfa1NERk15NUFVdkNXMkdLaWR6b2RseGNCTHJhR2ZhZEZDQXBRTXpPUHVwcWMtVkg3aUp6UXVnQzdlS1otUDdUM1c1ZklyTi10YVRiY3ZybDg5UlZ5aVBmLWp0bmpzNExRVWt4S0k?oc=5
+            - paragraph [ref=e1706]: "+35%, +28%, +18%: Tech sell-off a buying chance before the Fed? 3 AI picks lead Investing.com"
+        - listitem [ref=e1707]:
+          - generic [ref=e667]: 2026-12-07 14:25
+          - generic [ref=e1708]:
+            - generic [ref=e1709]:
+              - generic [ref=e668]: 置顶
+              - generic [ref=e669]: 媒体
+              - generic [ref=e670]: Oninvest
+              - generic [ref=e671]: 海外
+            - 'link "Fed Rates, U.S. Inflation, and Broadcom''s Earnings Report: What Investors Can Expect This Week - Oninvest" [ref=e1710] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMivwFBVV95cUxPSUQxT3ExbjIyRFJDN1dUcHV4YTY0U1U0MHlJM0tEM1o4enNJTE0wdGJZRWpkWHlaVWlONmhmUmJpMjNHdVVUTEdUb29pazRfak55ektzWWdWejRZUlNTZ0JJUDBnODhtLWJOU2stRVhhZjZaVFFUUUEwM2RzbmtXT1hWMmNQeFp3aWtFUHpIaFJNU1ZCbzRmQkQyc1BvSEYwUjlEU3hDZDhyN2VHc3pBbS1WaUFZOXJ4bm1SaUlDTQ?oc=5
+            - paragraph [ref=e1711]: "Fed Rates, U.S. Inflation, and Broadcom's Earnings Report: What Investors Can Expect This Week Oninvest"
+        - listitem [ref=e1712]:
+          - generic [ref=e673]: 2026-12-07 14:23
+          - generic [ref=e1713]:
+            - generic [ref=e1714]:
+              - generic [ref=e674]: 媒体
+              - generic [ref=e675]: Crypto Briefing
+              - generic [ref=e676]: 海外
+            - link "Indian rupee gains as Fed rate hike expectations cool - Crypto Briefing" [ref=e1715] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcW8zQ21HNFdqakNPNnROOVh0dXQxZkZUVjZ0TF9aaVZVOThpQmxKYl9zSTdqcFJsV1BnbF9xaTVUdVpBdW1DbjlGMDZpSnVfT1BKQklIVkxWbXRRMkg2TXVqdmQ4QjRJVkVlazhLYkdVWDZhOXY2NE5SZXFOU3FKN2hDNE0tMzdE?oc=5
+            - paragraph [ref=e1716]: Indian rupee gains as Fed rate hike expectations cool Crypto Briefing
+        - listitem [ref=e1717]:
+          - generic [ref=e678]: 2026-12-07 14:18
+          - generic [ref=e1718]:
+            - generic [ref=e1719]:
+              - generic [ref=e679]: 媒体
+              - generic [ref=e680]: 财联社
+              - generic [ref=e681]: 国内
+            - link "美股今起23小时交易 125只QDII基金涉美股投资 受何影响？" [ref=e1720] [cursor=pointer]:
+              - /url: https://stock.eastmoney.com/news/11215,202612073948846519.html
+            - paragraph [ref=e1721]: 今后，境内投资者白天交易纳指ETF时，美股也在开市。北京时间12月7日上午10时，纳斯达克、纽约证券交易所旗下电子交易平台NYSEArca正式启动每周5天、每天23小时的交易机制。新增的隔夜交易时段对应北京时间10时至17时（冬令时），与A股、港股交易时段分别重叠约3.5小时、5小时。
+        - listitem [ref=e1722]:
+          - generic [ref=e683]: 2026-12-07 14:14
+          - generic [ref=e1723]:
+            - generic [ref=e1724]:
+              - generic [ref=e684]: 媒体
+              - generic [ref=e685]: Quartz
+              - generic [ref=e686]: 海外
+            - link "Trump demands a 'giant' interest rate cut — just as the Fed is expected to hike rates - Quartz" [ref=e1725] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMibEFVX3lxTFBwVnFwT3prcEk1TUplTTJuQzh2UFJsQV9zUnhHb1E4TUVlelJvT1NiRDdUZV90VVRRd1lSVFduTmdzajFRSmF3bjJkaTVrVlZYM1VjX3U1ZXhjWEJIZG41Vl9wU2lPSndpQVJZeQ?oc=5
+            - paragraph [ref=e1726]: Trump demands a 'giant' interest rate cut — just as the Fed is expected to hike rates Quartz
+        - listitem [ref=e1727]:
+          - generic [ref=e688]: 2026-12-07 14:14
+          - generic [ref=e1728]:
+            - generic [ref=e1729]:
+              - generic [ref=e689]: 置顶
+              - generic [ref=e690]: 媒体
+              - generic [ref=e691]: 界面新闻
+              - generic [ref=e692]: 国内
+            - link "中共中央政治局：推动房地产发展新模式基础制度平稳落地 努力稳住房地产市场" [ref=e1730] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948833040.html
+            - paragraph [ref=e1731]: 【中共中央政治局：推动房地产发展新模式基础制度平稳落地 努力稳住房地产市场】中共中央政治局12月7日召开会议，分析研究2027年经济工作。会议指出，要推动房地产发展新模式基础制度平稳落地，努力稳住房地产市场。统筹发展和安全，有序化解存量风险，有效防范增量风险。
+        - listitem [ref=e1732]:
+          - generic [ref=e694]: 2026-12-07 14:10
+          - generic [ref=e1733]:
+            - generic [ref=e1734]:
+              - generic [ref=e695]: 置顶
+              - generic [ref=e696]: 媒体
+              - generic [ref=e697]: 财联社
+              - generic [ref=e698]: 国内
+            - link "中共中央政治局：完善资本市场稳市机制 促进资本市场平稳健康发展" [ref=e1735] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948830391.html
+            - paragraph [ref=e1736]: 【中共中央政治局：完善资本市场稳市机制 促进资本市场平稳健康发展】中共中央政治局12月7日召开会议，分析研究2027年经济工作。会议指出，完善资本市场稳市机制，促进资本市场平稳健康发展。
+        - listitem [ref=e1737]:
+          - generic [ref=e700]: 2026-12-07 14:08
+          - generic [ref=e1738]:
+            - generic [ref=e1739]:
+              - generic [ref=e701]: 媒体
+              - generic [ref=e702]: Investing.com
+              - generic [ref=e703]: 海外
+            - link "Gold prices retreat as investors weigh Fed tightening outlook By Investing.com - Investing.com" [ref=e1740] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5
+            - paragraph [ref=e1741]: Gold prices retreat as investors weigh Fed tightening outlook By Investing.com Investing.com
+        - listitem [ref=e1742]:
+          - generic [ref=e705]: 2026-12-07 14:07
+          - generic [ref=e1743]:
+            - generic [ref=e1744]:
+              - generic [ref=e706]: 媒体
+              - generic [ref=e707]: 财联社
+              - generic [ref=e708]: 国内
+            - link "四大卖方拆解“美股通宵”真实影响" [ref=e1745] [cursor=pointer]:
+              - /url: https://stock.eastmoney.com/news/11215,202612073948835589.html
+            - paragraph [ref=e1746]: 美股交易日实质性拓宽至23小时。12月7日上午10时（美东时间6日晚21时），美国纳斯达克股票交易所和纽交所旗下电子交易所Arca正式转向“23/5”交易模式，即每周5天、每天23小时交易。投资者会随之将美股行情变动，映射到对A股板块和个股的观察与操作上。消息落地当日，AH股仅呈现小幅波动。
+        - listitem [ref=e1747]:
+          - generic [ref=e710]: 2026-12-07 14:06
+          - generic [ref=e1748]:
+            - generic [ref=e1749]:
+              - generic [ref=e711]: 置顶
+              - generic [ref=e712]: 媒体
+              - generic [ref=e713]: 新华社
+              - generic [ref=e714]: 国内
+            - link "中共中央政治局召开会议 分析研究2027年经济工作" [ref=e1750] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1345,202612073948829749.html
+            - paragraph [ref=e1751]: 【中共中央政治局召开会议 分析研究2027年经济工作】会议指出，明年经济工作要坚持稳中求进、以进促稳，保持宏观政策基本稳定，强化宏观政策与改革举措协同配合。完善资本市场稳市机制，促进资本市场平稳健康发展。
+        - listitem [ref=e1752]:
+          - generic [ref=e716]: 2026-12-07 14:03
+          - generic [ref=e1753]:
+            - generic [ref=e1754]:
+              - generic [ref=e717]: 置顶
+              - generic [ref=e718]: 媒体
+              - generic [ref=e719]: ForkLog
+              - generic [ref=e720]: 海外
+            - link "Google, OpenAI, and Anthropic Halt Cryptography Research at NSA’s Request - ForkLog" [ref=e1755] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimgFBVV95cUxQZTNSdy03UU5ZYlUzUWItTEt1cV96WGtQWDhHRDRmaFgxRkEyUmVselFlNFBZXzd3bFdGZ19FUC1CdkZrbklzNjlxNzlRdF80NGFZdFk3a0Yyd3g2ajNGb0ZYZ1RzbFBQRThscFZReWhGeDhoYkV2YzladjlXdkgtaUJXclZjRTU0MHR1T2cwb1VUaFhrRUNDWjRB?oc=5
+            - paragraph [ref=e1756]: Google, OpenAI, and Anthropic Halt Cryptography Research at NSA’s Request ForkLog
+        - listitem [ref=e1757]:
+          - generic [ref=e722]: 2026-12-07 13:59
+          - generic [ref=e1758]:
+            - generic [ref=e1759]:
+              - generic [ref=e723]: 媒体
+              - generic [ref=e724]: Investing.com
+              - generic [ref=e725]: 海外
+            - link "Taiwan stocks slide as Nvidia reviews shipments, AI outlook weakens - Investing.com" [ref=e1760] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMl9GbXVCT3ozTTdzbHdpNnhZdkFab0tGeXFGOGg2X05aR05pZjhrT2tSSlgtTXhPanRLVFp3RVB5OGItczJBbVd1V3gyakd4bFROb2J3TzVTYjJ2ZFVtNDZzWVZ3UmFJUlF1YkxsTVZQSnhRM3FhSlJ2d1JsN0R1NHd6NmxxRFFXLTF3NDJ4OEZ2WkZNR0tyQ2t2ZDk5ckdCLTNDQjlnOGlnTlZPTUowRmRRZWExcEdSQW9JaU42WXU?oc=5
+            - paragraph [ref=e1761]: Taiwan stocks slide as Nvidia reviews shipments, AI outlook weakens Investing.com
+        - listitem [ref=e1762]:
+          - generic [ref=e727]: 2026-12-07 13:55
+          - generic [ref=e1763]:
+            - generic [ref=e1764]:
+              - generic [ref=e728]: 置顶
+              - generic [ref=e729]: 媒体
+              - generic [ref=e730]: Benzinga
+              - generic [ref=e731]: 海外
+            - link "Nvidia’s China Chip Troubles Deepen as Taiwan Teams Up With US to Probe Suspected Illegal AI Server Shipm - Benzinga" [ref=e1765] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUF9SejJQRFUtZUtNMmk0dnQ2bzhEb18wdzJXd0ZTeWJULVdwTDhBMXA4X1JJOFlkOUtCaEFwamhrWGkyREJ0WGlzSWwyN0F2czFzUTBvU2t6SjAyNDFoMmZwdTdaVHVMcGxTTDdqWXU5N1FEQ2dTTXN5bEM5aUpNcTlWbnZZOXJwOHhF?oc=5
+            - paragraph [ref=e1766]: Nvidia’s China Chip Troubles Deepen as Taiwan Teams Up With US to Probe Suspected Illegal AI Server Shipm Benzinga
+        - listitem [ref=e1767]:
+          - generic [ref=e733]: 2026-12-07 13:46
+          - generic [ref=e1768]:
+            - generic [ref=e1769]:
+              - generic [ref=e734]: 置顶
+              - generic [ref=e735]: 媒体
+              - generic [ref=e736]: Global Banking & Finance Review
+              - generic [ref=e737]: 海外
+            - link "Nvidia Faces Market Volatility Amid AI, Export Controls & 10-Q Delay - Global Banking & Finance Review" [ref=e1770] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMikAFBVV95cUxPRUpMNS0zelByNVNVb3lQcm5LZzVWdzJUU0daVUU3QjFmOTREalVqa3RQZENjcWVBNkxZN2pkaVdxNFNWLTQ5TUk3djROTmVpQmRnMUUwVVVZX2NscXBkTkNkMWVudVZwME0tOHV5eklUOS1ITHlqYXkza0lETHF4MFIyV3NkeUprYVFMNmpQV1o?oc=5
+            - paragraph [ref=e1771]: Nvidia Faces Market Volatility Amid AI, Export Controls & 10-Q Delay Global Banking & Finance Review
+        - listitem [ref=e1772]:
+          - generic [ref=e739]: 2026-12-07 13:44
+          - generic [ref=e1773]:
+            - generic [ref=e1774]:
+              - generic [ref=e740]: 媒体
+              - generic [ref=e741]: Trefis
+              - generic [ref=e742]: 海外
+            - link "Why Waiting For The Fed Barely Helped BND Buyers - Trefis" [ref=e1775] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMirAFBVV95cUxPUjNpdHdKMHdodFZRN3V0M1plZ2sxX3ZVMGtIMTR2b3BIMjFDQUFDWUdLNVFMNjlnLXdnVGpPTEJ0WG1sZlJwM2JqY0VIYWY0MWFOdUFrcHNGRzVpZ1dyUW96QWd6RUROLUNaWDBrTzAyS0pyN1BTUkRDaDhISjlkS0tVOXpIdmQzb3FiNllHd2cwOFBPVmpwdUxWaWsteWdscVBtb1JsNy12ZVlw?oc=5
+            - paragraph [ref=e1776]: Why Waiting For The Fed Barely Helped BND Buyers Trefis
+        - listitem [ref=e1777]:
+          - generic [ref=e744]: 2026-12-07 13:38
+          - generic [ref=e1778]:
+            - generic [ref=e1779]:
+              - generic [ref=e745]: 媒体
+              - generic [ref=e746]: FXEmpire
+              - generic [ref=e747]: 海外
+            - 'link "Interest Rate Forecast: December Fed Hike Likely Despite Weak Jobs - FXEmpire" [ref=e1780] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMitwFBVV95cUxPdWdYTHdSenlmUVhiRmhtTFFCajR2MGN4ZmdoM09kTXBpZUtHN0wyelFNMzZCVHgyWW1rZmJpSXRSM0R1NVp0TWxWN1Zid2RRN2FWVXVsdkRjQlctRWhFdnVia3RWVXdwM3hZcDJRZVlQREdmZUFJTERaUDFkTXV3S3FEU2xMQnNOYUNiMkFyX2ItLXJzbnhQWFpmX0hUX1dHbmJXUkczemdSMTRyeEYtWWlyaDJtMVk?oc=5
+            - paragraph [ref=e1781]: "Interest Rate Forecast: December Fed Hike Likely Despite Weak Jobs FXEmpire"
+        - listitem [ref=e1782]:
+          - generic [ref=e749]: 2026-12-07 13:37
+          - generic [ref=e1783]:
+            - generic [ref=e1784]:
+              - generic [ref=e750]: 媒体
+              - generic [ref=e751]: BeInCrypto
+              - generic [ref=e752]: 海外
+            - 'link "Bitcoin Climbs 8% as Trump Calls for a “Giant” Rate Cut: Will the Fed Comply? - BeInCrypto" [ref=e1785] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiY0FVX3lxTE1MamNTQkpsYkZmQWtUZzQ0RWQxTlF2Z0M2MjhpVnhhemZ2aDVsMk1wcTlpUWRNRHl1MmdEVGNJcHNPZ2VYd3V6dkFUUUs0cE4tTHhVbXlLTV9udVV1R210UmwyMA?oc=5
+            - paragraph [ref=e1786]: "Bitcoin Climbs 8% as Trump Calls for a “Giant” Rate Cut: Will the Fed Comply? BeInCrypto"
+        - listitem [ref=e1787]:
+          - generic [ref=e754]: 2026-12-07 13:37
+          - generic [ref=e1788]:
+            - generic [ref=e1789]:
+              - generic [ref=e755]: 媒体
+              - generic [ref=e756]: Yahoo Finance
+              - generic [ref=e757]: 海外
+            - link "Moody's Mark Zandi Warns of a “Serious Mistake” Ahead of an Expected Fed Hike - Yahoo Finance" [ref=e1790] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ3Zya3VaZ0JKblZkMF9PZnlsbGVTTjh2MUE0RDJLX1JtZEZuLV83Zkc2UDVKTk1xSEpZV2hGV1drTkpGVkVXcUVITGZxNVZVdTFFR0lONjZUTldpc3EzSmJCblNKTU9VbkhTSlRnS2w1dEVac3luR3VQNktZT1dWZ2tOUlBvM1pQN0pYTkJwWG9ESDlXeGtqeWlLNU0?oc=5
+            - paragraph [ref=e1791]: Moody's Mark Zandi Warns of a “Serious Mistake” Ahead of an Expected Fed Hike Yahoo Finance
+        - listitem [ref=e1792]:
+          - generic [ref=e759]: 2026-12-07 13:27
+          - generic [ref=e1793]:
+            - generic [ref=e1794]:
+              - generic [ref=e760]: 媒体
+              - generic [ref=e761]: Shanghai Metals Market
+              - generic [ref=e762]: 海外
+            - link "[TSMC has no spare wafer capacity; equipment shortfall caps expansion, Wei says] - Shanghai Metals Market" [ref=e1795] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMWozN2k2cUlIMFc5LXhCQnAzUXZqYm5seFNOek9mVmxZb0d5Q1NaVDhNaHZFc0Zzc0tnOFpTUExkX1MxNlNfZXhON1l4YTVHbHVGQk1rTFMydFZCYkJuSU04T2pNaGRIOWFxcGZDSVkxVXpUNV9oT2gyQW5xUmhWOTVZUlJfVHBpMjFzN3JFd2FJbHpTbC1NV3MzVjlhSjJLSkJJaFJjdkoxTWRKVlJyTlZ6VlROWGR5NURkLV9IaFdJQXI2YnJoT3laV08tMDZYd2wzNXo2RF9JR0tkZmRqX2RzTHNJZw?oc=5
+            - paragraph [ref=e1796]: "[TSMC has no spare wafer capacity; equipment shortfall caps expansion, Wei says] Shanghai Metals Market"
+        - listitem [ref=e1797]:
+          - generic [ref=e764]: 2026-12-07 13:22
+          - generic [ref=e1798]:
+            - generic [ref=e1799]:
+              - generic [ref=e765]: 置顶
+              - generic [ref=e766]: 媒体
+              - generic [ref=e767]: 风闻
+              - generic [ref=e768]: 国内
+            - link "美国国会发布闭门问询完整记录，全面审视英伟达出口管制合规体系 - 风闻" [ref=e1800] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nZ1F3SVRkc1JjQk5QeTQ5Ry11TkgtcmtLT2VaY25GMnJtbGJ3RW5DODZadEJ6YkMtd0NRTWpoNUVWcGRieWJXZ3dpRUVBUHB2ZzdLLTMtaC1VWHc?oc=5
+            - paragraph [ref=e1801]: 美国国会发布闭门问询完整记录，全面审视英伟达出口管制合规体系 风闻
+        - listitem [ref=e1802]:
+          - generic [ref=e770]: 2026-12-07 13:17
+          - generic [ref=e1803]:
+            - generic [ref=e1804]:
+              - generic [ref=e771]: 置顶
+              - generic [ref=e772]: 媒体
+              - generic [ref=e773]: Benzinga
+              - generic [ref=e774]: 海外
+            - link "FBI Launches Foreign Agent Probe Into Alice Huang After Nvidia CEO Jensen Huang Acknowledged Affair In Co - Benzinga" [ref=e1805] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMijwJBVV95cUxOcElyQzl6QkY5azVseXNPaHdLRDJQYzRjUjM0U1BJYUp3TDBIb3BjTFVxMllCUUdqa3JFLUdYOFMtQWVNbjRzdFFMNmdMcHN0aE9zY2ZEci16S0FRWGxxSkIwck9LNGNsT05LYzhPeFJlWFhzWnNNN2lqNHFmM1BGS2dnTmo4UXJxVDhKRGtUTnVteE9wd3BwcTRoOHBsUWJfNGVuNWp1N3NIdlctZUJ6dC1CdzhHWEZTSUdsSDFnWkZvTlluczk1dVRZdWE0b3h3N18tWmJuUllDLWxkcmFMdFM3MEFxRU05RG05aC04UnNtd2JjOFFITEdxWW9DdTFuU3BoVU45N2JkcnNGMEJV?oc=5
+            - paragraph [ref=e1806]: FBI Launches Foreign Agent Probe Into Alice Huang After Nvidia CEO Jensen Huang Acknowledged Affair In Co Benzinga
+        - listitem [ref=e1807]:
+          - generic [ref=e776]: 2026-12-07 13:08
+          - generic [ref=e1808]:
+            - generic [ref=e1809]:
+              - generic [ref=e777]: 置顶
+              - generic [ref=e778]: 媒体
+              - generic [ref=e779]: 财联社
+              - generic [ref=e780]: 国内
+            - link "英伟达GPU惊现安全漏洞！韩国NHN Cloud数据中心遭黑客入侵" [ref=e1810] [cursor=pointer]:
+              - /url: https://stock.eastmoney.com/news/1416,202612073948808329.html
+            - paragraph [ref=e1811]: 当地时间周日（12月6日），韩国本土头部云服务商NHNCloud披露了一起重大安全入侵事件：外部攻击者借助英伟达GPU驱动程序的安全漏洞，突破防线、侵入其光州数据中心（光州区域）内部基础设施。目前调查团队仍在持续摸排本次安全事件的实际影响范围。
+        - listitem [ref=e1812]:
+          - generic [ref=e782]: 2026-12-07 13:07
+          - generic [ref=e1813]:
+            - generic [ref=e1814]:
+              - generic [ref=e783]: 置顶
+              - generic [ref=e784]: 媒体
+              - generic [ref=e785]: 新浪网
+              - generic [ref=e786]: 国内
+            - link "英伟达夜盘下挫，黄仁勋被调查，单一客户依赖风险显现 - 新浪网" [ref=e1815] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMickFVX3lxTE5PRGtFcjV3clRSNjUtNmdLMTFDUEhsdnZzcWNHQUNaYTRtTHd5Zi1QN0tuc2xuR0hjOTl5MHpnN2FackZjS1UwSl9MVng5QUtCemNXWG5wLTVoMHhfZ21pUzh6X3FwNWFvY0NBMVdKRUpVQQ?oc=5
+            - paragraph [ref=e1816]: 英伟达夜盘下挫，黄仁勋被调查，单一客户依赖风险显现 新浪网
+        - listitem [ref=e1817]:
+          - generic [ref=e788]: 2026-12-07 13:06
+          - generic [ref=e1818]:
+            - generic [ref=e1819]:
+              - generic [ref=e789]: 置顶
+              - generic [ref=e790]: 媒体
+              - generic [ref=e791]: marketscreener.com
+              - generic [ref=e792]: 海外
+            - link "European Commission to Probe Anthropic, OpenAI Over AI Security Breaches - marketscreener.com" [ref=e1820] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSjczUUlUS3k2LTVaYV9aSVh0elFzbk1ralZDVFNDX2RFQkFsTDFUNjU1VWltRDcxWGRvdHBJckhNM2NhenpTRDNHTERJLWtVMFRLY1p6M3J3ZzNiOUZCa3dhWXdPd2FwbUlaM0VIN211YjhYNy1MU3I4MGk2alZjN1ZTX2UzQXdPTGJRMmI4VkZUR0dtaUxkYzc2MWF5NnI4dUk1aGFiU1BFYjAyY1NHNGhMbnBNMktPRGNwZ0FmUnpqdw?oc=5
+            - paragraph [ref=e1821]: European Commission to Probe Anthropic, OpenAI Over AI Security Breaches marketscreener.com
+        - listitem [ref=e1822]:
+          - generic [ref=e794]: 2026-12-07 13:01
+          - generic [ref=e1823]:
+            - generic [ref=e1824]:
+              - generic [ref=e795]: 媒体
+              - generic [ref=e796]: Audacy
+              - generic [ref=e797]: 海外
+            - 'link "FACT FOCUS: Trump claims there ''is no real inflation,'' demands Fed cut rates - Audacy" [ref=e1825] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiwgFBVV95cUxOR3dPbk14TWFEcU5yYUVJRzZoQzdvVllsczY2MmluWnRYMUZhYXByVGhfWG9XZVI2eHR5TV9wLU12cDJpQlA0YTVWd2lZQzQzZDBiYmtaOXRWZ0VTcnFRbXRyQ2RQZnQ5Ql9UV1lYNUhXRkdXaVhSaTZtcWtJNEFYSkItNU8zbVFRa0Y5aVhoZnVWbG1zbFVNOHZrc1ptbTVlb0R2TjB1N3Y2RDRJRjlCVmJtSzA5YU00Q3lwVHo0clVEQQ?oc=5
+            - paragraph [ref=e1826]: "FACT FOCUS: Trump claims there 'is no real inflation,' demands Fed cut rates Audacy"
+        - listitem [ref=e1827]:
+          - generic [ref=e799]: 2026-12-07 12:57
+          - generic [ref=e1828]:
+            - generic [ref=e1829]:
+              - generic [ref=e800]: 置顶
+              - generic [ref=e801]: 媒体
+              - generic [ref=e802]: NeoTeo
+              - generic [ref=e803]: 海外
+            - 'link "OpenAI Revenue Stagnation: What the $50B Plateau Means - NeoTeo" [ref=e1830] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM1BNbVZZMnZFdUFRRjJjRC10ZldndmpEdjVUTjZqb0FHU2tCa0Qzck9ETjYxTWRKNU1KM2ZCTkFXTy11dnJueVVOQm40eHZ3bnY3VklyeEpaUlRCUWtZTmVST0FIUDNyT2VrOTlGc1IzM2FmQmp0bnRFMDRSWlEyMzZRZFdBNV9INWxQcHkzQU9WQWVCM0J1aE16MWwtU1pWcy1Qd2VJcFhPNGFTRDBLaVBuYXRGZ0pO?oc=5
+            - paragraph [ref=e1831]: "OpenAI Revenue Stagnation: What the $50B Plateau Means NeoTeo"
+        - listitem [ref=e1832]:
+          - generic [ref=e805]: 2026-12-07 12:47
+          - generic [ref=e1833]:
+            - generic [ref=e1834]:
+              - generic [ref=e806]: 媒体
+              - generic [ref=e807]: FXStreet
+              - generic [ref=e808]: 海外
+            - 'link "$3,800: Gold briefly recaptures that level as the Fed week kicks off - FXStreet" [ref=e1835] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiswFBVV95cUxQVVY1a0RkQko4YXRPNjZ4enpzR244YmxzSktSeDBlQWhxbnF0cUxOak9zVDlTd2w3VE1zaU1TVDVrUjlJemEwcTdmem5EbGlSNjF1eC1WY3ZTSlZFdURHMWxReS1HcU5vQmo0VHhJQndVSmdaMmVnQnZtQjloUGl6YzBjRW9CRkxlblM1cmFCZk8zTEwzXzZ6NnpTLWtQSVc0bFgxMDVYS1VSNlRIQmZYeDR1Zw?oc=5
+            - paragraph [ref=e1836]: "$3,800: Gold briefly recaptures that level as the Fed week kicks off FXStreet"
+        - listitem [ref=e1837]:
+          - generic [ref=e810]: 2026-12-07 12:23
+          - generic [ref=e1838]:
+            - generic [ref=e1839]:
+              - generic [ref=e811]: 媒体
+              - generic [ref=e812]: The Dark Side Of The Boom
+              - generic [ref=e813]: 海外
+            - 'link "Asia Wrap : The Fed Has Lost the Plot - The Dark Side Of The Boom" [ref=e1840] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMihgFBVV95cUxNaVlYeUkwNU9yd2RPYU1PTTJrU2VQanNKc2ZMUkVFNWlCaVc5Smh2UFlNbkt3cUc1UW1hNV9IeEN1UnZqYW03dVRvM2Fob3ZjV3plYUxfeC1IckJfcTk0TjZSVmJXUy1iOWNSUzhJMVhwSDVtcGRLTEZ3VVlaT2x1TFZNQnVXZw?oc=5
+            - paragraph [ref=e1841]: "Asia Wrap : The Fed Has Lost the Plot The Dark Side Of The Boom"
+        - listitem [ref=e1842]:
+          - generic [ref=e815]: 2026-12-07 12:23
+          - generic [ref=e1843]:
+            - generic [ref=e1844]:
+              - generic [ref=e816]: 媒体
+              - generic [ref=e817]: Yahoo Finance
+              - generic [ref=e818]: 海外
+            - link "Workday Stock And Other Cash Rich Software Names If The Fed Pauses - Yahoo Finance" [ref=e1845] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimgFBVV95cUxPTUNkaFRZQnBhMFpfaVh5MDZGZkpPM0kyNGlicGM0ZTNyN1UwbV9JY1NlSXhHeU9IeTRRSUpRRWxyUTV0X3p1b2ZfTHVyTTNrSVNfYng2UEZsSThjdXhzUzhaX0hZdG1Td3VyYUpSV2UyUzRCblpTM1hXMEZfcnBvWm43ek9hN01Tbzdfb3dxSnZqRlhGdkN0U2tn?oc=5
+            - paragraph [ref=e1846]: Workday Stock And Other Cash Rich Software Names If The Fed Pauses Yahoo Finance
+        - listitem [ref=e1847]:
+          - generic [ref=e820]: 2026-12-07 12:07
+          - generic [ref=e1848]:
+            - generic [ref=e1849]:
+              - generic [ref=e821]: 置顶
+              - generic [ref=e822]: 媒体
+              - generic [ref=e823]: Yahoo Finance · NVDA/TSM
+              - generic [ref=e824]: 海外
+            - link "Investors hope Broadcom earnings can right markets" [ref=e1850] [cursor=pointer]:
+              - /url: https://www.thestreet.com/investing/broadcom-faces-a-big-ask-from-investors?.tsrc=rss
+            - paragraph [ref=e1851]: Investors have been freaked by recent market tumult and want some reassurance.
+        - listitem [ref=e1852]:
+          - generic [ref=e826]: 2026-12-07 12:04
+          - generic [ref=e1853]:
+            - generic [ref=e1854]:
+              - generic [ref=e827]: 置顶
+              - generic [ref=e828]: 媒体
+              - generic [ref=e829]: India Today
+              - generic [ref=e830]: 海外
+            - link "OpenAI model cracks UK hacking test in 5 hours, experts believed it was impossible - India Today" [ref=e1855] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMi4gFBVV95cUxPcFBlcURvd1FNVVBMdmItaXE1QmVUTm9OVnVaTHllbnV4RTA3QTltcVFDVEJzRFI5NmFLRkhPWTRPSk1MRHBxX1JsZ2d1bjBsQUVpbzNyRWNUWkJVYTdZM1VLZ2dsbU1mNV9TZlRmWXg5amNBMS1hYndMdWpPOVRfSjVEcUtIRkRFYXR2NFp3NnpBYXMwQkRTZUZrdVczbXlZaFF6bVJ3WEloWlhaczYzaC1HZTNfVjRXSXg1ak9XLS05QTBkVnhteTRWdnVYV3ZJU2ZkXzBBVXhQZjJydXoxRzJn0gHnAUFVX3lxTFBhTi11a0J1cFJtX0hMeWMtaEp2QUVHNldKRFc4Z0JjZFM1T2FQakhzX1hCTWhYdVQ3Qko4THZrcXhnMElYVTNyS0pQTE5WU0dPLW1KWE1jbWJyN0Nvc0JTUHhfZE9QUUI5SWZ6VkJFNVdQMjMyYVNxWHR2ZVpGc3VCTXUyUV9FYkFkY29DZDhkeS10UlRPVVVLTU5UVm1BUkk2R1FzMk5HdDNBWlRfRVF1VlhXa3dTaHNjVVFvbjFkNlhkQ2hzbnVKTHVFN0h4LVlPWFliQ3JKdnctNWZmb0p3TC1rTXJVbw?oc=5
+            - paragraph [ref=e1856]: OpenAI model cracks UK hacking test in 5 hours, experts believed it was impossible India Today
+        - listitem [ref=e1857]:
+          - generic [ref=e832]: 2026-12-07 12:02
+          - generic [ref=e1858]:
+            - generic [ref=e1859]:
+              - generic [ref=e833]: 置顶
+              - generic [ref=e834]: 媒体
+              - generic [ref=e835]: Seeking Alpha
+              - generic [ref=e836]: 海外
+            - 'link "Qualcomm: Extreme AI Chip Uncertainty And Margin Pressure Concerns (NASDAQ:QCOM) - Seeking Alpha" [ref=e1860] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMivAFBVV95cUxOeXByNDB4SmVfN2ZmSnV6MU9ZX3RpNlhhaldITk5xOXo5SnpJSUJFTXBFWlQyblhiTU9MbjVrYi1NekE2Q05YYVVfOHAzaGhmeHRhYklqSk9yQVQybFlhS3diYmd3LUc0eWRSRkk1UVdvTTlyY0hONlE2M2xlSWNXWHNIXzdCLWpKVVRqbFdmWWUzdmkyZzFuYjZCenRFWjd1VE43VUFudklWYnEwTzY0NnB0TDJUUFpXalcxdA?oc=5
+            - paragraph [ref=e1861]: "Qualcomm: Extreme AI Chip Uncertainty And Margin Pressure Concerns (NASDAQ:QCOM) Seeking Alpha"
+        - listitem [ref=e1862]:
+          - generic [ref=e838]: 2026-12-07 11:55
+          - generic [ref=e1863]:
+            - generic [ref=e1864]:
+              - generic [ref=e839]: 媒体
+              - generic [ref=e840]: Yahoo Finance
+              - generic [ref=e841]: 海外
+            - link "Asia stocks subdued as AI concerns, Fed rate outlook weigh - Yahoo Finance" [ref=e1865] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMinAFBVV95cUxNRDExTU5RTVhHYnZjc0xFZVc4eE14bWxBd3J6VHFiRHgxaHd6eVppSXZYbk5UX1dGX25FSGJ0VzBaVFFVNEZPdnJCdjFuYjN4VEVweGNhRE1GekZvOUNrYUFGVXdVVWExSXF6V1ZiWUk1QmtlVnJhVURCWFVJcEJmWnhfc2pPVHp3VTJYRzNmTm9sbHEzcUxaZkZNQ1M?oc=5
+            - paragraph [ref=e1866]: Asia stocks subdued as AI concerns, Fed rate outlook weigh Yahoo Finance
+        - listitem [ref=e1867]:
+          - generic [ref=e843]: 2026-12-07 11:52
+          - generic [ref=e1868]:
+            - generic [ref=e1869]:
+              - generic [ref=e844]: 媒体
+              - generic [ref=e845]: FXEmpire
+              - generic [ref=e846]: 海外
+            - 'link "Nasdaq Index: AI Selloff Threatens Rebound Ahead of Fed Decision - FXEmpire" [ref=e1870] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMitAFBVV95cUxORHFPUFRaWlJGS212bkdMM3pHLUZzM1lsSmVfM2NYZU45ajJyaURualgwQkx6VmFYTEdURzhlN2VpWUlVNEpvdVRoVDZfNTZiYkFEekVFWUJfQ3RYeS1tTVFsTVJCVkctMy02SXFZaTVDYkZOSWxFWEQ5MWcwVnJ3RXVJRzBzVjYtOUlGODQ2ZmtoY3kyY09waXVZMnNaYlpaSWNkaW8zSlVBV0lwS1NQZFdQRjA?oc=5
+            - paragraph [ref=e1871]: "Nasdaq Index: AI Selloff Threatens Rebound Ahead of Fed Decision FXEmpire"
+        - listitem [ref=e1872]:
+          - generic [ref=e848]: 2026-12-07 11:52
+          - generic [ref=e1873]:
+            - generic [ref=e1874]:
+              - generic [ref=e849]: 媒体
+              - generic [ref=e850]: Yahoo Finance
+              - generic [ref=e851]: 海外
+            - 'link "Dow, S&P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, IONQ, USO In Focus - Yahoo Finance" [ref=e1875] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMikwFBVV95cUxOVi1OcThlNmwyNEU1Z0dobUFnUUs1TGNYV1hKa0wtTFEyRUkwSkVVSnZkS2Z3RnVNWUlpREk2ZXUyUEVVSlF6SkFoWV9DZVlYWnNEaGRNRXozWERsdWI2UlNLM1BUNG1KUTkxMHFwSGFMd3d2RFRyTVhyMFJlMmF4TGxnNHQwNklrTl9QLUtYbExlZG8?oc=5
+            - paragraph [ref=e1876]: "Dow, S&P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, IONQ, USO In Focus Yahoo Finance"
+        - listitem [ref=e1877]:
+          - generic [ref=e853]: 2026-12-07 11:50
+          - generic [ref=e1878]:
+            - generic [ref=e1879]:
+              - generic [ref=e854]: 媒体
+              - generic [ref=e855]: FXEmpire
+              - generic [ref=e856]: 海外
+            - 'link "Gold and Silver Price Forecast: Rebound Faces a Fed Hike and CPI Test - FXEmpire" [ref=e1880] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiuwFBVV95cUxPY0ZsYjlqb05CSjZzZ2puMXhfcEY5djNPd01nazFpTW1xSGt4VXVuOXdaZGpFX3RCSUUwQWJLN3ZvM3NzcG9HWk12ck1qNG92OTFPOTg4dGs3NUxFWERtQVQ0bmRxcGF0UEJZUnVWdjBNUUtWVzFtSGU1M2c2SVpCRWNsVXNLQ2Z5QXU5a2ZqVU03RWpuWkNpeW5FUFprUXIwd0ExLWE1SGYyYklwdVBBcXc4Y0RKZG1hb3ln?oc=5
+            - paragraph [ref=e1881]: "Gold and Silver Price Forecast: Rebound Faces a Fed Hike and CPI Test FXEmpire"
+        - listitem [ref=e1882]:
+          - generic [ref=e858]: 2026-12-07 11:19
+          - generic [ref=e1883]:
+            - generic [ref=e1884]:
+              - generic [ref=e859]: 置顶
+              - generic [ref=e860]: 媒体
+              - generic [ref=e861]: WSJ
+              - generic [ref=e862]: 海外
+            - link "U.S. Stocks Slide as OpenAI Revenue, Nvidia Controversy Weigh - WSJ" [ref=e1885] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMipgFBVV95cUxPTlRXZmJaeUVwWXZycGktVGQ4OWMtaTlUTVFINkJ5ZWliUjhrV1lsREFPOVpOWnM2TDJGdW8za1JSZGVrNmdidWxndEt2VVE1enpHTExpVEhMYkJYMDRhRVdaMTRPNzJkYjNiUmFkWWw2QS1rTXItMV9qMjVLZXh0ajllTGVSQl95Y2RnY3lqWXRjQXhTb3ZQMFpTWG1zSlRLNlZMQW13?oc=5
+            - paragraph [ref=e1886]: U.S. Stocks Slide as OpenAI Revenue, Nvidia Controversy Weigh WSJ
+        - listitem [ref=e1887]:
+          - generic [ref=e864]: 2026-12-07 11:12
+          - generic [ref=e1888]:
+            - generic [ref=e1889]:
+              - generic [ref=e865]: 置顶
+              - generic [ref=e866]: 媒体
+              - generic [ref=e867]: https://ijiwei.com/
+              - generic [ref=e868]: 国内
+            - link "无视美国制裁！1.08亿美元英伟达GPU流入俄罗斯 - https://ijiwei.com/" [ref=e1890] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiQkFVX3lxTE9jaHZfWjFYMHZTZThrUDdBNGhQVlU0dDBYSjlNV3hzTExWanpuMUljcGJ2ZHZmazdGX3RjblBpZDdudw?oc=5
+            - paragraph [ref=e1891]: 无视美国制裁！1.08亿美元英伟达GPU流入俄罗斯 https://ijiwei.com/
+        - listitem [ref=e1892]:
+          - generic [ref=e870]: 2026-12-07 11:09
+          - generic [ref=e1893]:
+            - generic [ref=e1894]:
+              - generic [ref=e871]: 置顶
+              - generic [ref=e872]: 媒体
+              - generic [ref=e873]: 财联社
+              - generic [ref=e874]: 国内
+            - link "通用存储基板供应紧张 三星、SK海力士年内再度上调采购价 涨幅或达15%" [ref=e1895] [cursor=pointer]:
+              - /url: https://finance.eastmoney.com/news/1355,202612073948765375.html
+            - paragraph [ref=e1896]: 随着需求渐涨，曾经利润率较低又不太受市场青睐的通用型DRAM基板，身价开始上升。据韩媒消息称，韩国两大存储巨头三星电子、SK海力士在今年上半年已先后上调了通用DRAM基板采购价，近期又启动了新一轮涨价。其中，三星已与主要存储基板供应商达成协议，将PC和服务器用DDR5封装基板采购价格上调约15%。此前其上半年平均涨价10%至15%，此次涨幅较上半年略有扩大。
+        - listitem [ref=e1897]:
+          - generic [ref=e876]: 2026-12-07 10:53
+          - generic [ref=e1898]:
+            - generic [ref=e1899]:
+              - generic [ref=e877]: 媒体
+              - generic [ref=e878]: Yahoo Finance UK
+              - generic [ref=e879]: 海外
+            - link "Nvidia stock falls as 23-hour U.S. trading kicks off ahead of a classified Jensen Huang hearing and the Fed’s last meeting of the year - Yahoo Finance UK" [ref=e1900] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMigAFBVV95cUxPSXFBM19HYnN5WVVBbFNSNEpZUVd3R0I1allwT1lBU0VUZEhFYmNyUEdrU1I0VV9iVUx6M2dOeXo4dTNiNzV5dTJtRUE5UkFpUVM2VGQyWUxHZGY4S2N1Mnc5NDg2NWhVVnRQbTJQRlVITFpXZDlmMXAzMjNuQWVSbA?oc=5
+            - paragraph [ref=e1901]: Nvidia stock falls as 23-hour U.S. trading kicks off ahead of a classified Jensen Huang hearing and the Fed’s last meeting of the year Yahoo Finance UK
+        - listitem [ref=e1902]:
+          - generic [ref=e881]: 2026-12-07 10:31
+          - generic [ref=e1903]:
+            - generic [ref=e1904]:
+              - generic [ref=e882]: 置顶
+              - generic [ref=e883]: 媒体
+              - generic [ref=e884]: digitimes
+              - generic [ref=e885]: 海外
+            - link "Germany's carmakers under siege from Tesla, China and US tariffs on home soil - digitimes" [ref=e1905] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMilgFBVV95cUxNNjhxZUp1Tk1DbjJiSmF1RWNXMF9JYk5tWHdocGxFQ21JTE9YS3NDaHJGaFhzWGZKdC10TFp6RlNqRHRNZi1MS3dETFpncFhiYlJPZW0yNzVTQ1RsLU1USDJVUVBCYjN3X2Y0VkREN1E0UG5WS2pqX1owbF9PNXJQNWo5TmJqeTZWREJDMU9tdl9URFhNanc?oc=5
+            - paragraph [ref=e1906]: Germany's carmakers under siege from Tesla, China and US tariffs on home soil digitimes
+        - listitem [ref=e1907]:
+          - generic [ref=e887]: 2026-12-07 10:28
+          - generic [ref=e1908]:
+            - generic [ref=e1909]:
+              - generic [ref=e888]: 媒体
+              - generic [ref=e889]: 中华网财经
+              - generic [ref=e890]: 国内
+            - link "“巴芒”看AI投资：英伟达是央行，GPU是抵押品，谁在裸泳？ - 中华网财经" [ref=e1910] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMibkFVX3lxTE9tM0dHel90QzYzdTVVbDBGNHpfUklVN3ZCRWxvRzdpWVpvNGhwa3UySV83bmhkcUtiN2k1cWxKb1FRWXRralpNTnVwZms5elB0Yi04V19NaDVRNnhqZXg0a1VLLWNjSmxvSUR0T1hR?oc=5
+            - paragraph [ref=e1911]: “巴芒”看AI投资：英伟达是央行，GPU是抵押品，谁在裸泳？ 中华网财经
+        - listitem [ref=e1912]:
+          - generic [ref=e892]: 2026-12-07 10:14
+          - generic [ref=e1913]:
+            - generic [ref=e1914]:
+              - generic [ref=e893]: 媒体
+              - generic [ref=e894]: Bloomberg.com
+              - generic [ref=e895]: 海外
+            - link "Taiwan Stocks Tumble 5% as Nvidia Reviews Chip Shipments - Bloomberg.com" [ref=e1915] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqgFBVV95cUxORzJxSlBaaUFRdktnT0o4dXR1MXlDNk05R2FySzR5UDAxZm5SNmdRUzczUGd3aWMzSkhqQ3JWR0NFbTZ1NGJzRXUwTEVQbXhuc0FkSlZMdWpwVjdVLVVrSi1rWjRvbmRxR0hPQUdTTUcyV1VzQk9Yc3hZTmtfYVJ5cV9jU3FRdTQwQzFHcTg0Rk50cERkdkE5NENXN0o0dWVrZ0txblRlN2diUQ?oc=5
+            - paragraph [ref=e1916]: Taiwan Stocks Tumble 5% as Nvidia Reviews Chip Shipments Bloomberg.com
+        - listitem [ref=e1917]:
+          - generic [ref=e897]: 2026-12-07 10:02
+          - generic [ref=e1918]:
+            - generic [ref=e1919]:
+              - generic [ref=e898]: 置顶
+              - generic [ref=e899]: 媒体
+              - generic [ref=e900]: Crypto Briefing
+              - generic [ref=e901]: 海外
+            - link "SoftBank credit risk highest since 2009 amid OpenAI revenue concerns - Crypto Briefing" [ref=e1920] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMinAFBVV95cUxOMkFYQkcxNW9yZ1UtU3V4VmhvNFlZZTBSVFFhSFNzQ3pDSkg0UXhicG0xWk8xR0REX3U1c2p1aUtMN2JXbGJBeUNPY3RQczFrVk52SkpMVGg5emQ3MVlWQUhFTjJ3dnhxeXQ5dEx1ZlpQUFJuU1hGR0VYNHFmMTMtQW9Xa0FaMjlpM3A1U0VsajFlcnFPYnpIeUNIME8?oc=5
+            - paragraph [ref=e1921]: SoftBank credit risk highest since 2009 amid OpenAI revenue concerns Crypto Briefing
+        - listitem [ref=e1922]:
+          - generic [ref=e903]: 2026-12-07 10:02
+          - generic [ref=e1923]:
+            - generic [ref=e1924]:
+              - generic [ref=e904]: 置顶
+              - generic [ref=e905]: 媒体
+              - generic [ref=e906]: TradingView
+              - generic [ref=e907]: 海外
+            - link "SoftBank Credit Risk Climbs to Highest Since 2009 Amid OpenAI Concerns - TradingView" [ref=e1925] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMizgFBVV95cUxOaXZfR3lXb1ZLS3oyTGtiU0R3anFhYzZnMkh5TXVCOEk5eHRIb0h0TERnYUpKaE0yU3hyN3Z1TF9oSVhzU3VOQU1HdG9qdE1PQTIwM2lGQ0o1R2xlMW4ycVZxN1BvWUpRRGNyZFJiak5XaDdUakF3SkZQYXZJOERWZjlmaG5HTU9IdldXYk5rd1BmQkV6VjhZbVR6d3pJVVNtX1JVRERmNU1ZV0N4YU5fRHZGWXA2bUttVkZqNGtQWklIcm1FQVhhQ0lidHkydw?oc=5
+            - paragraph [ref=e1926]: SoftBank Credit Risk Climbs to Highest Since 2009 Amid OpenAI Concerns TradingView
+        - listitem [ref=e1927]:
+          - generic [ref=e909]: 2026-12-07 09:50
+          - generic [ref=e1928]:
+            - generic [ref=e1929]:
+              - generic [ref=e910]: 媒体
+              - generic [ref=e911]: digitimes
+              - generic [ref=e912]: 海外
+            - link "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion - digitimes" [ref=e1930] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMihgFBVV95cUxNRkdQeHJueEVyQ1RQSWlQSllPOTJHQzB5T1ZMUVQwVEdkYy1xSENMN21Yb0ZjMW1neVEzcC1oOEVkS1g5NVpYc0ttZzlSc2o3aGJ0bmFuSGNGSDVBLXdXemxFQ0N1UXMtd2lwTFlpcVM3cXJvVV9GY3V3UGRYWDROdjJtRlZtUQ?oc=5
+            - paragraph [ref=e1931]: AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion digitimes
+        - listitem [ref=e1932]:
+          - generic [ref=e914]: 2026-12-07 09:50
+          - generic [ref=e1933]:
+            - generic [ref=e1934]:
+              - generic [ref=e915]: 置顶
+              - generic [ref=e916]: 媒体
+              - generic [ref=e917]: Bloomberg.com
+              - generic [ref=e918]: 海外
+            - link "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns - Bloomberg.com" [ref=e1935] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMirwFBVV95cUxQdURuZ1Z6el9VejljbWxDR2lNTUpOLXpZUHZla1QxY25fYzhMdmVVOGFTN1RIaEJSMjJHZHFybERFZ19ia1VuQ194dTBhTGIxSl8xbWFJVG5PWFFmNmIwNkpqSDFFN0I3Zk94R0xlMVFKZXllbXAwV2xIb3dtQS0zTEc5X3hHRW9tU2w1YktHWEdLSDBXUURDR0hxQWIwVEhwelRiQi1zRUUwd1YzVFFN?oc=5
+            - paragraph [ref=e1936]: SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns Bloomberg.com
+        - listitem [ref=e1937]:
+          - generic [ref=e920]: 2026-12-07 09:33
+          - generic [ref=e1938]:
+            - generic [ref=e1939]:
+              - generic [ref=e921]: 媒体
+              - generic [ref=e922]: Yahoo Finance
+              - generic [ref=e923]: 海外
+            - link "Trump Says US Economy Needs ‘A Giant Rate Cut’ – But Markets See Another Fed Hike Coming This Week - Yahoo Finance" [ref=e1940] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMilwFBVV95cUxQRUJhWGxLWW9xSkNCZmY2WDlaMktYQ0ZnUER4dXplb3ROeE1lcHBtV1NMSEk2cXBxem5iX2s5aU83OWdIdVRIcWcySTRvM0pTNXpidXMtWWMwVkRNNFhjcW5sc2xnRVIzX2F6Y3djc2d5NzVpWG5uS1ljMXFIemVrb2NsTlFqZTNTZFNRQVhpUmc1Z0N4T2pR?oc=5
+            - paragraph [ref=e1941]: Trump Says US Economy Needs ‘A Giant Rate Cut’ – But Markets See Another Fed Hike Coming This Week Yahoo Finance
+        - listitem [ref=e1942]:
+          - generic [ref=e925]: 2026-12-07 09:15
+          - generic [ref=e1943]:
+            - generic [ref=e1944]:
+              - generic [ref=e926]: 媒体
+              - generic [ref=e927]: Bloomberg.com
+              - generic [ref=e928]: 海外
+            - link "Ringgit Seen Extending Drop as Chip Curbs, Fed Worries Mount - Bloomberg.com" [ref=e1945] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMisAFBVV95cUxNbTBINnhlQ1VqZlVEQ25nNHBOcEJ1UUc2clBsU3lhT0ZKVFR3dTRfajlGZmJPRjBGZmVaTnh4OE1sNjhvLUZZVXFXZ2IxQzhfcFBoRHhKdk1qU3Z1elpMT0RndEYxRU90WHRWNk9WSVBnaVRXUDN5dTlkemNUa1ZBVWNnYTZKN1lIVXlGV1hTUkZtbWxxc1pqNDRfSjdvUzRmdF95LWg4RWVKcGZrY3VLRg?oc=5
+            - paragraph [ref=e1946]: Ringgit Seen Extending Drop as Chip Curbs, Fed Worries Mount Bloomberg.com
+        - listitem [ref=e1947]:
+          - generic [ref=e930]: 2026-12-07 09:12
+          - generic [ref=e1948]:
+            - generic [ref=e1949]:
+              - generic [ref=e931]: 置顶
+              - generic [ref=e932]: 媒体
+              - generic [ref=e933]: 财联社
+              - generic [ref=e934]: 国内
+            - link "政策底已明确 情绪与资金如何回应？关注两场重要会议" [ref=e1950] [cursor=pointer]:
+              - /url: https://stock.eastmoney.com/news/11215,202612073948697044.html
+            - paragraph [ref=e1951]: 【政策底已明确 情绪与资金如何回应？关注两场重要会议】券商12月策略观点普遍认为政策底已经确立，情绪与资金面正在修复，跨年行情的条件初步具备，分歧则集中在幅度与节奏。配置上，科技成长成为共识，红利资产未被放弃，选股标准从股息率转向分红可持续性；时间点上，12月的验证窗口也相对明确，年底政治局会议与中央经济工作会议定调，月内美联储议息会议确认利率路径。
+        - listitem [ref=e1952]:
+          - generic [ref=e936]: 2026-12-07 08:40
+          - generic [ref=e1953]:
+            - generic [ref=e1954]:
+              - generic [ref=e937]: 置顶
+              - generic [ref=e938]: 媒体
+              - generic [ref=e939]: MS NOW
+              - generic [ref=e940]: 海外
+            - 'link "‘Good corporate citizen’: Blanche says Nvidia not targeted by probes - MS NOW" [ref=e1955] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMibkFVX3lxTE1NdFdiTXdFbGZXQzdSek9vZ3F2RV9CSUdNQTF1RHZTNkNOWmJBbTlHbk5IRHpBSzFLWG85Qk1fNXotakVfQW9JS0U4Vl9WZkoyNEwzWkllWWxQeVNwV1NjYk9wc2FYZjFUeWVBdjNR?oc=5
+            - paragraph [ref=e1956]: "‘Good corporate citizen’: Blanche says Nvidia not targeted by probes MS NOW"
+        - listitem [ref=e1957]:
+          - generic [ref=e942]: 2026-12-07 08:39
+          - generic [ref=e1958]:
+            - generic [ref=e1959]:
+              - generic [ref=e943]: 置顶
+              - generic [ref=e944]: 媒体
+              - generic [ref=e945]: The Washington Post
+              - generic [ref=e946]: 海外
+            - link "Trump’s commerce secretary draws growing scrutiny amid Nvidia probe - The Washington Post" [ref=e1960] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiogFBVV95cUxPaGw3c21ONVBNM2VGOVpQeGpjUDhlWDJ5UFc4VVFsa1hUazlkMlJ0YmJPQmhodV9sbWZna1F0OW5oNU9zU2lrNjZzbWZYb25pWmhmWWRncmRkYVdOcEM2Y2U5TXEzWWxCMUEzTzZlaVB6Rk12c1JFRVRsMHd5anRaS1ZORFpXUy1nLWRnblVwaDNSbWptZ3RqZ0pLYzFBNWhkT2c?oc=5
+            - paragraph [ref=e1961]: Trump’s commerce secretary draws growing scrutiny amid Nvidia probe The Washington Post
+        - listitem [ref=e1962]:
+          - generic [ref=e948]: 2026-12-07 08:36
+          - generic [ref=e1963]:
+            - generic [ref=e1964]:
+              - generic [ref=e949]: 媒体
+              - generic [ref=e950]: FOREX.com
+              - generic [ref=e951]: 海外
+            - 'link "US Dollar Outlook: The Fed may need to shake the tree - FOREX.com" [ref=e1965] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMioAFBVV95cUxOdUdqZXpQV0F2djJjcXZUSlBNUktmNHZCQmYyYjktdHVHZ3BVSXp0bDRBcGxuQnpwNmxQUWVybTB6Tm5VVGlJRkhPUVhlWnh0TzBOR3hWcF9HOEFjcTV4a3JfQ1BVUlVJd201ZVUtVG9ySDY0OVhLX2MtUkc3Y2lPaVZ5NE45UXMtUEZVN2tyUVRTdXYwS1doTnlOVnZIZTFY0gGsAUFVX3lxTE1rSTJEcm92S29QNVYyMnl1UFRjRGZlcHdHbTFBNEoxbXg3X1RiZ3R3b0tVS3Ffd0dGX0dRZmUtRk9kMUY4RF9NZV9nU1pSUEd4Um5uWTBlX2cwWFo5VG9xalVlNzhxTmNpU1BCYzNzdDA5c0E2Uk1nVkhfdEIyYXRXOXpmeXFKWjV0OGdJUzdyRFJ0QjR0QndQaWhEeHRxV1dVc3ZuTE0xNXdCSkc?oc=5
+            - paragraph [ref=e1966]: "US Dollar Outlook: The Fed may need to shake the tree FOREX.com"
+        - listitem [ref=e1967]:
+          - generic [ref=e953]: 2026-12-07 08:33
+          - generic [ref=e1968]:
+            - generic [ref=e1969]:
+              - generic [ref=e954]: 媒体
+              - generic [ref=e955]: The Hill
+              - generic [ref=e956]: 海外
+            - link "Trump blames Fed for ‘dead’ housing market, demands immediate major rate cut - The Hill" [ref=e1970] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMijAFBVV95cUxOam9HSUlVNGozXzFDWEZINlN1MHVxYkw4cHdCcUJpaWVYOUFXaEpyQWtkT3RQeHNMMVRGUXNGdEM5dDBHZjVFd1k5Z1ZnakYwOFAzZGU3elJJODNfb0F0UGdGQ3dOdUk3eFlMSlIyVmZldUI1VmhkWVNMYUFHYk5lckVqRG85b0c2a1A1QtIBkgFBVV95cUxPNnZHRzBoRWpKbEdhaTJlMjh6U1JNUkpxY19YMEFLNGRidmUzVzFuUkxzRy02M01OMEFfNE1EbnpzNEVjYXAzQVdEV1pMakVfLUVDV0dhbEZ5Q1AzZ1JoR1NxZ0dlNERTQXhQbm5pX1Q4YU9pRmMzUGhjVGMxeVllT3RPeFJmXzV3MWFmNUlhSGkzUQ?oc=5
+            - paragraph [ref=e1971]: Trump blames Fed for ‘dead’ housing market, demands immediate major rate cut The Hill
+        - listitem [ref=e1972]:
+          - generic [ref=e958]: 2026-12-07 08:30
+          - generic [ref=e1973]:
+            - generic [ref=e1974]:
+              - generic [ref=e959]: 媒体
+              - generic [ref=e960]: Yahoo Finance
+              - generic [ref=e961]: 海外
+            - link "U.S. stock index futures rise on Nvidia relief; Fed rate hike in focus - Yahoo Finance" [ref=e1975] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMilgFBVV95cUxNLXdnbnlTQ3hnc1cyV2FQTTdibVR0V0V0REt4aFRIMlI4V0huYTRDOFFXXzBfcURpS2pBTjlQX1RRRnAxS005T3Y2Mk95MGpWeFZOUTNzX3NvZ0pOMmpId1pmUWtKOE12UlA4cnBFWUNqbURNTC1YanlaY016U1BOOERvOVhmMnlZa1NOWExuVGhDM0dfWEE?oc=5
+            - paragraph [ref=e1976]: U.S. stock index futures rise on Nvidia relief; Fed rate hike in focus Yahoo Finance
+        - listitem [ref=e1977]:
+          - generic [ref=e963]: 2026-12-07 08:10
+          - generic [ref=e1978]:
+            - generic [ref=e1979]:
+              - generic [ref=e964]: 媒体
+              - generic [ref=e965]: Bloomberg.com
+              - generic [ref=e966]: 海外
+            - link "Bond Traders Guessing Fed’s Path in 2027 Are Casting a Wide Net - Bloomberg.com" [ref=e1980] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMitAFBVV95cUxOcXVQeWtQVEJEWDYxcDlBMDZvZmFfOWxXZ3JrWEhnbVhuLVB3TzVIZU53YzRMQXVIcHZuV1l1ZVlHOUNXdjk4WW8tYWRhamlEM1VibzBQbVFyNWc2Qy1vOVJsaGlxTXE0OTdRaGp0U2tXYUdLM1JtRlBOclptYzVTazdYUUtPMW5BM2twSWlZR3dyNjVRVEpkeVV2V2ZKUDZZM2FCM3RsTm1tUmtLa09XNjZtaHk?oc=5
+            - paragraph [ref=e1981]: Bond Traders Guessing Fed’s Path in 2027 Are Casting a Wide Net Bloomberg.com
+        - listitem [ref=e1982]:
+          - generic [ref=e968]: 2026-12-07 08:03
+          - generic [ref=e1983]:
+            - generic [ref=e1984]:
+              - generic [ref=e969]: 置顶
+              - generic [ref=e970]: 媒体
+              - generic [ref=e971]: 财联社
+              - generic [ref=e972]: 国内
+            - link "美联储利率决议前夕 特朗普再催大幅降息：美国利率太高了！" [ref=e1985] [cursor=pointer]:
+              - /url: https://stock.eastmoney.com/news/11722,202612073948669550.html
+            - paragraph [ref=e1986]: 【美联储利率决议前夕 特朗普再催大幅降息：美国利率太高了！】美联储政策制定者本周将召开利率决议，市场普遍预计该央行届时将加息。在这场会议即将到来之际，美国总统特朗普加大了对美联储的施压力度，要求大幅降低借贷成本。
+        - listitem [ref=e1987]:
+          - generic [ref=e974]: 2026-12-07 08:01
+          - generic [ref=e1988]:
+            - generic [ref=e1989]:
+              - generic [ref=e975]: 置顶
+              - generic [ref=e976]: 媒体
+              - generic [ref=e977]: WTVC
+              - generic [ref=e978]: 海外
+            - link "President Trump says tariffs funded relief for farmers at Clarksville rally - WTVC" [ref=e1990] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiswFBVV95cUxQb3FCYUtiamdEVElDWkg4NVdPSVEtd1o5b3JZMDVPeDlEU0x4WDRSd0U4ZXg3Q3FxVGZrNENfdEtNLXlieTRvOXpSN1lVNWFrNDlxakhWQ0xZZEVpdkJtTGVwaWpwTl9CUncyNW1Jcnd6UWx2NUtRMnJiNTVRbXgzdmpGSl9GZXVYZUhCRVI1VjlDU2h2dzYxejhGeWR5anR3cjA5TUFtX2tFMjA4LUZrVC1Nbw?oc=5
+            - paragraph [ref=e1991]: President Trump says tariffs funded relief for farmers at Clarksville rally WTVC
+        - listitem [ref=e1992]:
+          - generic [ref=e980]: 2026-12-07 08:00
+          - generic [ref=e1993]:
+            - generic [ref=e1994]:
+              - generic [ref=e981]: 媒体
+              - generic [ref=e982]: NBC News
+              - generic [ref=e983]: 海外
+            - link "Nvidia CEO Jensen Huang prepares for more congressional scrutiny - NBC News" [ref=e1995] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMivAFBVV95cUxNbkRwNmFmcXk5WmJQU0NaRWx3R3o5TWNqa3NzUlMxYVRlTmtsd0cyWmVYZ0l0SkxnajFfM0kzM0JUQTlWY0ZkNVc5c2lCN1VOZ2tPWEhrZUJwT2pKVE1BUVM2ODhUVHU4MkVFby1ERkZGMjBCSWlPaHk3SjRzSlNEakZEVlBLaDFiR0xIcXFyQmpNM2NnT25VRHJoNnFzUXo0aTZreUd1ZGNlajNvM0EtYWtYa0FsWjJ2SktyNg?oc=5
+            - paragraph [ref=e1996]: Nvidia CEO Jensen Huang prepares for more congressional scrutiny NBC News
+        - listitem [ref=e1997]:
+          - generic [ref=e985]: 2026-12-07 07:45
+          - generic [ref=e1998]:
+            - generic [ref=e1999]:
+              - generic [ref=e986]: 置顶
+              - generic [ref=e987]: 媒体
+              - generic [ref=e988]: Briefs Finance
+              - generic [ref=e989]: 海外
+            - link "EU Readies Probes of Anthropic and OpenAI After Summer AI Breaches - Briefs Finance" [ref=e2000] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMikgFBVV95cUxQcm9UQ3BNNjRoU1RFYVU4d05DZ3hkUkRTelQ1UGtuRzVfaHZNTDRxdVExeE8yTXlSeXFmYzBnTlhyQ1hTbmxQSnRMd0J6MzZ6SUo2SnlDdVdyaHhlYi1VMGhzcjZPRzJDVlA3TzFKU0NUbnhWQmV6UzQ3TXdsLUdQME42Y1JwSl9NUXVzeml3LVR6QQ?oc=5
+            - paragraph [ref=e2001]: EU Readies Probes of Anthropic and OpenAI After Summer AI Breaches Briefs Finance
+        - listitem [ref=e2002]:
+          - generic [ref=e991]: 2026-12-07 07:37
+          - generic [ref=e2003]:
+            - generic [ref=e2004]:
+              - generic [ref=e992]: 置顶
+              - generic [ref=e993]: 媒体
+              - generic [ref=e994]: BeInCrypto
+              - generic [ref=e995]: 海外
+            - link "SoftBank's Credit Risk Hits a 17-Year High. Is the OpenAI Bet Souring? - BeInCrypto" [ref=e2005] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiekFVX3lxTE8zUkoxdjBwaUk4ZXE5eXYxUU5SSUZKZzI5OThFUVJSbWs4dDlOREhtMEhZUGtBNGRhaWpRdk5aek1VVFRqSmVtc2I3Q1RiWl8yQld2MVdzdHdTZEdoU3B3WG1hYmhfRXYzZlQwci0ySmtScGpRZG9yU3h3?oc=5
+            - paragraph [ref=e2006]: SoftBank's Credit Risk Hits a 17-Year High. Is the OpenAI Bet Souring? BeInCrypto
+        - listitem [ref=e2007]:
+          - generic [ref=e997]: 2026-12-07 07:37
+          - generic [ref=e2008]:
+            - generic [ref=e2009]:
+              - generic [ref=e998]: 置顶
+              - generic [ref=e999]: 媒体
+              - generic [ref=e1000]: BeInCrypto
+              - generic [ref=e1001]: 海外
+            - 'link "OpenAI Revenue Hasn''t Grown in 2 Months: Why US Chip Stocks Are Falling Again - BeInCrypto" [ref=e2010] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMib0FVX3lxTE1ieC1jNmY1aDhvTFh0UDEwSkdmTTRtR2pJekFnX0xqR29KS01rQkZmOEw1V0lBd2F3ZWlJVHZaYy11ZTZXV09BNEZGUFdNM3NReWRJY2did0p4VGxKZTdmaW5ILUJOdXVLOURoQUpUUQ?oc=5
+            - paragraph [ref=e2011]: "OpenAI Revenue Hasn't Grown in 2 Months: Why US Chip Stocks Are Falling Again BeInCrypto"
+        - listitem [ref=e2012]:
+          - generic [ref=e1003]: 2026-12-07 07:32
+          - generic [ref=e2013]:
+            - generic [ref=e2014]:
+              - generic [ref=e1004]: 媒体
+              - generic [ref=e1005]: Bloomberg.com
+              - generic [ref=e1006]: 海外
+            - link "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes - Bloomberg.com" [ref=e2015] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5
+            - paragraph [ref=e2016]: Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes Bloomberg.com
+        - listitem [ref=e2017]:
+          - generic [ref=e1008]: 2026-12-07 07:31
+          - generic [ref=e2018]:
+            - generic [ref=e2019]:
+              - generic [ref=e1009]: 媒体
+              - generic [ref=e1010]: Al Jazeera
+              - generic [ref=e1011]: 海外
+            - link "Trump calls for ‘giant’ rate cut ahead of Federal Reserve meeting - Al Jazeera" [ref=e2020] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMHpRZEt2d3dEa0dnQUNhc2JpczBERmEtV184dThWRlYyb0hOWkhQSFVEY0hOZ0NiZTl4eFFrd0JrblRiM2FweC1SRjZMWUZidjZxbzQxOG5mYmtyUG9iR0d3cTVzNXVTMjBUWEpuX2pncVZROFdvVmpHb3pQM0Rabm1tUjlyX2lMSlJZQ3VpT1lVWjBISnNUaFhkR2VUQ2o2bm9GZkw3LWlkRkXSAbABQVVfeXFMUE41SFhhcGJMVWduV3lsSS12bjFRQ3YtNnJPb2NYZWowb0F2OGxydFMzVDZnOUdrUmlGZ2s3OGVOZk5OWWNQbjZBZFZwX0s3ZVVIdFREQU9ETWhzY1Qyc0Z2NHoyLWJ6dWFRRW85Q0pJU0thaWlSYTlIX2lqd3c4N29VWnNXbkJ1MDB5QXNlV1pFRFAtVFpFdGNoVkNTbHU0b1hFVnRCWWh0bDVHa0lRLXM?oc=5
+            - paragraph [ref=e2021]: Trump calls for ‘giant’ rate cut ahead of Federal Reserve meeting Al Jazeera
+        - listitem [ref=e2022]:
+          - generic [ref=e1013]: 2026-12-07 07:27
+          - generic [ref=e2023]:
+            - generic [ref=e2024]:
+              - generic [ref=e1014]: 媒体
+              - generic [ref=e1015]: Barron's
+              - generic [ref=e1016]: 海外
+            - link "Stock Futures Edge Higher Ahead of Historic 23-Hour Trading Launch and Fed Week - Barron's" [ref=e2025] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimAFBVV95cUxOc2FoNzZob2otakc0d2hNS2ZwdW9FZEMzMGZVS0NhdUl3TEtORkJxYlVIdElDenlwMk4wV0V2eHFUOW1UV1Ywa2R4cnRvMlJmR1QtZlR0eGlrcUtXSFFLOUNfUFQzODE4NXFreGJVUVlLVHl6QTZ0SzhVSkw5MHAyT0tIMlpFb2xFdjZPZFA0eHkyRDV6QXQ1TQ?oc=5
+            - paragraph [ref=e2026]: Stock Futures Edge Higher Ahead of Historic 23-Hour Trading Launch and Fed Week Barron's
+        - listitem [ref=e2027]:
+          - generic [ref=e1018]: 2026-12-07 07:08
+          - generic [ref=e2028]:
+            - generic [ref=e2029]:
+              - generic [ref=e1019]: 置顶
+              - generic [ref=e1020]: 媒体
+              - generic [ref=e1021]: The Defiant
+              - generic [ref=e1022]: 海外
+            - 'link "OpenAI Puts Revenue Ahead of User Growth in IPO Prep: CNBC - The Defiant" [ref=e2030] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMilgFBVV95cUxPT2hwQnh2aW1QTDlvMmJEUE9waVBtWnkyUmRwZWYxcVJhc25FSzNXdC05RnRhaWdmM2NzWTA1M3FwUHZNcXZHaFlSMlBGMGR0cXJpeTY0Szd5THdpNVMxUy1qN2VSTFpuVVZtaUV2bUpvZDNyU0k1clNwdGxQMUg5c3lmdGw5ZDRaMTEyMjEtMXlXam9rVHc?oc=5
+            - paragraph [ref=e2031]: "OpenAI Puts Revenue Ahead of User Growth in IPO Prep: CNBC The Defiant"
+        - listitem [ref=e2032]:
+          - generic [ref=e1024]: 2026-12-07 06:55
+          - generic [ref=e2033]:
+            - generic [ref=e2034]:
+              - generic [ref=e1025]: 媒体
+              - generic [ref=e1026]: Fortune
+              - generic [ref=e1027]: 海外
+            - link "Wall Street is worried the Fed is about to wreck the economy because it's relying on old data - Fortune" [ref=e2035] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiogFBVV95cUxOdkdYbmdoRDAydFFkc2ZncXU0R3Z2MlVhM1QyNERrMXJuSzh2SVlJaGhaYXAyaWVXSU1BYnNMeXE2NUVVSkJ2N2tEcmZCdE5ablNlLTFlc3pZTUdPZDJMV0pnT2k0X0czcDN1cGUwb04wQW9VU1hOaDRKYi1Ib3pCdkF6VW5rYVM4bTRmMFNaMThEV25zR0hjQjVUMDVrMzlLZ0E?oc=5
+            - paragraph [ref=e2036]: Wall Street is worried the Fed is about to wreck the economy because it's relying on old data Fortune
+        - listitem [ref=e2037]:
+          - generic [ref=e1029]: 2026-12-07 06:32
+          - generic [ref=e2038]:
+            - generic [ref=e2039]:
+              - generic [ref=e1030]: 置顶
+              - generic [ref=e1031]: 媒体
+              - generic [ref=e1032]: PYMNTS.com
+              - generic [ref=e1033]: 海外
+            - link "OpenAI Wants Workers Focused on Revenue Growth Ahead of IPO - PYMNTS.com" [ref=e2040] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiugFBVV95cUxQa21CWmVScDdRbXB1OUl4clg0VklIelQzZ2p4d2pZZHdDWlN6VnBkNXlyMUs4d0VieVdYWUh3MmhsdGMyM3BnSUxOa2tZY0hOd3o2SGp6RzJkamRHa3ptSkhqY2pkR0tlTmY5c3ViVjVRdDV6WVRMVU5PTzVBZExLOFdFM29Fd3J3SDFHMk5vRVlzY0JZc3hpTjYtVGVIVlhMV0hhVG5hOWctUzBiVTNiV3hDeU9GeTVUYVE?oc=5
+            - paragraph [ref=e2041]: OpenAI Wants Workers Focused on Revenue Growth Ahead of IPO PYMNTS.com
+        - listitem [ref=e2042]:
+          - generic [ref=e1035]: 2026-12-07 06:27
+          - generic [ref=e2043]:
+            - generic [ref=e2044]:
+              - generic [ref=e1036]: 媒体
+              - generic [ref=e1037]: FOREX.com
+              - generic [ref=e1038]: 海外
+            - 'link "Australian Dollar Outlook: RBA, Fed and US CPI Raise the Stakes for AUD/USD - FOREX.com" [ref=e2045] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMivAFBVV95cUxNdXMwZlV0VUNXal9YcFBUdmN0WldQYUduaDIza1FZdEhyVjYyTWItajI4cExkaS0wNzU3YXBoR2FYblk3ekxZbENnTHZfVWluMmdfZDItYjZrQVpGRmotcXFJOXZJNWlNSVByTGVFaFl6VExYYzU1bUJjZWZMaHhFZklKZnhUNjE0ZXdZSUdkU3JsY2JTNGREUEVFbHdiRlAyMTUyLTZUYXdtZVlhb0lRNTNqRzZJdU9xajA5c9IByAFBVV95cUxON01RS19LYzAzeDFvMU1wTEhzNTJyNlFaR0R5bC04M1BjU1RYX3FFNWR0X3RveVZyTU05dzFHckE5WmlxTTdIVnY1c0dEUmxUclQ1a3ZWV1VRMm5ubWdHUjVFekVENXhUOVdWMnpXYnJJVXZjOTBsWXR2NmFjR0Juc251dnJGeFdDeUlwWktwMkNpdmlNMTVUeWlBbGpJaTh1bG5QM2lxa3lLSC1sNXFOZkg0TWpVSDVta2hETURlVGN2MjFEbDJfSQ?oc=5
+            - paragraph [ref=e2046]: "Australian Dollar Outlook: RBA, Fed and US CPI Raise the Stakes for AUD/USD FOREX.com"
+        - listitem [ref=e2047]:
+          - generic [ref=e1040]: 2026-12-07 06:16
+          - generic [ref=e2048]:
+            - generic [ref=e2049]:
+              - generic [ref=e1041]: 置顶
+              - generic [ref=e1042]: 媒体
+              - generic [ref=e1043]: NeoTeo
+              - generic [ref=e1044]: 海外
+            - 'link "Nvidia China Chip Export Controls: Kennedy''s Proposal - NeoTeo" [ref=e2050] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMijAFBVV95cUxOeGdJR3VMMlJrMnd4QXk3TDE3Wmd4eUt2ZmVlandwRW4tLV9pTUh6bnRQUXA1aVcySWM4UWMyVVZCLU1nT3Rkd1VWVnZCMnhHWlUzSlo2QXY3cFNqWDJyUkJ2MkxmeHA3ckJBaVVyZFhHQ25ES0tHRk10RUJLVWtxanBCNVpUMHZ3NFZaMQ?oc=5
+            - paragraph [ref=e2051]: "Nvidia China Chip Export Controls: Kennedy's Proposal NeoTeo"
+        - listitem [ref=e2052]:
+          - generic [ref=e1046]: 2026-12-07 05:46
+          - generic [ref=e2053]:
+            - generic [ref=e2054]:
+              - generic [ref=e1047]: 置顶
+              - generic [ref=e1048]: 媒体
+              - generic [ref=e1049]: Bloomberg
+              - generic [ref=e1050]: 海外
+            - link "Fed, Bank of Canada to Kick Off Year-End Round of Rate Hikes - Bloomberg" [ref=e2055] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMirwFBVV95cUxOa3VGWUJKYllqaDFkXzBuZFlYa2V3WXF2dzVhbUdnYzFNODluRlRJeG5McEhwaXFBajZkUWRhQWdVVWFZY1J3bnlZb2FKQmpfemFOczM4cU5LejdleWlvZFZ5bi1MTTgwY2lKQWZpblo2QWg5LTZ3WlNESnMyWUlEa0lncE5GVTZXRUZOaFYzOXBDVmYtX2d6eEFQcDY5MkcyM1VrMlBZRUJLUUxnRGlF?oc=5
+            - paragraph [ref=e2056]: Fed, Bank of Canada to Kick Off Year-End Round of Rate Hikes Bloomberg
+        - listitem [ref=e2057]:
+          - generic [ref=e1052]: 2026-12-07 05:10
+          - generic [ref=e2058]:
+            - generic [ref=e2059]:
+              - generic [ref=e1053]: 媒体
+              - generic [ref=e1054]: investingLive
+              - generic [ref=e1055]: 海外
+            - link "Trump wants a giant Fed rate cut, but markets see 95%-plus odds of a hike this week - investingLive" [ref=e2060] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMivwFBVV95cUxPOVlTTFNyV3VaNndER2lEU0xjLWJzTnhmQXNzcUJZS1huX1BuM2dCX0E5TXdfSFFrOWNnd0ZabEczSFE4N0VTSVlaS19ZbTdQMFBPV1pEMi1nWElyektLbWt6S0xsV3BPcGw2MHNRVzhycHZVdFBZdERmak9KMVJoWTdmODAwQi1Ua053b3VfaGU2dFhhd0VMVnBtand4b1Q2TGJWamE5b2o0OENvLTFEMFlLckhGT3pnS2l3MWZOcw?oc=5
+            - paragraph [ref=e2061]: Trump wants a giant Fed rate cut, but markets see 95%-plus odds of a hike this week investingLive
+        - listitem [ref=e2062]:
+          - generic [ref=e1057]: 2026-12-07 04:36
+          - generic [ref=e2063]:
+            - generic [ref=e2064]:
+              - generic [ref=e1058]: 媒体
+              - generic [ref=e1059]: CNBC
+              - generic [ref=e1060]: 海外
+            - link "Jensen Huang’s congressional testimony deepens the Nvidia quandary. This is my plan for the stock - CNBC" [ref=e2065] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMihwFBVV95cUxQOUc0Q2NGOUFKcW9GNEVOU2JFY1cyTGRudHNrc0VMT3dVRURCMnByRzBpc3pXV2ZkOHA1cVM3U0tZU0NDU0xqcHJrX3g3UUcyTTZ5bzdua3loVzNJeE1oNnJpcXhhcTRNVG1uZUF1eGs3Q0dFS1UxWUVZQTIyeXAwRDB4MzBxVHM?oc=5
+            - paragraph [ref=e2066]: Jensen Huang’s congressional testimony deepens the Nvidia quandary. This is my plan for the stock CNBC
+        - listitem [ref=e2067]:
+          - generic [ref=e1062]: 2026-12-07 04:30
+          - generic [ref=e2068]:
+            - generic [ref=e2069]:
+              - generic [ref=e1063]: 置顶
+              - generic [ref=e1064]: 媒体
+              - generic [ref=e1065]: Barchart.com
+              - generic [ref=e1066]: 海外
+            - link "OpenAI Missed Big on Revenue. Investors Just Got Another Reason to Buy Anthropic Stock. - Barchart.com" [ref=e2070] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVWdqRHdraGxneTZMZ2l3Zk9fU1Q1bGZYQzJXZmR6U2NnTjRsWTRRaXhlRWVIcUtOQThpdUZCQ3hISHFyaHBKVmM0bmg5TEpaVXFHempJVXNlZVlPQXJzZmZXNGpIdGx4YlB3X1d2bHZVVTNYMGlJNVlTcWtSdVF2aENnRmlMUGxXMmRkaXdRNWc4NU9TUGdWcjJ2MzJPYm8xRHppNjA0Zy1Ja0ZHTG5WRk05ZnVlWUZERVNuYUw4VUFOX3M1T2dkLQ?oc=5
+            - paragraph [ref=e2071]: OpenAI Missed Big on Revenue. Investors Just Got Another Reason to Buy Anthropic Stock. Barchart.com
+        - listitem [ref=e2072]:
+          - generic [ref=e1068]: 2026-12-07 04:12
+          - generic [ref=e2073]:
+            - generic [ref=e2074]:
+              - generic [ref=e1069]: 置顶
+              - generic [ref=e1070]: 媒体
+              - generic [ref=e1071]: CNBC
+              - generic [ref=e1072]: 海外
+            - link "No evidence Huang, Nvidia committed a crime but investigation continues, Attorney General Todd Blanche says - CNBC" [ref=e2075] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWXJITkI5LW9FVXpMUWEyNGdJelFwM0gwblp4eTdJRUlyY0ktc2xManVtRkVPZl9QZF9XdVZ6WWdIbzF4al9qYXFVZ1JZbTZiOWZWVjNpTDFRY21QUG5PT3YyNzVfNGhPMDlGNVF6TE9UU3l5c2ZEUlRCemJ3YXBrX0pTeHdITWd2dzNYWEtIbTlnTC1ka2NOelNBN2pFbHNmUkgwZjJfdWXSAa4BQVVfeXFMT3FsMVROOTdzM1hsdXN4dlBnam5vQmYzdnUwa1BkVERzQTc5Y244amRGTVdnbVIzNlFWcXQ3YUJtUXhTa2lXYkVuaGptc1drTGNnRzNIYW9zQVlSNFVkYUVmaG50NEE4VVR1S0FwcDFhOWY3eVlZdVRxSUVZOXhJckkyNE5RYXdlaEg2WElVSElhX0R0WjQ3aXlUcTg1REp6SHZYUXJxNUNJZXBDU0ln?oc=5
+            - paragraph [ref=e2076]: No evidence Huang, Nvidia committed a crime but investigation continues, Attorney General Todd Blanche says CNBC
+        - listitem [ref=e2077]:
+          - generic [ref=e1074]: 2026-12-07 03:30
+          - generic [ref=e2078]:
+            - generic [ref=e2079]:
+              - generic [ref=e1075]: 媒体
+              - generic [ref=e1076]: Yahoo Finance
+              - generic [ref=e1077]: 海外
+            - link "Investors expect the Fed to pencil in about 2 hikes for 2027 — more would be ‘a hawkish signal,’ a top economist says - Yahoo Finance" [ref=e2080] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimgFBVV95cUxOOEREbEV6N2w2Mm1ZYldqLU9jTzduNTlLSnpBNTlNV2taMUt1X3pFbzBWdUQ2eWl2MlVNV2s2bWpHdmROaFhqVGZSLTRIcUhQdzZvWnk3bEE4RkFFM2Y4eFlma25veWJ3aXZQZjdYUU01M05GM3pMOGVaTnFRS1MydE9ONzBIWmFQMGExNE9UV3dxVm5iOThuRDl3?oc=5
+            - paragraph [ref=e2081]: Investors expect the Fed to pencil in about 2 hikes for 2027 — more would be ‘a hawkish signal,’ a top economist says Yahoo Finance
+        - listitem [ref=e2082]:
+          - generic [ref=e1079]: 2026-12-07 02:15
+          - generic [ref=e2083]:
+            - generic [ref=e2084]:
+              - generic [ref=e1080]: 置顶
+              - generic [ref=e1081]: 媒体
+              - generic [ref=e1082]: WTOC
+              - generic [ref=e1083]: 海外
+            - link "Another lawsuit challenges Effingham County zoning rules tied to OpenAI data center - WTOC" [ref=e2085] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiswFBVV95cUxNbjU5UzlVNXBPR2ctT2VRT0UxbG00eEUwR1VYRFpzR1Yzak5rU1d3R1lSQzRSRkYtZVUwdWh6Q1VVOEZLcEpTV1pBcU1FOXlyYl90Q3JlZXhKdllOTFhPUlV1WThQa0QycmlkNXBFdkhsaXhUZVcwRUYwZ2RHSmFpY214SW9QNml5M3AwYkZPQ0IzQmhoOGF6RlJIb1liR0w0dFpkN3JKLXJlV2RaaXBXdlA2a9IBxwFBVV95cUxPcmR6aWxOVVM0cExhQ3VSMDAyVlJwaW9SZVV2VWZKNWg4bEFqS2R5QjFkc1A3ZVNSM0dEbjZGbGhZUnVSVWtVS0VoZkVVUnFYN3E3d05PWjFma2h4SzRtWkRLZDZTTHp4OEVXLUl4U3pBeTVvcjhvaXVHSjEyeFFWUVpkRk9lTkY3LUVtLTBNeFAwNl9OQXE4MVc2bVFGXzY3VC1RNGdrVFBzc2g0cm5la1FZbmhGek1sYldhZmc5TFVoa2JQb3M4?oc=5
+            - paragraph [ref=e2086]: Another lawsuit challenges Effingham County zoning rules tied to OpenAI data center WTOC
+        - listitem [ref=e2087]:
+          - generic [ref=e1085]: 2026-12-07 02:09
+          - generic [ref=e2088]:
+            - generic [ref=e2089]:
+              - generic [ref=e1086]: 媒体
+              - generic [ref=e1087]: NBC News
+              - generic [ref=e1088]: 海外
+            - link "Trump demands ‘giant’ Fed rate cut, days before an expected hike - NBC News" [ref=e2090] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaUtZM21TTHk5QWptNThLc0xoeTUtUmJ0dXpQZWdHWWZrdkxwTEFnNVdmenptdGVFTUdIQTVOc29aX1pRYVc2bWN3eG9PUFN3OUYxNy1UZnktd1JYR0sydF9Na1l4emZhMENacWVodWdFWDIySjYxNGhCX2ltdElnWmpKVXlsbkVTNV8xdkJQRDZjTldzNWN1eTU5V0xQRWFoR2hCOFZjRk5WNjA?oc=5
+            - paragraph [ref=e2091]: Trump demands ‘giant’ Fed rate cut, days before an expected hike NBC News
+        - listitem [ref=e2092]:
+          - generic [ref=e1090]: 2026-12-07 01:00
+          - generic [ref=e2093]:
+            - generic [ref=e2094]:
+              - generic [ref=e1091]: 媒体
+              - generic [ref=e1092]: Chattanooga Times Free Press
+              - generic [ref=e1093]: 海外
+            - 'link "Astronomy Column: Feds approve SpaceX’s data center in space - Chattanooga Times Free Press" [ref=e2095] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbVlQTGxUVnNFWmcwN21ockFUbDlOU0p0bFdZWi1rWXNGRXZ0bHZSMW82TkNRV3JVY1VvQmJKTWtiV2V4YzloUmpac1hiRldRbUFjYmlHYTlnRVFTaTVzbkt5RWFhWEtrOC1oRnRCMnpNNVFqdkFlZWZhUEJjOGt6YWZRR0gxSUY4UnMzZ0NUZ2FmQ1AwdU5FcE1PbHZ3ODR3SVlRLVpKbnZTRlU?oc=5
+            - paragraph [ref=e2096]: "Astronomy Column: Feds approve SpaceX’s data center in space Chattanooga Times Free Press"
+        - listitem [ref=e2097]:
+          - generic [ref=e1095]: 2026-12-07 00:14
+          - generic [ref=e2098]:
+            - generic [ref=e2099]:
+              - generic [ref=e1096]: 媒体
+              - generic [ref=e1097]: Yahoo Finance
+              - generic [ref=e1098]: 海外
+            - link "Trump Demands Fed Make ‘Giant’ Rate Cut Ahead of Expected Hike - Yahoo Finance" [ref=e2100] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMimAFBVV95cUxPR1hDcGY4WDhpdXpqcUY1TUZocGJaWnBoT3pSYWt0RXdCQ3c5UFZkU2VfTVhaRzFtb3dQVUlfeEp3UVJMWEV3SWgwVUJxSEI1ZF93cTFRVlJoZWFaeERSWG9XZWY4RXB3WE4xd0NlTS1TOGZtVWp4bzN3c3hER0ZUbUhzVFQ2dnVROWh1a2h5X1FOMUFwZjVzYw?oc=5
+            - paragraph [ref=e2101]: Trump Demands Fed Make ‘Giant’ Rate Cut Ahead of Expected Hike Yahoo Finance
+        - listitem [ref=e2102]:
+          - generic [ref=e1100]: 2026-12-06 23:56
+          - generic [ref=e2103]:
+            - generic [ref=e2104]:
+              - generic [ref=e1101]: 置顶
+              - generic [ref=e1102]: 媒体
+              - generic [ref=e1103]: Yahoo Finance
+              - generic [ref=e1104]: 海外
+            - link "Arm Holdings’ New AI Chip Brings a Margin Test for Jim Cramer’s Pick - Yahoo Finance" [ref=e2105] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMilgFBVV95cUxNZlFLVWx0V1ViWGJURGtHY3ZEb3NWMGdwVmZ5NzdXX3o4NmM3cTdKaklWdXRXV0hZejhyRWEweDQxS1FIUzF4YXB0UnhRUnN6WHJ0eTk5Y0JsX2FzT29ScDBsVnlWbTFhbHRwQXFWSGRPRGtXQ2Q4Y2x4eE1Zc3hubWhPak5CTTNKc1Q4NEVCbzZZUjdpYnc?oc=5
+            - paragraph [ref=e2106]: Arm Holdings’ New AI Chip Brings a Margin Test for Jim Cramer’s Pick Yahoo Finance
+        - listitem [ref=e2107]:
+          - generic [ref=e1106]: 2026-12-06 23:51
+          - generic [ref=e2108]:
+            - generic [ref=e2109]:
+              - generic [ref=e1107]: 置顶
+              - generic [ref=e1108]: 媒体
+              - generic [ref=e1109]: Yahoo Finance
+              - generic [ref=e1110]: 海外
+            - 'link "NVIDIA (NVDA): Record Revenue, Leadership Turmoil, and a Falling Entry Price - Yahoo Finance" [ref=e2110] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMipAFBVV95cUxOM0t6MGZyTzNVUUlabTNEc0Q4NWxTd0ljaHQ3amxqd3ZPVjd3b1pDMmhwYnNDS3QzdTZfOEJXZWFZYTdnek5TNFo0dnJVN0RfbklmX29oMVRIY2FMSXJmelBDUFV1TVpqXzFlLU12dzdFcFpSYjQyNkRoQWxkRW9YZ21KMTg4Mkhha1hEbTVXdWxGRzJBZkN3NlMxbkJtNVdFRDRGZQ?oc=5
+            - paragraph [ref=e2111]: "NVIDIA (NVDA): Record Revenue, Leadership Turmoil, and a Falling Entry Price Yahoo Finance"
+        - listitem [ref=e2112]:
+          - generic [ref=e1112]: 2026-12-06 23:20
+          - generic [ref=e2113]:
+            - generic [ref=e2114]:
+              - generic [ref=e1113]: 置顶
+              - generic [ref=e1114]: 媒体
+              - generic [ref=e1115]: 联合早报
+              - generic [ref=e1116]: 国内
+            - link "美司法部调查英伟达 称未发现黄仁勋犯罪 - 联合早报" [ref=e2115] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMia0FVX3lxTE1CT3RNd1lPZTNzUGlYbjZvclJUSXo4SUE3cnNzc2xUTmZLLXJOTFBPWEFlODFHSWxLWktIMUFDNExzQmRpX25CTDBHQ3VqMDB3ckhLbEpnN2lLeEZrT3V3dFNGNjZkeUw1M0JJ?oc=5
+            - paragraph [ref=e2116]: 美司法部调查英伟达 称未发现黄仁勋犯罪 联合早报
+        - listitem [ref=e2117]:
+          - generic [ref=e1118]: 2026-12-06 22:53
+          - generic [ref=e2118]:
+            - generic [ref=e2119]:
+              - generic [ref=e1119]: 置顶
+              - generic [ref=e1120]: 媒体
+              - generic [ref=e1121]: TIKR.com
+              - generic [ref=e1122]: 海外
+            - link "OpenAI’s CFO Annualized Its Ad Revenue Off “One Day.” That’s a Problem for Microsoft’s Biggest AI Stake - TIKR.com" [ref=e2120] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaHJKcTlISG01M2hhdVo3OURaamJWc0VOQjYzODdBaHFpSmRKdmtzTmdzcW92VTA5c3d5bUd0blRxV3F1WDFVMC1DdlVyLVViZ3dLa0Q3dVVXbWNqSlhudl9zLTFWa2ptY1drRDUyM3ZSZjlpYkxmNDZKZzdKVEZhQUMyTHh6WjR3TlRnQ2NubG82NXhxVHdRMHpMOTdKNWs3cGpSSmtRak8wM0hNTU5hLUJyOXBWZ0pnVFB2NVo4Q1M?oc=5
+            - paragraph [ref=e2121]: OpenAI’s CFO Annualized Its Ad Revenue Off “One Day.” That’s a Problem for Microsoft’s Biggest AI Stake TIKR.com
+        - listitem [ref=e2122]:
+          - generic [ref=e1124]: 2026-12-06 22:40
+          - generic [ref=e2123]:
+            - generic [ref=e2124]:
+              - generic [ref=e1125]: 置顶
+              - generic [ref=e1126]: 媒体
+              - generic [ref=e1127]: CNN
+              - generic [ref=e1128]: 海外
+            - 'link "Senator Kennedy: ''Congress may have to take away Mr. Lutnick''s authority over export controls'' - CNN" [ref=e2125] [cursor=pointer]':
+              - /url: https://news.google.com/rss/articles/CBMihgFBVV95cUxNMFJ2RzE2NFdZdjFSTjZWQkxGVkw3cDNUUFM5aGx3OXZzUjNmdG9GSWcyZ0tXbkhKTWIyTUsyeHhsNVM3aldrd1VVbzRjNVRpQnpyZ0Nfa1FsU2VwNlUya2F3U040ZmJ5TkVKWWxkd3lGWHY2ZmFKTUFfUlV0SkxXX2x6NE1zQQ?oc=5
+            - paragraph [ref=e2126]: "Senator Kennedy: 'Congress may have to take away Mr. Lutnick's authority over export controls' CNN"
+        - listitem [ref=e2127]:
+          - generic [ref=e1130]: 2026-12-06 20:26
+          - generic [ref=e2128]:
+            - generic [ref=e2129]:
+              - generic [ref=e1131]: 置顶
+              - generic [ref=e1132]: 媒体
+              - generic [ref=e1133]: 联合早报
+              - generic [ref=e1134]: 国内
+            - link "中国AI企业智谱被指靠英伟达晶片训练模型 美议员拟收紧出口管制 - 联合早报" [ref=e2130] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMia0FVX3lxTE9LenNDQUI5WHpkUm43UEgxVHVWeUdLdnIyQjhRYVNvd3ZYNVFZTjBQWlA3RVRDcHVXcGc5OHBwbGtIRm1IaVBpQ1hEcTlhUHNaZUZUSEt0ZGdpRlpBLUxyV2hWVFNHNjdjU2Zj?oc=5
+            - paragraph [ref=e2131]: 中国AI企业智谱被指靠英伟达晶片训练模型 美议员拟收紧出口管制 联合早报
+        - listitem [ref=e2132]:
+          - generic [ref=e1136]: 2026-12-06 20:11
+          - generic [ref=e2133]:
+            - generic [ref=e2134]:
+              - generic [ref=e1137]: 置顶
+              - generic [ref=e1138]: 媒体
+              - generic [ref=e1139]: 财联社
+              - generic [ref=e1140]: 国内
+            - link "【早报】英伟达业绩全线超预期，临时CEO最新发声；标普500指数，创9月以来最长连跌；荣盛发展、*ST华幸拉响退市警报 - 财联社" [ref=e2135] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMiSEFVX3lxTE95NEZzMDhKQnFaanoybjBtbXBiN1pqc1hkNkRkVmNXZHE2UldFSWFWY2o4Rl9BUHUwQk9aSGdCQl92SmljTjkzdg?oc=5
+            - paragraph [ref=e2136]: 【早报】英伟达业绩全线超预期，临时CEO最新发声；标普500指数，创9月以来最长连跌；荣盛发展、*ST华幸拉响退市警报 财联社
+        - listitem [ref=e2137]:
+          - generic [ref=e1142]: 2026-12-06 17:00
+          - generic [ref=e2138]:
+            - generic [ref=e2139]:
+              - generic [ref=e1143]: 媒体
+              - generic [ref=e1144]: thenational.co.za
+              - generic [ref=e1145]: 海外
+            - link "US Federal Reserve expected to raise rates as inflation bites - thenational.co.za" [ref=e2140] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMipwFBVV95cUxNZTFJMUVBd21qZ0NDUGRSRzRSREZScFpnWThWUF9sd1k4WDdMa20zdEN2THV3MVdCeVFvNmpvclptdC04NlhsblZVSF91RXJzTXpwNFRQVlEyQ0x4aXpvU0Z6c25hWkNEbVNxT1BVR3RtRlUwWGpFVHl5Y3Y0V0owd1k4MzFOMkliOFVTdENpdlNCdzl6R19PYmoxS2huRllhMzZFd2Fscw?oc=5
+            - paragraph [ref=e2141]: US Federal Reserve expected to raise rates as inflation bites thenational.co.za
+        - listitem [ref=e2142]:
+          - generic [ref=e1147]: 2026-12-06 13:45
+          - generic [ref=e2143]:
+            - generic [ref=e2144]:
+              - generic [ref=e1148]: 置顶
+              - generic [ref=e1149]: 媒体
+              - generic [ref=e1150]: OnlineKhabar English News
+              - generic [ref=e1151]: 海外
+            - link "How export controls on Nvidia chips are supposed to work to protect US national security - OnlineKhabar English News" [ref=e2145] [cursor=pointer]:
+              - /url: https://news.google.com/rss/articles/CBMie0FVX3lxTE51VVV2QVViQkZ0WDh2elQtT0J2aHNucnBidjNENF8ycTQ5ZFZOUjB5V2RiUzlsMXZBR0FVRWR0czF4OFY3UDg4MlBsRFRuQ2E5b2V4WGk4cFVXNTVlcDRlZ296LUVYY2NfSlBMaXllNUtmTWNrTjJxdVhsaw?oc=5
+            - paragraph [ref=e2146]: How export controls on Nvidia chips are supposed to work to protect US national security OnlineKhabar English News
+      - button "消息源状态（15/15 可用）" [ref=e2147]:
+        - img [ref=e74]
+        - text: 消息源状态（15/15 可用）
+      - paragraph [ref=e2148]: 口径：只收「可能影响股市」的消息（政策与规则变化、产业链关键公司的业绩与事件、价格与供需突变、 跨境管制、宏观数据与货币动作），不含涨跌播报、盘面点评与娱乐社会新闻。 海外源经本机代理抓取，代理不可用时只保留国内源并在上方标注，不会把「没抓到」当成「没消息」。 消息原文以链接为准，本页只做筛选与时间排序，不构成投资建议。

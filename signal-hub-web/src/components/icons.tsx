@@ -62,3 +62,13 @@ export const LimitCycleIcon = (p: P) => (
     <path d="M3 7l3-3 3 2 3-4 3 3 3-2 3 1" />
   </Svg>
 );
+
+/** 大消息雷达：发散的信号弧 */
+export const RadarIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 12l7-4" />
+    <path d="M12 3a9 9 0 1 0 9 9" />
+    <path d="M12 7a5 5 0 1 0 5 5" />
+    <circle cx="12" cy="12" r="1.2" />
+  </Svg>
+);

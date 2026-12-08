@@ -12,6 +12,7 @@ const EtfVolume = lazy(() => import('./pages/EtfVolume').then((module) => ({ def
 const BloggerPosts = lazy(() => import('./pages/BloggerPosts').then((module) => ({ default: module.BloggerPosts })));
 const LhbTraders = lazy(() => import('./pages/LhbTraders').then((module) => ({ default: module.LhbTraders })));
 const LimitCycle = lazy(() => import('./pages/LimitCycle').then((module) => ({ default: module.LimitCycle })));
+const NewsRadar = lazy(() => import('./pages/NewsRadar').then((module) => ({ default: module.NewsRadar })));
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
                       {/* 指数总览 / 板块趋势已下线：根路径指向发文页，旧书签回落到首页避免空白 */}
                       <Route path="/" element={<Navigate to="/blogger" replace />} />
                       <Route path="/sectors" element={<Navigate to="/blogger" replace />} />
+                      <Route path="/news-radar" element={<NewsRadar />} />
                       <Route path="/limit-cycle" element={<LimitCycle />} />
                       <Route path="/institutions" element={<InstitutionPositions />} />
                       <Route path="/etf-volume" element={<EtfVolume />} />

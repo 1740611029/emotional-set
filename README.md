@@ -23,10 +23,10 @@ pip install -r requirements.txt
 python start.py
 ```
 
-打开 <http://127.0.0.1:8000>。也可用 `启动.bat`（Windows）或 `start.sh`（macOS/Linux）。
-重复双击不再报端口冲突：启动会先接管 8000，上一次的实例若没关，会先结束它再启动。
+打开 <http://127.0.0.1:6789>。也可用 `启动.bat`（Windows）或 `start.sh`（macOS/Linux）。
+重复双击不再报端口冲突：启动会先接管 6789，上一次的实例若没关，会先结束它再启动。
 
-环境变量：`HOST`（默认 `127.0.0.1`）、`PORT`（默认 `8000`）、`REFRESH_SECONDS`（默认 `30`）。
+环境变量：`HOST`（默认 `127.0.0.1`）、`PORT`（默认 `6789`）、`REFRESH_SECONDS`（默认 `30`）。
 
 ## 什么时候会刷新数据（index-signals / sector-trends 已于 2026-12-03 停止生成）
 
@@ -79,7 +79,7 @@ python -m server
 cd signal-hub-web && npm install && npm run dev   # http://localhost:5173
 ```
 
-`vite.config.ts` 已把 `/api` 代理到 `http://127.0.0.1:8000`，可用 `API_TARGET` 覆盖。
+`vite.config.ts` 已把 `/api` 代理到 `http://127.0.0.1:6789`，可用 `API_TARGET` 覆盖。
 
 ## 数据与刷新机制
 

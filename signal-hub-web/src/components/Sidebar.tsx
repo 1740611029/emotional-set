@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import type { ComponentType, SVGProps } from 'react';
-import { InstitutionIcon, VolumeIcon, PostIcon, LhbIcon, LimitCycleIcon } from './icons';
+import { InstitutionIcon, VolumeIcon, PostIcon, LhbIcon, LimitCycleIcon, RadarIcon } from './icons';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -27,6 +27,11 @@ export const navGroups: NavGroup[] = [
   {
     section: '博主动态',
     items: [{ key: 'blogger', label: '【全能的野人】发文', to: '/blogger', icon: PostIcon }],
+  },
+  {
+    // 独立「消息」板块，位置紧随博主动态；只读产物，不参与任何信号计算
+    section: '消息',
+    items: [{ key: 'news-radar', label: '消息雷达', to: '/news-radar', icon: RadarIcon }],
   },
   {
     section: '情绪',

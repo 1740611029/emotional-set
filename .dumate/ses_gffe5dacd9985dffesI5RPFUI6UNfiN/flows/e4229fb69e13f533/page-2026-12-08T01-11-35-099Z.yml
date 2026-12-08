@@ -1,0 +1,58 @@
+- generic [active]:
+  - generic:
+    - generic:
+      - complementary [ref=e1]:
+        - generic [ref=e3]:
+          - generic [ref=e4]: S
+          - generic [ref=e5]:
+            - heading "SignalHub" [level=1] [ref=e6]
+            - paragraph [ref=e7]: 信号指标中心
+        - navigation [ref=e8]:
+          - generic [ref=e9]:
+            - generic [ref=e10]: 博主动态
+            - link "【全能的野人】发文" [ref=e11] [cursor=pointer]:
+              - /url: /blogger
+              - img [ref=e12]
+              - text: 【全能的野人】发文
+          - generic [ref=e15]:
+            - generic [ref=e16]: 消息
+            - link "消息雷达" [ref=e17] [cursor=pointer]:
+              - /url: /news-radar
+              - img [ref=e18]
+              - text: 消息雷达
+          - generic [ref=e23]:
+            - generic [ref=e24]: 情绪
+            - link "连板周期" [ref=e25] [cursor=pointer]:
+              - /url: /limit-cycle
+              - img [ref=e26]
+              - text: 连板周期
+          - generic [ref=e29]:
+            - generic [ref=e30]: 龙虎榜
+            - link "龙虎榜知名游资" [ref=e31] [cursor=pointer]:
+              - /url: /lhb
+              - img [ref=e32]
+              - text: 龙虎榜知名游资
+          - generic [ref=e35]:
+            - generic [ref=e36]: 量能
+            - link "ETF 放量" [ref=e37] [cursor=pointer]:
+              - /url: /etf-volume
+              - img [ref=e38]
+              - text: ETF 放量
+          - generic [ref=e40]:
+            - generic [ref=e41]: 机构持仓
+            - link "机构多空单" [ref=e42] [cursor=pointer]:
+              - /url: /institutions
+              - img [ref=e43]
+              - text: 机构多空单
+        - generic [ref=e46]:
+          - generic [ref=e49]: 系统状态
+          - paragraph [ref=e50]: 数据实时同步中
+      - main:
+        - generic [ref=e51]:
+          - generic:
+            - generic:
+              - generic:
+                - heading "消息雷达" [level=2] [ref=e52]
+                - generic [ref=e53]: "|"
+                - generic [ref=e54]: "--"
+        - generic [ref=e55]: 加载中…

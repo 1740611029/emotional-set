@@ -103,7 +103,7 @@ class MarketScheduler:
         # 2026-11-27：启动不再阻塞在补齐上。
         # 旧实现把 ensure_fresh_data 直接放在 startup 里同步跑；源尚未定稿（盘后当天
         # 数据未发布）时机构持仓要把 6 年窗口（727 个交易日）重算一遍，其余四条线
-        # 也在反复重试，十几分钟都走不完，uvicorn 迟迟不监听 8000，start.py 等 60 秒
+        # 也在反复重试，十几分钟都走不完，uvicorn 迟迟不监听端口，start.py 等 60 秒
         # 后放弃打开浏览器，用户看到的就是“启动不起来”。
         # 现在服务立刻监听、页面先用上一版产物出图，补齐转后台，完成后再失效缓存。
         self._bootstrap_task = asyncio.create_task(

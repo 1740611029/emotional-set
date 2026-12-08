@@ -1,7 +1,7 @@
 """一键启动：接管端口 → 检查依赖 → 必要时构建前端 → 启动数据服务。
 
 用法：
-    python start.py               # 默认 127.0.0.1:8000
+    python start.py               # 默认 127.0.0.1:6789
     PORT=8080 python start.py     # 指定端口
     python start.py --restart     # 兼容旧用法，等同默认（启动前结束占用者）
     python start.py --no-kill     # 安全模式：端口被占用时只提示，不结束占用进程
@@ -383,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     host = os.environ.get("HOST", "127.0.0.1")
-    raw_port = os.environ.get("PORT", "8000")
+    raw_port = os.environ.get("PORT", "6789")
     try:
         port = int(raw_port)
     except ValueError:

@@ -1,0 +1,53 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: S
+      - generic [ref=e8]:
+        - heading "SignalHub" [level=1] [ref=e9]
+        - paragraph [ref=e10]: 信号指标中心
+    - navigation [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: 博主动态
+        - link "【全能的野人】发文" [ref=e14] [cursor=pointer]:
+          - /url: /blogger
+          - img [ref=e15]
+          - text: 【全能的野人】发文
+      - generic [ref=e18]:
+        - generic [ref=e19]: 消息
+        - link "消息雷达" [ref=e20] [cursor=pointer]:
+          - /url: /news-radar
+          - img [ref=e21]
+          - text: 消息雷达
+      - generic [ref=e26]:
+        - generic [ref=e27]: 情绪
+        - link "连板周期" [ref=e28] [cursor=pointer]:
+          - /url: /limit-cycle
+          - img [ref=e29]
+          - text: 连板周期
+      - generic [ref=e32]:
+        - generic [ref=e33]: 龙虎榜
+        - link "龙虎榜知名游资" [ref=e34] [cursor=pointer]:
+          - /url: /lhb
+          - img [ref=e35]
+          - text: 龙虎榜知名游资
+      - generic [ref=e38]:
+        - generic [ref=e39]: 量能
+        - link "ETF 放量" [ref=e40] [cursor=pointer]:
+          - /url: /etf-volume
+          - img [ref=e41]
+          - text: ETF 放量
+      - generic [ref=e43]:
+        - generic [ref=e44]: 机构持仓
+        - link "机构多空单" [ref=e45] [cursor=pointer]:
+          - /url: /institutions
+          - img [ref=e46]
+          - text: 机构多空单
+    - generic [ref=e49]:
+      - generic [ref=e52]: 系统状态
+      - paragraph [ref=e53]: 数据实时同步中
+  - main [ref=e54]:
+    - generic [ref=e58]:
+      - heading "消息雷达" [level=2] [ref=e59]
+      - generic [ref=e60]: "|"
+      - generic [ref=e61]: "--"
+    - generic [ref=e63]: 加载中…

@@ -1,0 +1,22 @@
+==========================================================
+  SignalHub 数据服务  http://127.0.0.1:8000/
+  解释器 Python 3.13.15（D:\A2项目\emotional-set\.venv\Scripts\python.exe）
+  启动即检查落后数据并补齐；盘中每 10 分钟复查一次
+  首次启动若缺少原始数据，会先拉取指数与板块日线
+==========================================================
+[progress] ready 数据已覆盖最近交易日 2026-12-07
+INFO:     127.0.0.1:57078 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57091 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57091 - "GET /assets/index-CDmn5M0c.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57091 - "GET /api/blogger/posts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57093 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57094 - "POST /api/blogger/present HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57096 - "GET /assets/ui-BHvztet2.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57095 - "GET /assets/BloggerPosts-DJ0TFHOM.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57095 - "GET /api/blogger/posts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57095 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57095 - "POST /api/blogger/present HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57160 - "GET /api/blogger/posts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57161 - "POST /api/blogger/present HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57282 - "GET /api/blogger/posts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57283 - "POST /api/blogger/present HTTP/1.1" 200 OK

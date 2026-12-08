@@ -33,6 +33,7 @@ from .lhb import (
     trader_detail as lhb_trader_detail,
 )
 from .limit_cycle import load_payload as limit_cycle_payload
+from .news_radar import load as news_radar_load
 from .scheduler import MarketScheduler
 from .stock_daily import load_daily as stock_daily_load
 from .snapshot import SnapshotStore, now_iso
@@ -68,6 +69,19 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+@app.get("/api/news-radar")
+def news_radar_api(
+    limit: int = Query(100, ge=1, le=200),
+    region: str | None = Query(None),
+    min_rank: int = Query(1, ge=1, le=3),
+):
+    """国内外「会影响股市」的消息（只读产物，不抓取、不参与信号计算）。
+
+    min_rank: 1=含公司公告级 2=去掉公告级 3=只看置顶级。
+    """
+    return news_radar_load(limit=limit, region=region, min_rank=min_rank)
 
 
 @app.get("/api/health")
