@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-07",
-  "generated_at": "2026-12-08T15:57:37",
+  "as_of": "2026-12-15",
+  "generated_at": "2026-12-16T08:55:12",
   "algorithm_version": "etf-volume-spike-v1.2",
   "threshold_amount": 10000000000.0,
   "cluster_gap_days": 2,
@@ -933,6 +933,27 @@
       "etf_codes": ["588000", "159915"],
       "total_amount": 26053544021.0,
       "state": "下跌底部区"
+    },
+    {
+      "date": "2026-12-08",
+      "level": "L2",
+      "etf_codes": ["588000", "159915"],
+      "total_amount": 20536132833.0,
+      "state": "下跌底部区"
+    },
+    {
+      "date": "2026-12-10",
+      "level": "L2",
+      "etf_codes": ["588000", "159915"],
+      "total_amount": 25739591804.0,
+      "state": "下跌底部区"
+    },
+    {
+      "date": "2026-12-11",
+      "level": "L2",
+      "etf_codes": ["588000", "159915"],
+      "total_amount": 24715776271.0,
+      "state": "下跌底部区"
     }
   ],
   "events": [
@@ -1162,8 +1183,8 @@
     },
     {
       "start_date": "2026-11-11",
-      "end_date": "2026-12-07",
-      "days": 19,
+      "end_date": "2026-12-11",
+      "days": 22,
       "level": "L1",
       "state": "下跌底部区",
       "peak_amount": 81288807006.0

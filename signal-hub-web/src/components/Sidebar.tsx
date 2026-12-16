@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import type { ComponentType, SVGProps } from 'react';
-import { InstitutionIcon, VolumeIcon, PostIcon, LhbIcon, LimitCycleIcon, RadarIcon } from './icons';
+import { InstitutionIcon, VolumeIcon, PostIcon, LhbIcon, LimitCycleIcon, RadarIcon, LevelsIcon } from './icons';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -32,6 +32,11 @@ export const navGroups: NavGroup[] = [
     // 独立「消息」板块，位置紧随博主动态；只读产物，不参与任何信号计算
     section: '消息',
     items: [{ key: 'news-radar', label: '消息雷达', to: '/news-radar', icon: RadarIcon }],
+  },
+  {
+    // 指数支撑压力：独立的展示型分析页，自动画线只读，不参与任何信号计算
+    section: '指数',
+    items: [{ key: 'support-resistance', label: '指数支撑压力', to: '/support-resistance', icon: LevelsIcon }],
   },
   {
     section: '情绪',

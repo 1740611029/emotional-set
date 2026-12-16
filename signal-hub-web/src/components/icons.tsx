@@ -72,3 +72,12 @@ export const RadarIcon = (p: P) => (
     <circle cx="12" cy="12" r="1.2" />
   </Svg>
 );
+
+/** 指数支撑压力：两条水平位线夹住当前价 */
+export const LevelsIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 7h18M3 17h18" />
+    <path d="M12 12.5l3-3.5M12 12.5l3 3.5" />
+    <circle cx="12" cy="12.5" r="1.2" />
+  </Svg>
+);

@@ -14,6 +14,7 @@ const BloggerPosts = lazy(() => import('./pages/BloggerPosts').then((module) => 
 const LhbTraders = lazy(() => import('./pages/LhbTraders').then((module) => ({ default: module.LhbTraders })));
 const LimitCycle = lazy(() => import('./pages/LimitCycle').then((module) => ({ default: module.LimitCycle })));
 const NewsRadar = lazy(() => import('./pages/NewsRadar').then((module) => ({ default: module.NewsRadar })));
+const SupportResistance = lazy(() => import('./pages/SupportResistance').then((module) => ({ default: module.SupportResistance })));
 
 export default function App() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -35,6 +36,7 @@ export default function App() {
                       <Route path="/" element={<Navigate to="/blogger" replace />} />
                       <Route path="/sectors" element={<Navigate to="/blogger" replace />} />
                       <Route path="/news-radar" element={<NewsRadar />} />
+                      <Route path="/support-resistance" element={<SupportResistance />} />
                       <Route path="/limit-cycle" element={<LimitCycle />} />
                       <Route path="/institutions" element={<InstitutionPositions />} />
                       <Route path="/etf-volume" element={<EtfVolume />} />

@@ -1396,5 +1396,46 @@ class EtfShareFlowEndpointTest(unittest.TestCase):
         self.assertEqual(response.json()["data_state"], "preparing")
 
 
+class SupportResistanceEndpointTest(unittest.TestCase):
+    """GET /api/support-resistance：状态码映射与负载透传；计算层在 pipeline 测试覆盖。"""
+
+    def setUp(self):
+        self.client = TestClient(app_module.app)
+        self.payload = {
+            "data_state": "ready",
+            "algorithm_version": "index-support-resistance-auto-v1.0",
+            "source": "新浪公开指数日线（不复权）",
+            "as_of": "2026-12-15",
+            "generated_at": "2026-12-15T20:00:00+08:00",
+            "indices": [
+                {
+                    "code": "sh000001", "symbol": "000001", "name": "上证指数",
+                    "source": "新浪公开指数日线（不复权）", "adjust": "不复权",
+                    "data_state": "ready", "error": None, "as_of": "2026-12-15",
+                    "timeframes": {
+                        "daily": {"bars": [], "levels": [], "channels": [], "boxes": [], "confluences": []},
+                        "weekly": None,
+                    },
+                },
+            ],
+            "methodology": [],
+            "notes": [],
+        }
+        patcher = mock.patch.object(app_module, "load_support_resistance", return_value=self.payload)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_ready_returns_200_and_passthrough(self):
+        response = self.client.get("/api/support-resistance")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), self.payload)
+
+    def test_preparing_returns_202(self):
+        self.payload["data_state"] = "preparing"
+        response = self.client.get("/api/support-resistance")
+        self.assertEqual(response.status_code, 202)
+        self.assertEqual(response.json()["data_state"], "preparing")
+
+
 if __name__ == "__main__":
     unittest.main()

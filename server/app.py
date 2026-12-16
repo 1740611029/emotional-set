@@ -36,6 +36,7 @@ from .limit_cycle import load_payload as limit_cycle_payload
 from .news_radar import load as news_radar_load
 from .scheduler import MarketScheduler
 from .stock_daily import load_daily as stock_daily_load
+from .support_resistance import load_support_resistance
 from .snapshot import SnapshotStore, now_iso
 
 STORE = SnapshotStore()
@@ -220,6 +221,15 @@ def lhb_daily_api(date: str):
 def limit_cycle_api():
     """连板周期只读数据：产物未落地时返回 preparing 空结构，不返回演示数值。"""
     return limit_cycle_payload()
+
+
+@app.get("/api/support-resistance")
+def support_resistance_api():
+    """三指数日/周支撑压力自动画线；只读原始日线，不参与任何既有信号计算。"""
+    payload = load_support_resistance()
+    if payload.get("data_state") == "preparing":
+        return JSONResponse(status_code=202, content=payload)
+    return payload
 
 
 @app.get("/api/stock/daily/{code}")

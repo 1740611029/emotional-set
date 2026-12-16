@@ -39,13 +39,21 @@ INDEXES = {
     "sz399006": "创业板指",
     "sh000688": "科创50",
 }
+# 【指数支撑压力】独立展示清单：只驱动新页面，不加入 INDEXES，避免改变既有
+# 顶底信号的覆盖范围。创业板 50（399673）为 2026-12-15 用户明确确认的新增标的。
+SUPPORT_RESISTANCE_INDEXES = {
+    "sh000001": "上证指数",
+    "sh000688": "科创50",
+    "sz399673": "创业板50",
+}
 # 基准指数：不进信号与总览，仅供机构持仓页（大盘对照）、ETF 放量页（市场状态判定）
 # 做基准；数据继续随全量/增量管线日更，防止下游断供。
 BASELINE_INDEXES = {
     "sh000300": "沪深300",
 }
-# 实际需要拉取/落盘/写 manifest 的全集 = 信号清单 + 基准清单。
-ALL_FETCH_INDEXES = {**INDEXES, **BASELINE_INDEXES}
+# 实际需要拉取/落盘/写 manifest 的全集 = 信号清单 + 基准清单 + 支撑压力页清单。
+# 重复代码由字典合并去重；既有 build_dashboard 仍只遍历 INDEXES。
+ALL_FETCH_INDEXES = {**INDEXES, **BASELINE_INDEXES, **SUPPORT_RESISTANCE_INDEXES}
 THS_CODES = {
     "sh000001": "zs_1A0001",
     "sz399001": "zs_399001",

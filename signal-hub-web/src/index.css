@@ -126,3 +126,39 @@ body {
 .fade-in {
   animation: fadeIn 0.4s ease-out forwards;
 }
+
+/* ===== 指数支撑压力图表调色板（固定浅色专业图纸风，供 ECharts 经 CSS 变量读取） ===== */
+:root {
+  --sr-up: #c7473a;            /* 阳线/上涨：A 股红 */
+  --sr-down: #2e8b67;          /* 阴线/下跌：与品牌绿一致 */
+  --sr-support: #21836b;       /* 支撑：墨绿 */
+  --sr-resistance: #d65f45;    /* 压力：珊瑚红 */
+  --sr-near: #a87518;          /* 现价附近区域：赭金 */
+  --sr-grid: #e6ede8;
+  --sr-text: #40564c;
+  --sr-muted: #71837a;
+  --sr-latest: #243b32;
+  --sr-ocean: #3c82a8;
+  --sr-amber: #b58a3b;
+  --sr-violet: #89745f;
+  --sr-trend: #1f6f8b;        /* 趋势线：深青，与支撑/压力色区分 */
+}
+
+/* 支撑压力侧栏：细滚动条，与图表 430px 等高时保持清爽观感 */
+.sr-panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d6ce transparent;
+}
+.sr-panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sr-panel-scroll::-webkit-scrollbar-thumb {
+  background: #c9d6ce;
+  border-radius: 3px;
+}
+.sr-panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a8bcb0;
+}
+.sr-panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
