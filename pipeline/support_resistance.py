@@ -22,8 +22,10 @@ import pandas as pd
 from fetch_market import INDEX_RAW, INDEX_SOURCE, SUPPORT_RESISTANCE_INDEXES
 from trading_calendar import trading_days
 
-ALGORITHM_VERSION = "index-support-resistance-auto-v1.0"
+ALGORITHM_VERSION = "index-support-resistance-auto-v1.1"
 CN = ZoneInfo("Asia/Shanghai")
+# 2026-12-16 用户要求：这些方法已从页面图层下线，不再参与共振聚类，也不再进入产品 payload 的 levels/bars
+EXCLUDED_METHODS = frozenset({"ma", "boll", "donchian", "pivot", "gap", "round"})
 MA_WINDOWS = (20, 60, 120, 250)
 PIVOT_LEFT = 3
 PIVOT_RIGHT = 3
@@ -50,13 +52,7 @@ METHODOLOGY = [
         "note": "至少两个反应高/低点确定主趋势线，另一侧以平行线构成通道；自动规则额外记录确认日期和触及次数。",
     },
     {
-        "name": "经典五点枢轴点",
-        "source": "盈透证券 TWS 用户指南",
-        "url": "https://www.ibtws.com/cn/software/tws/usersguidebook/technicalanalytics/pivot_points.htm",
-        "note": "P=(H+L+C)/3，R1=2P-L，S1=2P-H，R2=P+(H-L)，S2=P-(H-L)；使用上一根同周期 K 线。",
-    },
-    {
-        "name": "前高前低、缺口、整数关口与共振",
+        "name": "前高前低与多方法共振",
         "source": "东方财富财富号交易博主方法（非一手研究）",
         "url": "https://caifuhao.eastmoney.com/news/20261208113314846367840",
         "note": "采用区域而非绝对精确点，关注角色互换与多方法重合；博主经验仅作方法参考，不代表有效性保证。",
@@ -726,12 +722,18 @@ def round_levels(frame: pd.DataFrame, tolerance: float) -> list[dict[str, Any]]:
 
 
 def confluence_zones(levels: list[dict[str, Any]], close: float,
-                     tolerance: float, timeframe: str) -> list[dict[str, Any]]:
-    """按点值聚类不同方法；至少两类方法且至少一项来自价格/量能结构。"""
+                     tolerance: float, timeframe: str,
+                     excluded_methods: frozenset[str] = frozenset()) -> list[dict[str, Any]]:
+    """按点值聚类不同方法；至少两类方法且至少一项来自价格/量能结构。
+
+    excluded_methods 非空时这些方法既不入簇、也不写进依据；研究脚本沿用默认空集保持旧口径。
+    """
     candidates = []
     for level in levels:
         value = level.get("value")
         if value is None or level["method"] == "confluence":
+            continue
+        if level["method"] in excluded_methods:
             continue
         candidates.append({
             "value": float(value),
@@ -805,16 +807,14 @@ def analyze_timeframe(source: pd.DataFrame, timeframe: str) -> dict[str, Any]:
     as_of = _date(frame["date"].iloc[-1])
     pivots = confirmed_pivots(frame)
 
-    levels = indicator_levels(frame, tolerance)
+    # 已下线图层（均线/布林/唐奇安/枢轴/缺口/整数关口）不再装配，共振依据只保留价格结构与量能
+    levels: list[dict[str, Any]] = []
     levels.extend(swing_zones(frame, pivots, timeframe, tolerance))
     channels = trend_channels(frame, pivots, timeframe, tolerance)
     box = active_box(frame, timeframe, tolerance)
-    levels.extend(unfilled_gaps(frame, timeframe, tolerance))
     levels.extend(fibonacci_levels(frame, pivots, timeframe, tolerance))
-    levels.extend(pivot_levels(frame, tolerance))
     volume_levels, profile = volume_profile_levels(frame, timeframe, tolerance)
     levels.extend(volume_levels)
-    levels.extend(round_levels(frame, tolerance))
 
     for channel in channels:
         for side in ("upper", "lower"):
@@ -837,23 +837,17 @@ def analyze_timeframe(source: pd.DataFrame, timeframe: str) -> dict[str, Any]:
                 touch_count=box[f"{side}_touches"], description=box["description"],
             ))
 
-    confluences = confluence_zones(levels, close, tolerance, timeframe)
+    confluences = confluence_zones(levels, close, tolerance, timeframe, EXCLUDED_METHODS)
     limit = BAR_LIMITS[timeframe]
     visible = frame.iloc[-limit:]
     bars = []
-    fields = [
-        *(f"ma{window}" for window in MA_WINDOWS),
-        "boll_upper", "boll_mid", "boll_lower", "donchian_upper", "donchian_lower",
-    ]
     for _, row in visible.iterrows():
-        bar = {
+        bars.append({
             "date": _date(row["date"]), "open": _number(row["open"]),
             "high": _number(row["high"]), "low": _number(row["low"]),
             "close": _number(row["close"]), "volume": int(float(row["volume"])),
             "partial": bool(row.get("partial", False)),
-        }
-        bar.update({field: _number(row[field]) for field in fields})
-        bars.append(bar)
+        })
 
     previous_close = float(frame["close"].iloc[-2]) if len(frame) > 1 else close
     levels.sort(key=lambda item: item["value"] if item["value"] is not None else -math.inf, reverse=True)

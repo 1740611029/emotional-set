@@ -1,0 +1,610 @@
+- generic [active]:
+  - generic:
+    - generic:
+      - complementary [ref=e1]:
+        - generic [ref=e3]:
+          - generic [ref=e4]: S
+          - generic [ref=e5]:
+            - heading "SignalHub" [level=1] [ref=e6]
+            - paragraph [ref=e7]: 信号指标中心
+        - navigation [ref=e8]:
+          - generic [ref=e9]:
+            - generic [ref=e10]: 博主动态
+            - link "【全能的野人】发文" [ref=e11] [cursor=pointer]:
+              - /url: /blogger
+              - img [ref=e12]
+              - text: 【全能的野人】发文
+          - generic [ref=e15]:
+            - generic [ref=e16]: 消息
+            - link "消息雷达" [ref=e17] [cursor=pointer]:
+              - /url: /news-radar
+              - img [ref=e18]
+              - text: 消息雷达
+          - generic [ref=e23]:
+            - generic [ref=e24]: 指数
+            - link "指数支撑压力" [ref=e25] [cursor=pointer]:
+              - /url: /support-resistance
+              - img [ref=e26]
+              - text: 指数支撑压力
+          - generic [ref=e30]:
+            - generic [ref=e31]: 情绪
+            - link "连板周期" [ref=e32] [cursor=pointer]:
+              - /url: /limit-cycle
+              - img [ref=e33]
+              - text: 连板周期
+          - generic [ref=e36]:
+            - generic [ref=e37]: 龙虎榜
+            - link "龙虎榜知名游资" [ref=e38] [cursor=pointer]:
+              - /url: /lhb
+              - img [ref=e39]
+              - text: 龙虎榜知名游资
+          - generic [ref=e42]:
+            - generic [ref=e43]: 量能
+            - link "ETF 放量" [ref=e44] [cursor=pointer]:
+              - /url: /etf-volume
+              - img [ref=e45]
+              - text: ETF 放量
+          - generic [ref=e47]:
+            - generic [ref=e48]: 机构持仓
+            - link "机构多空单" [ref=e49] [cursor=pointer]:
+              - /url: /institutions
+              - img [ref=e50]
+              - text: 机构多空单
+        - generic [ref=e53]:
+          - generic [ref=e56]: 系统状态
+          - paragraph [ref=e57]: 数据实时同步中
+      - main:
+        - generic [ref=e58]:
+          - generic:
+            - img [ref=e60]
+            - generic:
+              - generic:
+                - heading "指数支撑压力" [level=2] [ref=e64]
+                - generic [ref=e65]: "|"
+                - generic [ref=e66]: 2026-12-15
+              - generic:
+                - paragraph: 上证指数 / 科创50 / 创业板50 的支撑与压力位：多方法共振区 + 价格结构画线；单一指标默认关闭
+                - generic [ref=e67]: 算法版本index-support-resistance-auto-v1.0
+                - generic [ref=e68]: 生成时间2026-12-16 15:59
+        - generic [ref=e69]:
+          - generic [ref=e70]:
+            - generic:
+              - generic [ref=e71]:
+                - button "日线" [ref=e72]
+                - button "周线" [ref=e73]
+                - generic [ref=e74]: 日线与周线独立计算，不混用点位
+              - button "重置默认图层" [ref=e75]
+            - generic:
+              - generic [ref=e76]:
+                - generic [ref=e77]: 价格结构
+                - button "重点共振区" [ref=e78]
+                - button "前高 / 前低" [ref=e79]
+                - button "通道 / 趋势线" [ref=e80]
+                - button "震荡箱体" [ref=e81]
+                - button "未回补缺口" [ref=e82]
+                - button "斐波那契回撤" [ref=e83]
+                - button "整数关口" [ref=e84]
+              - generic [ref=e85]:
+                - generic [ref=e86]: 参数指标
+                - button "移动平均线" [ref=e87]
+                - button "布林带" [ref=e88]
+                - button "唐奇安通道" [ref=e89]
+                - button "经典枢轴点" [ref=e90]
+              - generic [ref=e91]:
+                - generic [ref=e92]: 量能分布
+                - button "成交密集区" [ref=e93]
+          - generic:
+            - generic [ref=e94]:
+              - generic:
+                - generic [ref=e95]:
+                  - heading "上证指数sh000001 · 不复权 · 新浪公开指数日线（不复权）" [level=3] [ref=e96]:
+                    - text: 上证指数
+                    - generic [ref=e97]: sh000001 · 不复权 · 新浪公开指数日线（不复权）
+                  - paragraph [ref=e98]: 日线截至 2026-12-15 · 样本 8785 根（1990-12-19 起）
+                - generic [ref=e99]:
+                  - generic [ref=e100]: 最新收盘
+                  - generic [ref=e101]:
+                    - text: "3627.56"
+                    - generic [ref=e102]: "-0.14%"
+              - generic [ref=e103]:
+                - generic:
+                  - generic [ref=e104]: 压力
+                  - generic "7 重压力共振：不同方法参考点落在同一 ATR 容差内；只表示位置重合，不代表胜率或反转保证。" [ref=e106]:
+                    - generic [ref=e107]: 3664.50 – 3706.08
+                    - generic [ref=e108]: +1.6% · 7 重共振
+                - generic:
+                  - generic [ref=e109]: 支撑
+                  - generic "6 重支撑共振：不同方法参考点落在同一 ATR 容差内；只表示位置重合，不代表胜率或反转保证。" [ref=e111]:
+                    - generic [ref=e112]: 3570.60 – 3608.86
+                    - generic [ref=e113]: "-1.0% · 6 重共振"
+              - generic:
+                - complementary:
+                  - generic:
+                    - generic:
+                      - heading "支撑位 按距现价排序" [level=4]:
+                        - text: 支撑位
+                        - generic [ref=e114]: 按距现价排序
+                      - list:
+                        - listitem [ref=e115]:
+                          - generic:
+                            - generic: 6 重支撑共振
+                            - generic [ref=e117]: 1.0%
+                          - generic: 3570.60 – 3608.86
+                          - generic:
+                            - text: 上涨回撤 50.0% · 前高前低·3 次 · 上涨回撤 38.2% · 整数关口 3600 · MA20 · BOLL 中轨 · 枢轴 S2
+                            - generic [ref=e118]: · 3 次触及
+                        - listitem [ref=e119]:
+                          - generic:
+                            - generic: 2 重支撑共振
+                            - generic [ref=e121]: 3.7%
+                          - generic: 3482.92 – 3503.02
+                          - generic: BOLL 下轨 · 上涨回撤 78.6%
+                        - listitem [ref=e122]:
+                          - generic:
+                            - generic: 4 重支撑共振
+                            - generic [ref=e124]: 4.8%
+                          - generic: 3443.43 – 3459.53
+                          - generic:
+                            - text: 下降通道下轨 · 唐奇安下轨 · 前高前低·1 次 · 箱体下沿
+                            - generic [ref=e125]: · 9 次触及
+                        - listitem [ref=e126]:
+                          - generic:
+                            - generic: 前高前低·3 次
+                            - generic [ref=e128]: 1.4%
+                          - generic: 3569.78 – 3584.87
+                          - generic:
+                            - text: 前高前低·3 次
+                            - generic [ref=e129]: · 3 次触及
+                        - listitem [ref=e130]:
+                          - generic:
+                            - generic: 前高前低·1 次
+                            - generic [ref=e132]: 4.8%
+                          - generic: 3450.55 – 3459.53
+                          - generic:
+                            - text: 前高前低·1 次
+                            - generic [ref=e133]: · 1 次触及
+                        - listitem [ref=e134]:
+                          - generic:
+                            - generic: 下降通道下轨
+                            - generic [ref=e136]: 5.1%
+                          - generic: "3443.43"
+                          - generic:
+                            - text: 下降通道下轨
+                            - generic [ref=e137]: · 4 次触及
+                    - generic:
+                      - heading "压力位 按距现价排序" [level=4]:
+                        - text: 压力位
+                        - generic [ref=e138]: 按距现价排序
+                      - list:
+                        - listitem [ref=e139]:
+                          - generic:
+                            - generic: 7 重压力共振
+                            - generic [ref=e141]: 1.6%
+                          - generic: 3664.50 – 3706.08
+                          - generic:
+                            - text: 枢轴 R2 · 下降通道上轨 · 唐奇安上轨 · 前高前低·5 次 · MA60 · 整数关口 3700 · 箱体上沿
+                            - generic [ref=e142]: · 17 次触及
+                        - listitem [ref=e143]:
+                          - generic:
+                            - generic: 3 重压力共振
+                            - generic [ref=e145]: 3.0%
+                          - generic: 3721.27 – 3757.67
+                          - generic:
+                            - text: BOLL 上轨 · 前高前低·1 次 · 向下未回补缺口
+                            - generic [ref=e146]: · 1 次触及
+                        - listitem [ref=e147]:
+                          - generic:
+                            - generic: 2 重压力共振
+                            - generic [ref=e149]: 5.1%
+                          - generic: 3790.19 – 3820.34
+                          - generic:
+                            - text: 前高前低·2 次 · MA120
+                            - generic [ref=e150]: · 2 次触及
+                        - listitem [ref=e151]:
+                          - generic:
+                            - generic: 下降通道上轨
+                            - generic [ref=e153]: 1.4%
+                          - generic: "3676.60"
+                          - generic:
+                            - text: 下降通道上轨
+                            - generic [ref=e154]: · 4 次触及
+                        - listitem [ref=e155]:
+                          - generic:
+                            - generic: 前高前低·5 次
+                            - generic [ref=e157]: 1.7%
+                          - generic: 3670.33 – 3706.08
+                          - generic:
+                            - text: 前高前低·5 次
+                            - generic [ref=e158]: · 5 次触及
+                        - listitem [ref=e159]:
+                          - generic:
+                            - generic: 前高前低·1 次
+                            - generic [ref=e161]: 3.1%
+                          - generic: 3736.62 – 3745.60
+                          - generic:
+                            - text: 前高前低·1 次
+                            - generic [ref=e162]: · 1 次触及
+                        - listitem [ref=e163]:
+                          - generic:
+                            - generic: 向下未回补缺口
+                            - generic [ref=e165]: 3.2%
+                          - generic: 3724.56 – 3761.96
+                          - generic: 向下未回补缺口
+                        - listitem [ref=e166]:
+                          - generic:
+                            - generic: 前高前低·1 次
+                            - generic [ref=e168]: 3.9%
+                          - generic: 3763.01 – 3771.99
+                          - generic:
+                            - text: 前高前低·1 次
+                            - generic [ref=e169]: · 1 次触及
+                    - generic:
+                      - heading "现价区域 按距现价排序" [level=4]:
+                        - text: 现价区域
+                        - generic [ref=e170]: 按距现价排序
+                      - list:
+                        - listitem [ref=e171]:
+                          - generic:
+                            - generic: 3 重当前共振
+                            - generic [ref=e173]: 0.2%
+                          - generic: 3620.72 – 3658.51
+                          - generic: 枢轴 S1 · 上涨回撤 23.6% · 枢轴 P · 价值区下沿 VAL · 枢轴 R1 · 成交密集区 HVN2
+            - generic [ref=e174]:
+              - generic:
+                - generic [ref=e175]:
+                  - heading "科创50sh000688 · 不复权 · 新浪公开指数日线（不复权）" [level=3] [ref=e176]:
+                    - text: 科创50
+                    - generic [ref=e177]: sh000688 · 不复权 · 新浪公开指数日线（不复权）
+                  - paragraph [ref=e178]: 日线截至 2026-12-15 · 样本 1685 根（2020-01-02 起）
+                - generic [ref=e179]:
+                  - generic [ref=e180]: 最新收盘
+                  - generic [ref=e181]:
+                    - text: "1343.80"
+                    - generic [ref=e182]: +0.80%
+              - generic [ref=e183]:
+                - generic:
+                  - generic [ref=e184]: 压力
+                  - generic "3 重压力共振：不同方法参考点落在同一 ATR 容差内；只表示位置重合，不代表胜率或反转保证。" [ref=e186]:
+                    - generic [ref=e187]: 1394.16 – 1432.28
+                    - generic [ref=e188]: +4.5% · 3 重共振
+                - generic:
+                  - generic [ref=e189]: 支撑
+                  - generic "6 重支撑共振：不同方法参考点落在同一 ATR 容差内；只表示位置重合，不代表胜率或反转保证。" [ref=e191]:
+                    - generic [ref=e192]: 1280.72 – 1317.68
+                    - generic [ref=e193]: "-2.8% · 6 重共振"
+              - generic:
+                - complementary:
+                  - generic:
+                    - generic:
+                      - heading "支撑位 按距现价排序" [level=4]:
+                        - text: 支撑位
+                        - generic [ref=e194]: 按距现价排序
+                      - list:
+                        - listitem [ref=e195]:
+                          - generic:
+                            - generic: 6 重支撑共振
+                            - generic [ref=e197]: 2.8%
+                          - generic: 1280.72 – 1317.68
+                          - generic:
+                            - text: 前高前低·3 次 · 枢轴 S2 · 整数关口 1300 · 上涨回撤 50.0% · 枢轴 S1 · MA20 · BOLL 中轨
+                            - generic [ref=e198]: · 3 次触及
+                        - listitem [ref=e199]:
+                          - generic:
+                            - generic: 2 重支撑共振
+                            - generic [ref=e201]: 6.4%
+                          - generic: 1243.48 – 1263.24
+                          - generic:
+                            - text: 前高前低·2 次 · 上涨回撤 61.8%
+                            - generic [ref=e202]: · 2 次触及
+                        - listitem [ref=e203]:
+                          - generic:
+                            - generic: 5 重支撑共振
+                            - generic [ref=e205]: 13.7%
+                          - generic: 1131.40 – 1175.10
+                          - generic:
+                            - text: 前高前低·2 次 · 价值区下沿 VAL · 唐奇安下轨 · BOLL 下轨 · 上升通道下轨
+                            - generic [ref=e206]: · 4 次触及
+                        - listitem [ref=e207]:
+                          - generic:
+                            - generic: 前高前低·3 次
+                            - generic [ref=e209]: 3.7%
+                          - generic: 1280.72 – 1305.03
+                          - generic:
+                            - text: 前高前低·3 次
+                            - generic [ref=e210]: · 3 次触及
+                        - listitem [ref=e211]:
+                          - generic:
+                            - generic: 前高前低·2 次
+                            - generic [ref=e213]: 6.8%
+                          - generic: 1243.48 – 1260.16
+                          - generic:
+                            - text: 前高前低·2 次
+                            - generic [ref=e214]: · 2 次触及
+                        - listitem [ref=e215]:
+                          - generic:
+                            - generic: 前高前低·1 次
+                            - generic [ref=e217]: 10.8%
+                          - generic: 1192.73 – 1203.79
+                          - generic:
+                            - text: 前高前低·1 次
+                            - generic [ref=e218]: · 1 次触及
+                        - listitem [ref=e219]:
+                          - generic:
+                            - generic: 上升通道下轨
+                            - generic [ref=e221]: 12.6%
+                          - generic: "1175.10"
+                          - generic:
+                            - text: 上升通道下轨
+                            - generic [ref=e222]: · 2 次触及
+                        - listitem [ref=e223]:
+                          - generic:
+                            - generic: 前高前低·2 次
+                            - generic [ref=e225]: 14.8%
+                          - generic: 1126.80 – 1162.10
+                          - generic:
+                            - text: 前高前低·2 次
+                            - generic [ref=e226]: · 2 次触及
+                    - generic:
+                      - heading "压力位 按距现价排序" [level=4]:
+                        - text: 压力位
+                        - generic [ref=e227]: 按距现价排序
+                      - list:
+                        - listitem [ref=e228]:
+                          - generic:
+                            - generic: 3 重压力共振
+                            - generic [ref=e230]: 4.5%
+                          - generic: 1394.16 – 1432.28
+                          - generic:
+                            - text: 上涨回撤 23.6% · 整数关口 1400 · 前高前低·4 次
+                            - generic [ref=e231]: · 4 次触及
+                        - listitem [ref=e232]:
+                          - generic:
+                            - generic: 4 重压力共振
+                            - generic [ref=e234]: 9.9%
+                          - generic: 1467.51 – 1500.28
+                          - generic:
+                            - text: BOLL 上轨 · 唐奇安上轨 · 上升通道上轨 · 前高前低·2 次
+                            - generic [ref=e235]: · 4 次触及
+                        - listitem [ref=e236]:
+                          - generic:
+                            - generic: 3 重压力共振
+                            - generic [ref=e238]: 13.8%
+                          - generic: 1510.67 – 1555.27
+                          - generic:
+                            - text: 向下未回补缺口 · MA250 · 前高前低·3 次
+                            - generic [ref=e239]: · 3 次触及
+                        - listitem [ref=e240]:
+                          - generic:
+                            - generic: 向下未回补缺口
+                            - generic [ref=e242]: 1.7%
+                          - generic: 1353.99 – 1378.23
+                          - generic: 向下未回补缺口
+                        - listitem [ref=e243]:
+                          - generic:
+                            - generic: 下降趋势线上轨
+                            - generic [ref=e245]: 2.4%
+                          - generic: "1376.41"
+                          - generic:
+                            - text: 下降趋势线上轨
+                            - generic [ref=e246]: · 5 次触及
+                        - listitem [ref=e247]:
+                          - generic:
+                            - generic: 前高前低·4 次
+                            - generic [ref=e249]: 5.6%
+                          - generic: 1400.34 – 1435.14
+                          - generic:
+                            - text: 前高前低·4 次
+                            - generic [ref=e250]: · 4 次触及
+                        - listitem [ref=e251]:
+                          - generic:
+                            - generic: 上升通道上轨
+                            - generic [ref=e253]: 10.1%
+                          - generic: "1479.32"
+                          - generic:
+                            - text: 上升通道上轨
+                            - generic [ref=e254]: · 2 次触及
+                        - listitem [ref=e255]:
+                          - generic:
+                            - generic: 前高前低·2 次
+                            - generic [ref=e257]: 10.5%
+                          - generic: 1469.51 – 1500.28
+                          - generic:
+                            - text: 前高前低·2 次
+                            - generic [ref=e258]: · 2 次触及
+                    - generic:
+                      - heading "现价区域 按距现价排序" [level=4]:
+                        - text: 现价区域
+                        - generic [ref=e259]: 按距现价排序
+                      - list:
+                        - listitem [ref=e260]:
+                          - generic:
+                            - generic: 7 重当前共振
+                            - generic [ref=e262]: 0.9%
+                          - generic: 1328.61 – 1378.23
+                          - generic:
+                            - text: 枢轴 P · 上涨回撤 38.2% · 成交 POC · 成交密集区 HVN1 · 前高前低·4 次 · 枢轴 R1 · MA60 · 向下未回补缺口 · 枢轴 R2 · 下降趋势线上轨
+                            - generic [ref=e263]: · 9 次触及
+                        - listitem [ref=e264]:
+                          - generic:
+                            - generic: 前高前低·4 次
+                            - generic [ref=e266]: 0.6%
+                          - generic: 1323.61 – 1370.41
+                          - generic:
+                            - text: 前高前低·4 次
+                            - generic [ref=e267]: · 4 次触及
+            - generic [ref=e268]:
+              - generic:
+                - generic [ref=e269]:
+                  - heading "创业板50sz399673 · 不复权 · 新浪公开指数日线（不复权）" [level=3] [ref=e270]:
+                    - text: 创业板50
+                    - generic [ref=e271]: sz399673 · 不复权 · 新浪公开指数日线（不复权）
+                  - paragraph [ref=e272]: 日线截至 2026-12-15 · 样本 3039 根（2014-06-18 起）
+                - generic [ref=e273]:
+                  - generic [ref=e274]: 最新收盘
+                  - generic [ref=e275]:
+                    - text: "2285.58"
+                    - generic [ref=e276]: +0.09%
+              - generic [ref=e277]:
+                - generic:
+                  - generic [ref=e278]: 压力
+                  - generic "4 重压力共振：不同方法参考点落在同一 ATR 容差内；只表示位置重合，不代表胜率或反转保证。" [ref=e280]:
+                    - generic [ref=e281]: 2486.70 – 2561.54
+                    - generic [ref=e282]: +10.2% · 4 重共振
+                - generic:
+                  - generic [ref=e283]: 支撑
+                  - generic "3 重支撑共振：不同方法参考点落在同一 ATR 容差内；只表示位置重合，不代表胜率或反转保证。" [ref=e285]:
+                    - generic [ref=e286]: 2192.16 – 2258.90
+                    - generic [ref=e287]: "-2.5% · 3 重共振"
+              - generic:
+                - complementary:
+                  - generic:
+                    - generic:
+                      - heading "支撑位 按距现价排序" [level=4]:
+                        - text: 支撑位
+                        - generic [ref=e288]: 按距现价排序
+                      - list:
+                        - listitem [ref=e289]:
+                          - generic:
+                            - generic: 3 重支撑共振
+                            - generic [ref=e291]: 2.5%
+                          - generic: 2192.16 – 2258.90
+                          - generic: 上涨回撤 78.6% · 整数关口 2200 · 上涨回撤 61.8% · 枢轴 S2 · 上涨回撤 50.0% · 枢轴 S1
+                        - listitem [ref=e292]:
+                          - generic:
+                            - generic: 2 重支撑共振
+                            - generic [ref=e294]: 6.1%
+                          - generic: 2138.28 – 2155.51
+                          - generic:
+                            - text: 唐奇安下轨 · 前高前低·1 次
+                            - generic [ref=e295]: · 1 次触及
+                        - listitem [ref=e296]:
+                          - generic:
+                            - generic: 2 重支撑共振
+                            - generic [ref=e298]: 8.2%
+                          - generic: 2090.70 – 2106.83
+                          - generic:
+                            - text: 下降通道下轨 · BOLL 下轨
+                            - generic [ref=e299]: · 3 次触及
+                        - listitem [ref=e300]:
+                          - generic:
+                            - generic: 前高前低·1 次
+                            - generic [ref=e302]: 6.1%
+                          - generic: 2138.28 – 2155.51
+                          - generic:
+                            - text: 前高前低·1 次
+                            - generic [ref=e303]: · 1 次触及
+                        - listitem [ref=e304]:
+                          - generic:
+                            - generic: 下降通道下轨
+                            - generic [ref=e306]: 8.5%
+                          - generic: "2090.70"
+                          - generic:
+                            - text: 下降通道下轨
+                            - generic [ref=e307]: · 3 次触及
+                    - generic:
+                      - heading "压力位 按距现价排序" [level=4]:
+                        - text: 压力位
+                        - generic [ref=e308]: 按距现价排序
+                      - list:
+                        - listitem [ref=e309]:
+                          - generic:
+                            - generic: 4 重压力共振
+                            - generic [ref=e311]: 10.2%
+                          - generic: 2486.70 – 2561.54
+                          - generic:
+                            - text: 价值区下沿 VAL · 下降通道上轨 · BOLL 上轨 · 前高前低·2 次
+                            - generic [ref=e312]: · 5 次触及
+                        - listitem [ref=e313]:
+                          - generic:
+                            - generic: 2 重压力共振
+                            - generic [ref=e315]: 52.7%
+                          - generic: 3446.21 – 3532.39
+                          - generic: MA250 · 成交密集区 HVN2
+                        - listitem [ref=e316]:
+                          - generic:
+                            - generic: 前高前低·2 次
+                            - generic [ref=e318]: 3.7%
+                          - generic: 2349.81 – 2392.39
+                          - generic:
+                            - text: 前高前低·2 次
+                            - generic [ref=e319]: · 2 次触及
+                        - listitem [ref=e320]:
+                          - generic:
+                            - generic: 下降通道上轨
+                            - generic [ref=e322]: 10.0%
+                          - generic: "2515.27"
+                          - generic:
+                            - text: 下降通道上轨
+                            - generic [ref=e323]: · 3 次触及
+                        - listitem [ref=e324]:
+                          - generic:
+                            - generic: 前高前低·2 次
+                            - generic [ref=e326]: 11.4%
+                          - generic: 2518.91 – 2571.44
+                          - generic:
+                            - text: 前高前低·2 次
+                            - generic [ref=e327]: · 2 次触及
+                        - listitem [ref=e328]:
+                          - generic:
+                            - generic: 前高前低·2 次
+                            - generic [ref=e330]: 15.3%
+                          - generic: 2625.82 – 2644.94
+                          - generic:
+                            - text: 前高前低·2 次
+                            - generic [ref=e331]: · 2 次触及
+                        - listitem [ref=e332]:
+                          - generic:
+                            - generic: 向下未回补缺口
+                            - generic [ref=e334]: 28.0%
+                          - generic: 2902.67 – 2950.22
+                          - generic: 向下未回补缺口
+                        - listitem [ref=e335]:
+                          - generic:
+                            - generic: 前高前低·1 次
+                            - generic [ref=e337]: 39.7%
+                          - generic: 3184.46 – 3201.69
+                          - generic:
+                            - text: 前高前低·1 次
+                            - generic [ref=e338]: · 1 次触及
+                    - generic:
+                      - heading "现价区域 按距现价排序" [level=4]:
+                        - text: 现价区域
+                        - generic [ref=e339]: 按距现价排序
+                      - list:
+                        - listitem [ref=e340]:
+                          - generic:
+                            - generic: 5 重当前共振
+                            - generic [ref=e342]: 0.9%
+                          - generic: 2277.62 – 2339.41
+                          - generic: 上涨回撤 38.2% · 枢轴 P · 整数关口 2300 · 上涨回撤 23.6% · 枢轴 R1 · MA20 · BOLL 中轨 · 枢轴 R2
+            - generic [ref=e343]:
+              - heading "方法与口径" [level=3]
+              - list:
+                - listitem:
+                  - text: 趋势线与价格通道
+                  - generic [ref=e344]: （StockCharts ChartSchool）
+                  - text: ：至少两个反应高/低点确定主趋势线，另一侧以平行线构成通道；自动规则额外记录确认日期和触及次数。
+                  - link "来源" [ref=e345] [cursor=pointer]:
+                    - /url: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/price-channel
+                - listitem:
+                  - text: 经典五点枢轴点
+                  - generic [ref=e346]: （盈透证券 TWS 用户指南）
+                  - text: ：P=(H+L+C)/3，R1=2P-L，S1=2P-H，R2=P+(H-L)，S2=P-(H-L)；使用上一根同周期 K 线。
+                  - link "来源" [ref=e347] [cursor=pointer]:
+                    - /url: https://www.ibtws.com/cn/software/tws/usersguidebook/technicalanalytics/pivot_points.htm
+                - listitem:
+                  - text: 前高前低、缺口、整数关口与共振
+                  - generic [ref=e348]: （东方财富财富号交易博主方法（非一手研究））
+                  - text: ：采用区域而非绝对精确点，关注角色互换与多方法重合；博主经验仅作方法参考，不代表有效性保证。
+                  - link "来源" [ref=e349] [cursor=pointer]:
+                    - /url: https://caifuhao.eastmoney.com/news/20261208113314846367840
+                - listitem:
+                  - text: 成交量价格分布
+                  - generic [ref=e350]: （StockCharts ChartSchool 方法索引）
+                  - text: ：按价格区间汇总历史成交量，POC/VAH/VAL 与高量节点只代表历史成交密集，不等于当前真实持仓或套牢盘。
+                  - link "来源" [ref=e351] [cursor=pointer]:
+                    - /url: https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays
+              - list:
+                - listitem: · 日线与周线独立识别，不混用点位；最新周若未结束会标记 partial。
+                - listitem: · 波段高低点采用左 3、右 3 根 K 线确认；确认日期之前的回看不作为当时已知道信号。
+                - listitem: · 所有支撑压力都是观察位置，不是必然反转点；页面不提供买卖或仓位建议。

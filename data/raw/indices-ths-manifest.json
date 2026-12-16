@@ -3,9 +3,9 @@
     "code": "sh000001",
     "name": "上证指数",
     "source": "新浪公开指数日线（不复权）",
-    "rows": 8785,
+    "rows": 8786,
     "start": "1990-12-19",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "path": "data\\raw\\indices-ths\\sh000001.csv"
   },
   {
@@ -21,26 +21,26 @@
     "code": "sh000688",
     "name": "科创50",
     "source": "新浪公开指数日线（不复权）",
-    "rows": 1685,
+    "rows": 1686,
     "start": "2020-01-02",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "path": "data\\raw\\indices-ths\\sh000688.csv"
   },
   {
     "code": "sh000300",
     "name": "沪深300",
     "source": "新浪公开指数日线（不复权）",
-    "rows": 6052,
+    "rows": 6053,
     "start": "2002-01-04",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "path": "data\\raw\\indices-ths\\sh000300.csv"
   },
   {
     "code": "sz399673",
     "name": "创业板50",
     "source": "新浪公开指数日线（不复权）",
-    "rows": 1487,
-    "start": "2020-10-30",
+    "rows": 3039,
+    "start": "2014-06-18",
     "end": "2026-12-15",
     "path": "data\\raw\\indices-ths\\sz399673.csv"
   }

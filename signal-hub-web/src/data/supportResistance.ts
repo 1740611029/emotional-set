@@ -4,8 +4,8 @@ import { ApiError } from './client';
 export type TimeframeKey = 'daily' | 'weekly';
 export type LevelRole = 'support' | 'resistance' | 'near';
 export type MethodKey =
-  | 'confluence' | 'swing' | 'channel' | 'box' | 'gap' | 'fib'
-  | 'ma' | 'boll' | 'donchian' | 'pivot' | 'volume' | 'round';
+  | 'confluence' | 'swing' | 'channel' | 'box' | 'fib'
+  | 'volume';
 
 export interface SupportBar {
   date: string;
@@ -15,15 +15,6 @@ export interface SupportBar {
   close: number;
   volume: number;
   partial: boolean;
-  ma20: number | null;
-  ma60: number | null;
-  ma120: number | null;
-  ma250: number | null;
-  boll_upper: number | null;
-  boll_mid: number | null;
-  boll_lower: number | null;
-  donchian_upper: number | null;
-  donchian_lower: number | null;
 }
 
 export interface LevelAnchor {

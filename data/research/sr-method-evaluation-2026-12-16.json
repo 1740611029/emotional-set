@@ -1,0 +1,525 @@
+{
+  "config": {
+    "eval_start": "2023-12-15",
+    "hold_window": 10,
+    "edge_tol": 0.5,
+    "rearm_tol": 1.0,
+    "channel_max_track": 120,
+    "indices": {
+      "sh000001": "上证指数",
+      "sh000688": "科创50",
+      "sz399673": "创业板50"
+    }
+  },
+  "stats": {
+    "swing|support": {
+      "held": 64,
+      "broken": 99,
+      "censored": 0
+    },
+    "swing|resistance": {
+      "held": 49,
+      "broken": 107,
+      "censored": 0
+    },
+    "gap|resistance": {
+      "held": 16,
+      "broken": 46,
+      "censored": 0
+    },
+    "volume|resistance": {
+      "held": 36,
+      "broken": 109,
+      "censored": 1
+    },
+    "round|support": {
+      "held": 19,
+      "broken": 63,
+      "censored": 0
+    },
+    "round|resistance": {
+      "held": 16,
+      "broken": 60,
+      "censored": 0
+    },
+    "box|resistance": {
+      "held": 20,
+      "broken": 72,
+      "censored": 0
+    },
+    "box|support": {
+      "held": 20,
+      "broken": 68,
+      "censored": 0
+    },
+    "confluence|support": {
+      "held": 110,
+      "broken": 132,
+      "censored": 0
+    },
+    "confluence|resistance": {
+      "held": 73,
+      "broken": 145,
+      "censored": 0
+    },
+    "fib|resistance": {
+      "held": 25,
+      "broken": 128,
+      "censored": 1
+    },
+    "volume|support": {
+      "held": 56,
+      "broken": 110,
+      "censored": 0
+    },
+    "fib|support": {
+      "held": 38,
+      "broken": 113,
+      "censored": 0
+    },
+    "gap|support": {
+      "held": 31,
+      "broken": 45,
+      "censored": 0
+    },
+    "channel|support": {
+      "held": 43,
+      "broken": 226,
+      "censored": 0
+    },
+    "channel|resistance": {
+      "held": 54,
+      "broken": 214,
+      "censored": 5
+    },
+    "ma|resistance": {
+      "held": 41,
+      "broken": 124,
+      "censored": 2
+    },
+    "ma|support": {
+      "held": 26,
+      "broken": 120,
+      "censored": 2
+    },
+    "boll|resistance": {
+      "held": 52,
+      "broken": 134,
+      "censored": 2
+    },
+    "boll|support": {
+      "held": 47,
+      "broken": 134,
+      "censored": 2
+    },
+    "donchian|resistance": {
+      "held": 39,
+      "broken": 75,
+      "censored": 0
+    },
+    "donchian|support": {
+      "held": 39,
+      "broken": 57,
+      "censored": 0
+    },
+    "pivot|resistance": {
+      "held": 2236,
+      "broken": 862,
+      "censored": 0
+    },
+    "pivot|support": {
+      "held": 2348,
+      "broken": 818,
+      "censored": 0
+    }
+  },
+  "detail": {
+    "swing|support": {
+      "held": 64,
+      "broken": 99,
+      "censored": 0
+    },
+    "swing|resistance": {
+      "held": 49,
+      "broken": 107,
+      "censored": 0
+    },
+    "gap|resistance": {
+      "held": 16,
+      "broken": 46,
+      "censored": 0
+    },
+    "volume:poc|resistance": {
+      "held": 2,
+      "broken": 11,
+      "censored": 0
+    },
+    "volume:vah|resistance": {
+      "held": 15,
+      "broken": 41,
+      "censored": 0
+    },
+    "volume:val|resistance": {
+      "held": 11,
+      "broken": 26,
+      "censored": 0
+    },
+    "volume:hvn|resistance": {
+      "held": 8,
+      "broken": 31,
+      "censored": 1
+    },
+    "round|support": {
+      "held": 19,
+      "broken": 63,
+      "censored": 0
+    },
+    "round|resistance": {
+      "held": 16,
+      "broken": 60,
+      "censored": 0
+    },
+    "box:上沿|resistance": {
+      "held": 20,
+      "broken": 72,
+      "censored": 0
+    },
+    "box:下沿|support": {
+      "held": 20,
+      "broken": 68,
+      "censored": 0
+    },
+    "confluence|support": {
+      "held": 110,
+      "broken": 132,
+      "censored": 0
+    },
+    "confluence|resistance": {
+      "held": 73,
+      "broken": 145,
+      "censored": 0
+    },
+    "fib:0.236|resistance": {
+      "held": 8,
+      "broken": 31,
+      "censored": 1
+    },
+    "fib:0.382|resistance": {
+      "held": 5,
+      "broken": 33,
+      "censored": 0
+    },
+    "fib:0.5|resistance": {
+      "held": 1,
+      "broken": 23,
+      "censored": 0
+    },
+    "fib:0.618|resistance": {
+      "held": 5,
+      "broken": 21,
+      "censored": 0
+    },
+    "fib:0.786|resistance": {
+      "held": 6,
+      "broken": 20,
+      "censored": 0
+    },
+    "volume:val|support": {
+      "held": 16,
+      "broken": 25,
+      "censored": 0
+    },
+    "volume:poc|support": {
+      "held": 6,
+      "broken": 8,
+      "censored": 0
+    },
+    "volume:hvn|support": {
+      "held": 4,
+      "broken": 12,
+      "censored": 0
+    },
+    "volume:vah|support": {
+      "held": 30,
+      "broken": 65,
+      "censored": 0
+    },
+    "fib:0.236|support": {
+      "held": 8,
+      "broken": 38,
+      "censored": 0
+    },
+    "fib:0.5|support": {
+      "held": 7,
+      "broken": 22,
+      "censored": 0
+    },
+    "fib:0.786|support": {
+      "held": 9,
+      "broken": 13,
+      "censored": 0
+    },
+    "fib:0.382|support": {
+      "held": 7,
+      "broken": 27,
+      "censored": 0
+    },
+    "fib:0.618|support": {
+      "held": 7,
+      "broken": 13,
+      "censored": 0
+    },
+    "gap|support": {
+      "held": 31,
+      "broken": 45,
+      "censored": 0
+    },
+    "channel:趋势线|support": {
+      "held": 9,
+      "broken": 81,
+      "censored": 0
+    },
+    "channel:通道|resistance": {
+      "held": 39,
+      "broken": 148,
+      "censored": 2
+    },
+    "channel:通道|support": {
+      "held": 34,
+      "broken": 145,
+      "censored": 0
+    },
+    "channel:趋势线|resistance": {
+      "held": 15,
+      "broken": 66,
+      "censored": 3
+    },
+    "ma:MA20|resistance": {
+      "held": 19,
+      "broken": 67,
+      "censored": 1
+    },
+    "ma:MA20|support": {
+      "held": 10,
+      "broken": 63,
+      "censored": 2
+    },
+    "ma:MA60|support": {
+      "held": 11,
+      "broken": 31,
+      "censored": 0
+    },
+    "ma:MA60|resistance": {
+      "held": 13,
+      "broken": 28,
+      "censored": 1
+    },
+    "ma:MA120|resistance": {
+      "held": 7,
+      "broken": 22,
+      "censored": 0
+    },
+    "ma:MA120|support": {
+      "held": 4,
+      "broken": 20,
+      "censored": 0
+    },
+    "ma:MA250|resistance": {
+      "held": 2,
+      "broken": 7,
+      "censored": 0
+    },
+    "ma:MA250|support": {
+      "held": 1,
+      "broken": 6,
+      "censored": 0
+    },
+    "boll:上轨|resistance": {
+      "held": 33,
+      "broken": 42,
+      "censored": 1
+    },
+    "boll:上轨|support": {
+      "held": 1,
+      "broken": 20,
+      "censored": 0
+    },
+    "boll:中轨|resistance": {
+      "held": 19,
+      "broken": 67,
+      "censored": 1
+    },
+    "boll:中轨|support": {
+      "held": 10,
+      "broken": 63,
+      "censored": 2
+    },
+    "boll:下轨|support": {
+      "held": 36,
+      "broken": 51,
+      "censored": 0
+    },
+    "boll:下轨|resistance": {
+      "held": 0,
+      "broken": 25,
+      "censored": 0
+    },
+    "donchian:上轨|resistance": {
+      "held": 39,
+      "broken": 75,
+      "censored": 0
+    },
+    "donchian:下轨|support": {
+      "held": 39,
+      "broken": 57,
+      "censored": 0
+    },
+    "pivot:R1|resistance": {
+      "held": 1079,
+      "broken": 364,
+      "censored": 0
+    },
+    "pivot:P|resistance": {
+      "held": 631,
+      "broken": 330,
+      "censored": 0
+    },
+    "pivot:S1|support": {
+      "held": 1148,
+      "broken": 352,
+      "censored": 0
+    },
+    "pivot:S2|support": {
+      "held": 590,
+      "broken": 150,
+      "censored": 0
+    },
+    "pivot:P|support": {
+      "held": 610,
+      "broken": 316,
+      "censored": 0
+    },
+    "pivot:R2|resistance": {
+      "held": 526,
+      "broken": 168,
+      "censored": 0
+    }
+  },
+  "registered": {
+    "swing|support": 125,
+    "swing|resistance": 127,
+    "gap|resistance": 56,
+    "volume|resistance": 145,
+    "round|support": 66,
+    "round|resistance": 67,
+    "box|resistance": 83,
+    "box|support": 81,
+    "confluence|support": 164,
+    "confluence|resistance": 169,
+    "channel|support": 316,
+    "channel|resistance": 311,
+    "fib|resistance": 148,
+    "volume|support": 134,
+    "fib|support": 128,
+    "gap|support": 56
+  },
+  "never_touched": {
+    "swing|support": 10,
+    "swing|resistance": 8,
+    "gap|resistance": 4,
+    "volume|resistance": 27,
+    "round|resistance": 4,
+    "box|resistance": 6,
+    "box|support": 6,
+    "confluence|support": 6,
+    "confluence|resistance": 7,
+    "fib|resistance": 14,
+    "volume|support": 9,
+    "gap|support": 3,
+    "channel|support": 68,
+    "channel|resistance": 71,
+    "fib|support": 4,
+    "round|support": 2
+  },
+  "per_index": {
+    "sh000001": {
+      "swing|support": 67,
+      "swing|resistance": 53,
+      "gap|resistance": 14,
+      "volume|resistance": 43,
+      "round|support": 22,
+      "round|resistance": 21,
+      "box|resistance": 36,
+      "box|support": 30,
+      "confluence|support": 90,
+      "confluence|resistance": 71,
+      "fib|resistance": 42,
+      "volume|support": 55,
+      "fib|support": 49,
+      "gap|support": 22,
+      "channel|support": 95,
+      "channel|resistance": 77,
+      "ma|resistance": 51,
+      "ma|support": 55,
+      "boll|resistance": 61,
+      "boll|support": 63,
+      "donchian|resistance": 39,
+      "donchian|support": 27,
+      "pivot|resistance": 1009,
+      "pivot|support": 1102
+    },
+    "sh000688": {
+      "swing|support": 47,
+      "swing|resistance": 51,
+      "gap|resistance": 28,
+      "fib|resistance": 58,
+      "fib|support": 48,
+      "volume|resistance": 52,
+      "volume|support": 51,
+      "round|support": 20,
+      "round|resistance": 18,
+      "box|resistance": 26,
+      "box|support": 29,
+      "confluence|support": 82,
+      "confluence|resistance": 74,
+      "gap|support": 33,
+      "channel|support": 82,
+      "channel|resistance": 91,
+      "ma|resistance": 59,
+      "ma|support": 38,
+      "boll|resistance": 62,
+      "boll|support": 61,
+      "donchian|resistance": 36,
+      "donchian|support": 33,
+      "pivot|resistance": 1050,
+      "pivot|support": 1035
+    },
+    "sz399673": {
+      "swing|resistance": 52,
+      "gap|resistance": 20,
+      "volume|resistance": 50,
+      "round|support": 40,
+      "round|resistance": 37,
+      "confluence|support": 70,
+      "confluence|resistance": 73,
+      "volume|support": 60,
+      "box|resistance": 30,
+      "swing|support": 49,
+      "fib|resistance": 53,
+      "box|support": 29,
+      "gap|support": 21,
+      "fib|support": 54,
+      "channel|support": 92,
+      "channel|resistance": 100,
+      "ma|resistance": 55,
+      "ma|support": 53,
+      "boll|resistance": 63,
+      "boll|support": 57,
+      "donchian|resistance": 39,
+      "donchian|support": 36,
+      "pivot|resistance": 1039,
+      "pivot|support": 1029
+    }
+  },
+  "elapsed_sec": 114.9
+}

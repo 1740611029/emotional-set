@@ -125,6 +125,28 @@ RSS_SOURCES: list[dict[str, Any]] = [
         "url": _gnews("英伟达 OR 光模块 OR CPO when:2d", lang="zh-CN", gl="CN", ceid="CN:zh-Hans"),
     },
     {
+        # 中美元首/会晤/经贸：元首表态不落在公司词上，需独立主题（2026-12-16 补）
+        "key": "gnews_cn_summit",
+        "name": "Google News 中文 · 中美元首与会晤",
+        "region": "domestic",
+        "kind": "media",
+        "parser": "rss",
+        "need_proxy": True,
+        "url": _gnews(
+            "中美元首 OR 元首会晤 OR 中美会晤 OR 中美经贸 OR 中美会谈 when:2d",
+            lang="zh-CN", gl="CN", ceid="CN:zh-Hans",
+        ),
+    },
+    {
+        "key": "gnews_summit",
+        "name": "Google News · 中美元首与会晤",
+        "region": "overseas",
+        "kind": "media",
+        "parser": "rss",
+        "need_proxy": True,
+        "url": _gnews('"Trump Xi" OR "US-China summit" OR "US China talks" when:2d'),
+    },
+    {
         "key": "nvidia_newsroom",
         "name": "NVIDIA 官方新闻",
         "region": "overseas",
@@ -218,13 +240,32 @@ SOURCES = RSS_SOURCES + CN_SOURCES
 
 
 # ---- 筛选词表 -------------------------------------------------------------
-# 政策主体：命中即视为与市场规则相关（这类主体发文默认改变预期）
+# 政策主体分两层（2026-12-16 用户确认）：
+# - 机构类（本表）：机构发文默认改变规则预期，命中即收
+# - 人名类（PERSON_ACTORS）：人名出现在新闻里不等于政策（可能是人文/丑闻），需叠加市场相关词
 POLICY_ACTORS = (
     "政治局", "国常会", "国务院", "中央经济工作会议", "央行", "人民银行", "证监会", "金融监管总局",
     "发改委", "工信部", "财政部", "统计局", "商务部", "海关总署", "能源局", "网信办", "外汇局",
     "两部门", "三部门", "多部门", "四部门", "部委", "监管层", "交易所",
     "fomc", "fed", "federal reserve", "ecb", "boj", "pboc", "treasury", "white house", "congress",
+    "白宫", "中美元首",
 )
+
+# 人名类政策主体：需叠加板块/龙头/硬事件/价格/业绩词才收
+# （昨天补的「特朗普/总统」直接命中即收，导致「学者妻子希望特朗普助其回家」这类人文新闻混入）
+PERSON_ACTORS = (
+    "特朗普", "川普", "trump", "拜登", "biden", "总统", "president",
+)
+
+# 非主要经济体限定词：文本指向这些经济体时，「央行」这类通用政策词不再享受命中即收
+# （2026-12-16 用户确认：只有美中韩俄欧日英等主要经济体的政策表态值得捕捉；
+#  印尼央行常规表态曾被新浪 7x24 拆成 10+ 条快讯刷屏）
+MINOR_ECONOMIES = (
+    "印尼", "印度尼西亚", "印度", "土耳其", "泰国", "越南", "马来西亚", "菲律宾",
+    "巴西", "墨西哥", "阿根廷", "南非", "沙特", "阿联酋", "埃及", "尼日利亚", "新西兰",
+)
+# MINOR 语境下被降级的通用政策词（机构专名如 fed/ecb 不受影响）
+GENERIC_POLICY_TERMS = ("央行",)
 
 # 全球产业链龙头：影响 A 股映射板块
 GLOBAL_ACTORS = (
@@ -232,6 +273,10 @@ GLOBAL_ACTORS = (
     "海力士", "hynix", "三星电子", "samsung", "苹果", "apple", "特斯拉", "tesla", "微软",
     "microsoft", "谷歌", "google", "meta", "亚马逊", "amazon", "甲骨文", "oracle",
     "anthropic", "xai", "asml", "arm", "qualcomm", "高通", "英特尔", "intel",
+    # 半导体设备/制造/国产链与美股 AI 链（2026-12-16 补，用户重点关注芯片半导体科技）
+    "中芯国际", "smic", "华虹", "寒武纪", "海光", "中际旭创", "新易盛", "天孚通信",
+    "应用材料", "applied materials", "泛林", "lam research", "科磊", "kla", "东京电子",
+    "marvell", "迈威尔", "超微电脑", "supermicro", "coreweave",
 )
 
 # 板块与技术词：用于「价格/供需/硬事件」落地到具体环节
@@ -240,6 +285,11 @@ SECTOR_TERMS = (
     "稀土", "光伏", "储能", "锂电", "固态电池", "军工", "创新药", "医药", "地产", "券商",
     "银行", "保险", "煤炭", "有色", "钢铁", "化工", "航运", "港口", "电力", "白酒", "消费",
     "汽车", "机器人", "低空", "卫星", "核电", "电网", "算力租赁", "服务器", "封装",
+    # 芯片/半导体/科技细分（2026-12-16 补，用户重点关注方向；英文不单独收 chip 以免误伤 chipotle 等）
+    "光刻机", "光刻", "刻蚀", "eda", "先进封装", "chiplet", "光通信", "硅光", "光芯片",
+    "dram", "nand", "闪存", "gpu", "ai芯片", "大模型", "ai应用", "国产替代", "自主可控",
+    "半导体设备", "半导体材料", "光刻胶", "电子特气", "硅片", "代工", "封测", "先进制程",
+    "semiconductor", "chips", "wafer", "foundry", "lithography",
 )
 
 # 硬事件：规则改变 / 断供 / 事故 / 监管行动
@@ -248,6 +298,10 @@ HARD_EVENTS = (
     "立案", "处罚", "召回", "裁员", "破产", "违约", "退市", "停牌", "限电", "限产",
     "tariff", "export control", "entity list", "sanction", "ban", "halt", "recall",
     "investigation", "probe", "lawsuit", "layoff", "outage", "breach", "hack", "delisting",
+    # 放松方向：管制/禁令的缓和同样是规则变化（2026-12-16 补；ease/lift 用带尾形态避免
+    # 命中 decrease/release 等子串）
+    "放宽", "松绑", "解除禁令", "解除制裁", "解除限制", "恢复供应", "恢复供货", "恢复出口",
+    "扩大出口", "出口许可", "export license", "easing", "lifts", "lifted", "resume",
 )
 
 # 价格与供需：涨价降价、缺货、扩产
@@ -495,13 +549,22 @@ def market_relevant(title: str, summary: str) -> bool:
         return False
     has_sector = any(term in text for term in SECTOR_TERMS)
     has_global = any(term in text for term in GLOBAL_ACTORS)
-    has_policy = any(term in text for term in POLICY_ACTORS)
     has_hard = any(term in text for term in HARD_EVENTS)
     has_price = any(term in text for term in PRICE_SUPPLY)
     has_perf = any(term in text for term in PERF_EVENTS)
 
-    # 1) 政策主体发文：直接收（这类主体发文默认改变规则预期）
+    # 非主要经济体语境下，「央行」等通用政策词降级（机构专名不受影响）
+    policy_terms = POLICY_ACTORS
+    if any(term in text for term in MINOR_ECONOMIES):
+        policy_terms = tuple(t for t in POLICY_ACTORS if t not in GENERIC_POLICY_TERMS)
+    has_policy = any(term in text for term in policy_terms)
+    has_person = any(term in text for term in PERSON_ACTORS)
+
+    # 1) 机构类政策主体发文：直接收（这类主体发文默认改变规则预期）
     if has_policy:
+        return True
+    # 1b) 领导人个人表态：人名出现不等于政策，需叠加市场相关词
+    if has_person and (has_sector or has_global or has_hard or has_price or has_perf):
         return True
     # 2) 全球龙头 + 硬事件/业绩/价格供需
     if has_global and (has_hard or has_perf or has_price):
@@ -527,6 +590,12 @@ def rank_of(title: str, summary: str) -> int:
     text = f"{title} {summary}".lower()
     if any(term in text for term in TOP_TERMS):
         return 3
+    # 元首级表态落到具体板块/硬事件上：方向性信号，置顶
+    # （2026-12-16 用户确认：「特朗普愿向中国出口更多芯片」这类应为 S 级而非 A）
+    if any(term in text for term in PERSON_ACTORS) and (
+        any(term in text for term in HARD_EVENTS) or any(term in text for term in SECTOR_TERMS)
+    ):
+        return 3
     if classify_notice(title):
         return 1
     return 2
@@ -537,6 +606,27 @@ def _norm_key(title: str) -> str:
     text = re.sub(r"\s*[-—|]\s*[^-—|]{1,20}$", "", title)
     text = re.sub(r"[^\w\u4e00-\u9fff]", "", text).lower()
     return text[:24]
+
+
+# 相似度去重阈值：2026-12-16 用当日 148 条真实产物扫描定阈。
+# 0.55 会把方向相反的报道误并（"sees longer inflation" vs "sees falling inflation"），0.6 只合并同一事件的高度近似写法。
+DUP_SIM_THRESHOLD = 0.6
+
+
+def _title_bigrams(title: str) -> set[str]:
+    """标题字符二元组集合，用于「同一事件、不同媒体不同写法」的相似度判定。"""
+    text = re.sub(r"[^\w\u4e00-\u9fff]", "", title).lower()
+    if len(text) < 2:
+        return {text} if text else set()
+    return {text[i:i + 2] for i in range(len(text) - 1)}
+
+
+def _title_similar(a: set[str], b: set[str]) -> float:
+    """bigram 集合的 Jaccard 相似度。"""
+    if not a or not b:
+        return 0.0
+    inter = len(a & b)
+    return inter / (len(a) + len(b) - inter)
 
 
 # ---- 英文机器翻译 ---------------------------------------------------------
@@ -792,7 +882,17 @@ def build(use_proxy: bool | None = None, max_workers: int = 4) -> dict[str, Any]
         kept.append(row)
 
     kept.sort(key=lambda row: (row["published_at"], row["rank"]), reverse=True)
-    kept = kept[:MAX_ITEMS]
+    # 相似度去重：norm_key 只能挡「前 24 字全同」；同一事件被不同媒体用不同写法报道时
+    # 靠 bigram 相似度合并，保留排序最靠前（更新 / 级别更高）的一条
+    deduped: list[dict[str, Any]] = []
+    deduped_sigs: list[set[str]] = []
+    for row in kept:
+        sig = _title_bigrams(row["title"])
+        if any(_title_similar(sig, s) >= DUP_SIM_THRESHOLD for s in deduped_sigs):
+            continue
+        deduped.append(row)
+        deduped_sigs.append(sig)
+    kept = deduped[:MAX_ITEMS]
     for row in kept:
         row["published_at"] = row["published_at"].strftime("%Y-%m-%d %H:%M")
 

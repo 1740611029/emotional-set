@@ -1,0 +1,64 @@
+- generic [active]:
+  - generic:
+    - generic:
+      - complementary [ref=e1]:
+        - generic [ref=e3]:
+          - generic [ref=e4]: S
+          - generic [ref=e5]:
+            - heading "SignalHub" [level=1] [ref=e6]
+            - paragraph [ref=e7]: 信号指标中心
+        - navigation [ref=e8]:
+          - generic [ref=e9]:
+            - generic [ref=e10]: 博主动态
+            - link "【全能的野人】发文" [ref=e11] [cursor=pointer]:
+              - /url: /blogger
+              - img [ref=e12]
+              - text: 【全能的野人】发文
+          - generic [ref=e15]:
+            - generic [ref=e16]: 消息
+            - link "消息雷达" [ref=e17] [cursor=pointer]:
+              - /url: /news-radar
+              - img [ref=e18]
+              - text: 消息雷达
+          - generic [ref=e23]:
+            - generic [ref=e24]: 指数
+            - link "指数支撑压力" [ref=e25] [cursor=pointer]:
+              - /url: /support-resistance
+              - img [ref=e26]
+              - text: 指数支撑压力
+          - generic [ref=e30]:
+            - generic [ref=e31]: 情绪
+            - link "连板周期" [ref=e32] [cursor=pointer]:
+              - /url: /limit-cycle
+              - img [ref=e33]
+              - text: 连板周期
+          - generic [ref=e36]:
+            - generic [ref=e37]: 龙虎榜
+            - link "龙虎榜知名游资" [ref=e38] [cursor=pointer]:
+              - /url: /lhb
+              - img [ref=e39]
+              - text: 龙虎榜知名游资
+          - generic [ref=e42]:
+            - generic [ref=e43]: 量能
+            - link "ETF 放量" [ref=e44] [cursor=pointer]:
+              - /url: /etf-volume
+              - img [ref=e45]
+              - text: ETF 放量
+          - generic [ref=e47]:
+            - generic [ref=e48]: 机构持仓
+            - link "机构多空单" [ref=e49] [cursor=pointer]:
+              - /url: /institutions
+              - img [ref=e50]
+              - text: 机构多空单
+        - generic [ref=e53]:
+          - generic [ref=e56]: 系统状态
+          - paragraph [ref=e57]: 数据实时同步中
+      - main:
+        - generic [ref=e58]:
+          - generic:
+            - generic:
+              - generic:
+                - heading "指数支撑压力" [level=2] [ref=e59]
+                - generic [ref=e60]: "|"
+                - generic [ref=e61]: "--"
+        - generic [ref=e62]: 加载中…

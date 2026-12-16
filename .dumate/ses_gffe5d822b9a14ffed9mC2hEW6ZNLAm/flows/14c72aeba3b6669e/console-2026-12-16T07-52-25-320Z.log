@@ -1,0 +1,4 @@
+[     799ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=44d7fbe7:22164
+[    3966ms] [ERROR] [ECharts] Component legend is used but not imported.
+import { LegendComponent } from 'echarts/components';
+echarts.use([LegendComponent]); @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-HBJMDXPX.js?v=44d7fbe7:603

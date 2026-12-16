@@ -16,8 +16,8 @@ import type { PanelEntry } from '../lib/supportResistanceChart';
 const TIMEFRAME_LABELS: Record<TimeframeKey, string> = { daily: '日线', weekly: '周线' };
 
 const METHOD_GROUPS: Array<{ title: string; methods: MethodKey[] }> = [
-  { title: '价格结构', methods: ['confluence', 'swing', 'channel', 'box', 'gap', 'fib', 'round'] },
-  { title: '参数指标', methods: ['ma', 'boll', 'donchian', 'pivot'] },
+  { title: '价格结构', methods: ['confluence', 'swing', 'channel', 'box', 'fib'] },
+  
   { title: '量能分布', methods: ['volume'] },
 ];
 
@@ -26,6 +26,49 @@ const ROLE_META: Record<LevelRole, { label: string; dot: string; text: string }>
   resistance: { label: '压力位', dot: 'bg-[#d65f45]', text: 'text-[#d65f45]' },
   near: { label: '现价区域', dot: 'bg-[#a87518]', text: 'text-[#a87518]' },
 };
+
+/** 图表上方摘要条：截至数据尾日最近的压力、支撑各 1 档，口径与右侧栏一致（共振优先、按距现价排序）。 */
+function KeyLevelsSummary({ data }: { data: SupportTimeframe }) {
+  const panel = useMemo(() => buildLevelPanel(data), [data]);
+  const groups: Array<{ role: 'resistance' | 'support'; label: string; sign: string }> = [
+    { role: 'resistance', label: '压力', sign: '+' },
+    { role: 'support', label: '支撑', sign: '-' },
+  ];
+  return (
+    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mb-3 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2">
+      {groups.map(({ role, label, sign }) => {
+        const meta = ROLE_META[role];
+        const entries = panel[role].slice(0, 1);
+        return (
+          <div key={role} className="flex flex-wrap items-center gap-1.5 min-w-0">
+            <span className={`flex items-center gap-1 text-[11px] font-bold shrink-0 ${meta.text}`}>
+              <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
+              {label}
+            </span>
+            {entries.length === 0 ? (
+              <span className="text-[11px] text-slate-400">暂无</span>
+            ) : (
+              entries.map(({ level, distancePct }) => (
+                <span
+                  key={level.id}
+                  title={level.description ? `${level.label}：${level.description}` : level.label}
+                  className="inline-flex items-baseline gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5"
+                >
+                  <span className={`font-mono text-[11px] font-bold ${meta.text}`}>{formatLevelRange(level)}</span>
+                  <span className="text-[10px] text-slate-400">
+                    {sign}{distancePct.toFixed(1)}% · {level.method === 'confluence' && level.method_count
+                      ? `${level.method_count} 重共振`
+                      : level.label}
+                  </span>
+                </span>
+              ))
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 /** 侧栏单条：标题 + 大字号点位 + 依据方法，避免图内小字遮挡 K 线。 */
 function PanelRow({ entry, role }: { entry: PanelEntry; role: LevelRole }) {
@@ -116,6 +159,7 @@ function IndexCard({
           </div>
         </div>
       </div>
+      <KeyLevelsSummary data={data} />
       <div className="flex flex-col xl:flex-row gap-4">
         <div className="flex-1 min-w-0">
           <SupportResistanceChart data={data} enabled={enabled} chartKey={`${index.code}-${timeframe}`} />
@@ -153,29 +197,29 @@ export function SupportResistance() {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-6 flex-1 min-h-0 flex flex-col">
       {error && (
-        <div className="mb-5">
+        <div className="mb-4 shrink-0">
           <Notice tone="warn">支撑压力数据刷新失败：{error}。{data ? '当前保留最近一次成功数据。' : '暂无可展示数据，请重试。'}</Notice>
         </div>
       )}
       {data?.data_state === 'degraded' && (
-        <div className="mb-5">
+        <div className="mb-4 shrink-0">
           <Notice tone="warn">部分指数数据缺失，已降级展示；缺失指数卡片内有具体原因。</Notice>
         </div>
       )}
       {!data && isLoading && (
-        <div className="glass-card rounded-2xl p-12 text-center text-sm text-slate-500">指数支撑压力数据加载中…</div>
+        <div className="glass-card rounded-2xl p-12 text-center text-sm text-slate-500 shrink-0">指数支撑压力数据加载中…</div>
       )}
       {!data && !isLoading && (
-        <div className="glass-card rounded-2xl p-6">
+        <div className="glass-card rounded-2xl p-6 shrink-0">
           <EmptyState text="指数支撑压力数据暂不可用" hint="请检查数据服务与指数日线落盘；页面不会以 0 或空数组绘制占位图形" />
         </div>
       )}
 
       {data && (
         <>
-          <div className="glass-card rounded-2xl p-4 mb-6">
+          <div className="glass-card rounded-2xl p-4 shrink-0">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 {(Object.keys(TIMEFRAME_LABELS) as TimeframeKey[]).map((key) => (
@@ -226,32 +270,18 @@ export function SupportResistance() {
             </div>
           </div>
 
-          {readyIndices.map((index) => (
-            <IndexCard key={`${index.code}-${timeframe}`} index={index} timeframe={timeframe} enabled={enabled} />
-          ))}
-          {readyIndices.length === 0 && (
-            <div className="glass-card rounded-2xl p-6">
-              <EmptyState text={`当前无${TIMEFRAME_LABELS[timeframe]}可用数据`} hint="请检查三只指数的日线落盘是否完整" />
-            </div>
-          )}
+          {/* 三个指数共用一个大容器滚动，图层面板留在容器外常驻可见 */}
+          <div className="mt-4 flex-1 min-h-0 overflow-y-auto sr-panel-scroll sr-index-scroll pr-1">
+            {readyIndices.map((index) => (
+              <IndexCard key={`${index.code}-${timeframe}`} index={index} timeframe={timeframe} enabled={enabled} />
+            ))}
+            {readyIndices.length === 0 && (
+              <div className="glass-card rounded-2xl p-6">
+                <EmptyState text={`当前无${TIMEFRAME_LABELS[timeframe]}可用数据`} hint="请检查三只指数的日线落盘是否完整" />
+              </div>
+            )}
 
-          <div className="glass-card rounded-2xl p-6">
-            <h3 className="text-base font-bold text-slate-800 mb-2">方法与口径</h3>
-            <ul className="space-y-1.5 mb-4">
-              {data.methodology.map((item) => (
-                <li key={item.name} className="text-xs text-slate-500 leading-relaxed">
-                  <span className="font-semibold text-slate-700">{item.name}</span>
-                  <span className="text-slate-400">（{item.source}）</span>：{item.note}
-                  <a href={item.url} target="_blank" rel="noreferrer" className="ml-1 text-ocean-500 hover:underline">来源</a>
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-1">
-              {data.notes.map((note) => (
-                <li key={note} className="text-[11px] text-slate-400 leading-relaxed">· {note}</li>
-              ))}
-            </ul>
-          </div>
+            </div>
         </>
       )}
     </div>

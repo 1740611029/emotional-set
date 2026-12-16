@@ -50,5 +50,23 @@ export function SupportResistanceChart({ data, enabled, chartKey }: Props) {
     chartRef.current?.setOption(option, { notMerge: true });
   }, [option, chartKey]);
 
+  // ECharts（zrender）在 canvas 上消费滚轮，鼠标停在图上时页面不会滚动；
+  // 这里在捕获阶段把滚轮转给外层指数滚动容器，保证三个指数在同一容器里滚轮可滚。
+  useEffect(() => {
+    const element = containerRef.current;
+    if (!element) return undefined;
+    const forwardWheel = (event: WheelEvent) => {
+      const scroller = element.closest<HTMLElement>('.sr-index-scroll');
+      if (!scroller || scroller.scrollHeight <= scroller.clientHeight + 1) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientHeight : 1;
+      const delta = event.deltaY * unit;
+      if (!delta) return;
+      event.preventDefault();
+      scroller.scrollTop += delta;
+    };
+    element.addEventListener('wheel', forwardWheel, { passive: false });
+    return () => element.removeEventListener('wheel', forwardWheel);
+  }, []);
+
   return <div ref={containerRef} className="w-full h-[430px]" />;
 }

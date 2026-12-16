@@ -2,19 +2,18 @@
  *  展示原则：图内只画线，文字说明放页面侧栏；Y 轴只按可见 K 线定界，画线不许压扁 K 线。 */
 import type { EChartsCoreOption } from 'echarts/core';
 import type {
-  LevelRole, MethodKey, SupportBar, SupportLevel, SupportTimeframe,
+  LevelRole, MethodKey, SupportLevel, SupportTimeframe,
 } from '../data/supportResistance';
 
 export const METHOD_LABELS: Record<MethodKey, string> = {
   confluence: '重点共振区', swing: '前高 / 前低', channel: '通道 / 趋势线', box: '震荡箱体',
-  gap: '未回补缺口', fib: '斐波那契回撤', ma: '移动平均线', boll: '布林带',
-  donchian: '唐奇安通道', pivot: '经典枢轴点', volume: '成交密集区', round: '整数关口',
+  fib: '斐波那契回撤', volume: '成交密集区',
 };
 
-/** 默认图层：只展示多方法共振区与价格结构；单一指标（均线/枢轴/布林等）默认关闭。 */
+/** 默认图层：打开页面只选中「重点共振区」，其余图层默认关闭，需要时手动开。 */
 export const DEFAULT_METHODS: Record<MethodKey, boolean> = {
-  confluence: true, swing: true, channel: true, box: true, gap: true, fib: false,
-  ma: false, boll: false, donchian: false, pivot: false, volume: false, round: false,
+  confluence: true, swing: false, channel: false, box: false, fib: false,
+  volume: false,
 };
 
 function cssVar(name: string, fallback: string): string {
@@ -90,37 +89,12 @@ export function buildLevelPanel(data: SupportTimeframe): Record<LevelRole, Panel
   return groups;
 }
 
-function indicatorSeries(data: SupportTimeframe, enabled: Record<MethodKey, boolean>) {
-  const colors = palette();
-  const definitions: Array<{ method: MethodKey; field: keyof SupportBar; label: string; color: string; dashed?: boolean }> = [
-    { method: 'ma', field: 'ma20', label: 'MA20', color: colors.ocean },
-    { method: 'ma', field: 'ma60', label: 'MA60', color: colors.amber },
-    { method: 'ma', field: 'ma120', label: 'MA120', color: colors.violet },
-    { method: 'ma', field: 'ma250', label: 'MA250', color: colors.muted, dashed: true },
-    { method: 'boll', field: 'boll_upper', label: 'BOLL 上', color: colors.resistance, dashed: true },
-    { method: 'boll', field: 'boll_mid', label: 'BOLL 中', color: colors.amber },
-    { method: 'boll', field: 'boll_lower', label: 'BOLL 下', color: colors.support, dashed: true },
-    { method: 'donchian', field: 'donchian_upper', label: '唐奇安上', color: colors.resistance, dashed: true },
-    { method: 'donchian', field: 'donchian_lower', label: '唐奇安下', color: colors.support, dashed: true },
-  ];
-  return definitions.filter((item) => enabled[item.method]).map((item) => {
-    const values = data.bars.map((bar) => bar[item.field] as number | null);
-    return {
-      name: item.label, type: 'line', data: values, xAxisIndex: 0, yAxisIndex: 0,
-      showSymbol: false, symbol: 'none', connectNulls: false, silent: true, z: 3,
-      lineStyle: { width: 1.2, color: item.color, type: item.dashed ? 'dashed' : 'solid', opacity: 0.88 },
-      emphasis: { disabled: true },
-    };
-  });
-}
-
 export function buildSupportResistanceOption(
   data: SupportTimeframe,
   enabled: Record<MethodKey, boolean>,
 ): EChartsCoreOption {
   const colors = palette();
   const dates = data.bars.map((bar) => bar.date);
-  const lastBar = data.bars[data.bars.length - 1];
   // Y 轴只按可见 K 线定界（±8% 留白）：任何画线（含远端通道投影）都不得压缩 K 线。
   const visibleLow = Math.min(...data.bars.map((bar) => bar.low));
   const visibleHigh = Math.max(...data.bars.map((bar) => bar.high));
@@ -157,7 +131,7 @@ export function buildSupportResistanceOption(
       const color = roleColor(level.role, colors);
       markLines.push({
         name: level.label, yAxis: level.value, symbol: 'none',
-        lineStyle: { color, width: 1, type: level.method === 'pivot' ? 'dotted' : 'dashed', opacity: 0.6 },
+        lineStyle: { color, width: 1, type: 'dashed', opacity: 0.6 },
         label: { show: false },
         emphasis: { disabled: true },
       });
@@ -214,15 +188,9 @@ export function buildSupportResistanceOption(
     });
   }
 
-  // 最新价是坐标参照，不参与任何支撑压力计算；只画虚线不写字（数值在页头与 Y 轴上）。
-  markLines.push({
-    name: '最新收盘', yAxis: lastBar.close, symbol: 'none',
-    lineStyle: { color: colors.latest, width: 1, type: 'dotted', opacity: 0.72 },
-    label: { show: false },
-    emphasis: { disabled: true },
-  });
+  // 最新价参考线（markLine）已按用户要求移除；当前价仍可在页头与 Y 轴读到。
 
-  const indicators = indicatorSeries(data, enabled);
+  
 
   return {
     animation: false,
@@ -276,7 +244,7 @@ export function buildSupportResistanceOption(
       },
     ],
     dataZoom: [
-      { type: 'inside', xAxisIndex: [0, 1], start: 0, end: 100, zoomOnMouseWheel: true, moveOnMouseMove: true },
+      { type: 'inside', xAxisIndex: [0, 1], start: 0, end: 100, zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: true },
       {
         type: 'slider', xAxisIndex: [0, 1], bottom: 2, height: 16,
         borderColor: colors.grid, fillerColor: 'rgba(58,154,106,0.12)',
@@ -302,15 +270,8 @@ export function buildSupportResistanceOption(
           value: bar.volume, itemStyle: { color: bar.close >= bar.open ? colors.up : colors.down, opacity: 0.55 },
         })),
       },
-      ...indicators,
+      
     ],
-    // 指标线用文字图例区分（仅在手动开启指标时出现），不进图内写标注。
-    legend: indicators.length
-      ? {
-        top: 0, left: 4, itemWidth: 16, itemHeight: 2, itemGap: 10, icon: 'rect',
-        textStyle: { fontSize: 10, color: colors.muted },
-        data: indicators.map((item) => item.name),
-      }
-      : undefined,
+    
   } as unknown as EChartsCoreOption;
 }
