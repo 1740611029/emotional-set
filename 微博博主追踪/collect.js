@@ -38,7 +38,13 @@ const AUTHOR = '全能的野人_';
 const UID = '2789835703';
 const HOMEPAGE = `https://www.sina.cn/media/${UID}`;
 const PAGE_URL = HOMEPAGE;
+const DETAIL_URL = (mid) => `https://www.sina.cn/news/detail/${mid}.html`;
+/** 详情页抓取间隔（毫秒）：逐条串行 + 节流，避免触发 432 反爬 */
+const DETAIL_DELAY_MS = 1000;
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1';
+
+/** 手动回填模式：node collect.js --backfill（重抓全部已收录发文的详情页全文） */
+const BACKFILL = process.argv.includes('--backfill');
 
 /** 永久保存（2026-12-17 用户确认）：不再按天数清理。retention_days=0 仅为兼容旧前端字段，不代表清理 */
 const RETENTION_DAYS = 0;
@@ -148,6 +154,53 @@ function parsePage(html) {
     });
   }
   return out;
+}
+
+// ---------- 详情页全文 ----------
+// 聚合页列表的 post-text 只是摘要（约 140 字后截断），全文在详情页
+// <article class="article-content"><p>…</p></article> 内（2026-12-17 实测）。
+function extractDetailText(html) {
+  const am = /<article[^>]*class="article-content"[^>]*>([\s\S]*?)<\/article>/.exec(html);
+  if (!am) return '';
+  const inner = am[1].replace(/<div[^>]*class="publish-info"[^>]*>[\s\S]*?<\/div>/gi, '');
+  const paras = [];
+  const pw = /<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let pm;
+  while ((pm = pw.exec(inner)) !== null) {
+    const t = htmlDecode(pm[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''))
+      .replace(/\u200b/g, '')
+      .replace(/[ \t\u3000\u00a0]+/g, ' ')
+      .replace(/\s*\n\s*/g, '\n')
+      .trim();
+    if (t) paras.push(t);
+  }
+  return paras.join('\n');
+}
+
+/** 抓一条详情页全文；失败返回空串（调用方保留列表摘要，不丢数据） */
+async function fetchDetailText(mid, attempts = 2, timeoutMs = 15000) {
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const res = await fetch(DETAIL_URL(mid), {
+        headers: { 'user-agent': UA, referer: 'https://www.sina.cn/' },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (res.status === 432) {
+        log(`详情页 ${mid} 第 ${i}/${attempts} 次被限流（432）`);
+      } else if (!res.ok) {
+        log(`详情页 ${mid} 第 ${i}/${attempts} 次 HTTP ${res.status}`);
+      } else {
+        const text = extractDetailText(await res.text());
+        if (text) return text;
+        log(`详情页 ${mid} 第 ${i}/${attempts} 次未解析到正文`);
+      }
+    } catch (e) {
+      log(`详情页 ${mid} 第 ${i}/${attempts} 次请求失败：${e.message}`);
+    }
+    if (i < attempts) await sleep(1500);
+  }
+  return '';
 }
 
 // ---------- 抓取 ----------
@@ -332,6 +385,38 @@ process.on('uncaughtException', (e) => {
   process.exit(1);
 });
 
+// ---------- 回填：重抓已收录发文的详情页全文 ----------
+async function runBackfill(posts) {
+  const todo = [...posts].sort((a, b) => a.ctime - b.ctime);
+  log(`回填开始：共 ${todo.length} 条，逐条抓详情页全文（间隔 ${DETAIL_DELAY_MS}ms）`);
+  let updated = 0;
+  let failed = 0;
+  let checked = 0;
+  for (const p of todo) {
+    const mid = String(p.id || '').replace(/^wb_/, '');
+    if (!mid) continue;
+    const full = await fetchDetailText(mid);
+    checked++;
+    if (full) {
+      if (full !== p.text) updated++;
+      p.text = full;
+      p.full_text = true;
+    } else {
+      failed++;
+    }
+    // 回填耗时可能超过锁的 3 分钟有效期，逐条续期避免计划任务撞车
+    try { fs.utimesSync(LOCK_FILE, new Date(), new Date()); } catch (e) { /* ignore */ }
+    await sleep(DETAIL_DELAY_MS);
+  }
+  posts.sort((a, b) => a.ctime - b.ctime);
+  fs.writeFileSync(MD_PATH, renderFull(posts), 'utf8');
+  writeJSON(POSTS_FILE, {
+    meta: { updated_at: cnNow(), retention_days: RETENTION_DAYS, total: posts.length },
+    posts,
+  });
+  log(`回填完成：检查 ${checked} 条，改写 ${updated} 条，失败 ${failed} 条`);
+}
+
 // ---------- 主流程 ----------
 async function main() {
   ensureDirs();
@@ -345,6 +430,11 @@ async function main() {
     const store = readJSON(POSTS_FILE, { posts: [] });
     const known = new Set(state.seen_ids || []);
     const posts = store.posts || [];
+
+    if (BACKFILL) {
+      await runBackfill(posts);
+      return;
+    }
 
     const { html } = await fetchPage(3);
     if (!html) throw new Error('聚合页返回空内容');
@@ -366,14 +456,54 @@ async function main() {
       }
     }
 
+    // 列表页 post-text 只是摘要（约 140 字截断），新发文逐条抓详情页取全文
+    for (const item of fresh) {
+      const mid = item.id.replace(/^wb_/, '');
+      const full = await fetchDetailText(mid);
+      if (full) {
+        item.text = full;
+        item.full_text = true;
+      } else {
+        log(`新发文详情页全文获取失败，暂存列表摘要：${item.ctime_str}[${item.id}]`);
+      }
+      await sleep(DETAIL_DELAY_MS);
+    }
+
     if (fresh.length) posts.push(...fresh);
+
+    // 兜底补抓：此前全文获取失败的条目，每轮最多补 3 条（成功后需整篇重建 md）
+    let retryUpdated = false;
+    const freshIds = new Set(fresh.map((p) => p.id));
+    const retryList = posts
+      .filter((p) => !freshIds.has(p.id) && p.full_text !== true && (p.full_text_attempts || 0) < 3)
+      .sort((a, b) => b.ctime - a.ctime)
+      .slice(0, 3);
+    for (const p of retryList) {
+      const mid = String(p.id || '').replace(/^wb_/, '');
+      const full = mid ? await fetchDetailText(mid) : '';
+      p.full_text_attempts = (p.full_text_attempts || 0) + 1;
+      if (full) {
+        p.text = full;
+        p.full_text = true;
+        delete p.full_text_attempts;
+        retryUpdated = true;
+      }
+      await sleep(DETAIL_DELAY_MS);
+    }
     posts.sort((a, b) => a.ctime - b.ctime);
 
     // 永久保存：不再按天数清理，全部历史记录原样保留
     const kept = posts;
     const freshKept = fresh;
 
-    const mode = writeMarkdown(kept, freshKept);
+    let mode;
+    if (retryUpdated) {
+      // 补抓改写了历史条目正文，追加模式覆盖不到旧段落，整篇重建
+      fs.writeFileSync(MD_PATH, renderFull(kept), 'utf8');
+      mode = 'rebuild';
+    } else {
+      mode = writeMarkdown(kept, freshKept);
+    }
     if (mode !== 'noop') log(`Markdown 写入方式：${mode === 'append' ? '末尾追加' : '整篇重建'}`);
 
     writeJSON(POSTS_FILE, {
