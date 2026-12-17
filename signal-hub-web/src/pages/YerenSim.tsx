@@ -285,7 +285,7 @@ export function YerenSim() {
             </span>
           </div>
           <p className="mt-1 shrink-0 text-xs text-slate-400">
-            候选 = 野人买点命中（B2 分歧转一致 / B1 首板 / B3 0轴低吸）· 已按野人优先级排序 · 点击看日K与B/S点
+            候选 = 野人买点命中（B2 分歧转一致 / B1 首板 / B3 0轴低吸）· 已按野人优先级排序 · 点击看日K与 B/S/T 点
           </p>
           <div className="mt-3 min-h-0 flex-1 overflow-y-auto">
             {candidates.length === 0 ? (
@@ -364,7 +364,7 @@ export function YerenSim() {
                         key={p.code}
                         onClick={() => openDialog(p.code, p.name)}
                         className="cursor-pointer border-b border-slate-50 hover:bg-emerald-50/40"
-                        title="点击查看日 K 线与 B/S 点"
+                        title="点击查看日 K 线与 B/S/T 点"
                       >
                         <td className="py-2">
                           <div className="font-medium text-slate-700">{p.name}</div>
@@ -386,7 +386,7 @@ export function YerenSim() {
           <section className="flex min-h-0 flex-1 flex-col rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
             <div className="flex shrink-0 items-baseline justify-between">
               <h2 className="text-base font-semibold text-slate-800">买卖记录</h2>
-              <span className="text-xs text-slate-400">点击行看个股 K 线与 B/S 点 · 今日高亮</span>
+              <span className="text-xs text-slate-400">点击行看个股 K 线与 B/S/T 点 · 今日高亮</span>
             </div>
             <div className="mt-3 min-h-0 flex-1 overflow-y-auto">
               {!account || account.trades.length === 0 ? (
@@ -409,7 +409,7 @@ export function YerenSim() {
                           key={i}
                           onClick={() => openDialog(t.code, t.name)}
                           className={`cursor-pointer border-b border-slate-50 hover:bg-emerald-50/40 ${today ? 'bg-amber-50/70' : ''}`}
-                          title="点击查看日 K 线与 B/S 点"
+                          title="点击查看日 K 线与 B/S/T 点"
                         >
                           <td className="py-2">
                             <div className={`text-xs font-medium ${t.side === 'BUY' ? 'text-rose-600' : 'text-emerald-600'}`}>
