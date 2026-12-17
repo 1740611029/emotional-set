@@ -239,7 +239,7 @@ export function BloggerPosts() {
 
       <div className="mb-5">
         <Notice>
-          两个来源合并展示：<strong>【同花顺】</strong>为本人发文（工作日盘中每 1 分钟抓取），<strong>【微博】</strong>为把本人抖音口播转成文字的转录稿（每 10 分钟抓取），按发布时间混排。
+          两个来源合并展示：<strong>【同花顺】</strong>为本人发文（工作日盘中每 1 分钟抓取），<strong>【微博】</strong>为把本人抖音口播转成文字的转录稿（三个转载号合并去重、每 10 分钟抓取，卡片左侧标记来源账号），按发布时间混排。
           只记录发布时间、关联个股标签与正文原文，全部历史永久保存、不自动清理。页面仅做展示，不构成任何投资建议。
         </Notice>
       </div>
@@ -350,12 +350,14 @@ export function BloggerPosts() {
               {list.map((post) => (
                 <article key={post.id} className="glass-card glass-card-hover rounded-2xl p-5 transition-all">
                   <div className="flex items-start gap-3">
-                    <span className={`self-center inline-flex w-14 shrink-0 justify-center rounded px-1 py-0.5 text-[11px] font-medium ${
-                      post.source === 'weibo'
-                        ? 'bg-ocean-50 text-ocean-700'
-                        : 'bg-brand-50 text-brand-700'
-                    }`}>
-                      {post.source === 'weibo' ? '微博' : '同花顺'}
+                    <span
+                      title={post.source === 'weibo' ? `微博·${post.account || '微博'}` : '同花顺'}
+                      className={`self-center inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                        post.source === 'weibo'
+                          ? 'bg-ocean-50 text-ocean-700'
+                          : 'bg-brand-50 text-brand-700'
+                      }`}>
+                      {post.source === 'weibo' ? (post.account || '微博') : '同花顺'}
                     </span>
                     <div className="w-14 shrink-0 text-right">
                       <div className="text-lg font-bold text-slate-800 tabular-nums">{post.time}</div>

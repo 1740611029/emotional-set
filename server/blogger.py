@@ -32,6 +32,12 @@ PRESENCE_FILE = paths.ROOT / "同花顺博主追踪" / "data" / "web-presence.js
 AUTHOR = "全能的野人"
 USER_ID = 639669238
 HOMEPAGE = "https://t.10jqka.com.cn/lgt/user_page/?fid=305529#/"
+# 微博转录来源：同一转载博主的三个号，uid → 账号名（页面标记「哪个号捕捉的」）
+WEIBO_ACCOUNTS = {
+    "2789835703": "全能的野人_",
+    "2994547984": "炒饭加火腿_",
+    "2322703624": "全能的野人之天赋异禀·",
+}
 RETENTION_DAYS = 0  # 永久保存（2026-12-17 用户确认），0 表示不按天数清理
 
 
@@ -74,6 +80,12 @@ def _read_source(file: Path, source: str) -> list[dict]:
             for url in item.get("image_urls") or []
             if isinstance(url, str) and url.startswith(("http://", "https://"))
         ]
+        if source == "weibo":
+            # 旧数据无 uid 字段，均为最早接入的主号
+            uid = str(item.get("uid") or "2789835703")
+            account = WEIBO_ACCOUNTS.get(uid, uid)
+        else:
+            account = "同花顺"
         items.append({
             "id": f"{source}:{item.get('id') or ''}",  # 加来源前缀，避免两源 ID 撞车
             "date": str(date),
@@ -84,6 +96,7 @@ def _read_source(file: Path, source: str) -> list[dict]:
             "image_urls": image_urls,
             "url": str(item.get("url") or ""),
             "source": source,
+            "account": account,
         })
     return items
 

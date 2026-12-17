@@ -146,6 +146,8 @@ export interface BloggerPost {
   url: string;
   /** 数据来源：ths=同花顺本源，weibo=微博转录稿（旧数据缺省时按 ths 处理） */
   source?: 'ths' | 'weibo';
+  /** 来源账号名：微博三个转载号之一，或「同花顺」（页面标记哪号捕捉） */
+  account?: string;
 }
 
 /** 同花顺博主动态：落盘数据只读视图 */

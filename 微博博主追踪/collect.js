@@ -35,10 +35,11 @@ const LOCK_FILE = path.join(DATA_DIR, 'run.lock');
 const TOAST_APP_ID = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe';
 
 const AUTHOR = '全能的野人_';
-// 同一转载博主的大小号两个微博源：合并采集，正文相同的发文去重只留一条（主号优先）
+// 同一转载博主的三个微博号：合并采集，正文相同的发文去重只留一条（主号优先）
 const SOURCES = [
   { uid: '2789835703', name: '全能的野人_' },
   { uid: '2994547984', name: '炒饭加火腿_' },
+  { uid: '2322703624', name: '全能的野人之天赋异禀·' },
 ];
 const UID = SOURCES[0].uid;
 const HOMEPAGE = `https://www.sina.cn/media/${UID}`;
@@ -54,7 +55,7 @@ const BACKFILL = process.argv.includes('--backfill');
 /** 永久保存（2026-12-17 用户确认）：不再按天数清理。retention_days=0 仅为兼容旧前端字段，不代表清理 */
 const RETENTION_DAYS = 0;
 /** 2026-12-17 改为「永久保存」标记，会触发一次整篇重建以更新 md 头部旧文案 */
-const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）；大小号同文去重';
+const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）；三个转载号同文去重';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -397,15 +398,34 @@ function normalizeForDedup(text) {
   return String(text || '').replace(/[\s\u200b]+/g, '');
 }
 
+/** "YYYY-MM-DD" + "HH:MM" → 分钟时间戳；解析失败返回 null */
+function postTimeMinutes(p) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(p.date || ''));
+  const t = /^(\d{2}):(\d{2})$/.exec(String(p.time || ''));
+  if (!m || !t) return null;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +t[1], +t[2]) / 60000;
+}
+
+function isNearTime(a, b, minutes) {
+  const ta = postTimeMinutes(a);
+  const tb = postTimeMinutes(b);
+  if (ta === null || tb === null) return false;
+  return Math.abs(ta - tb) <= minutes;
+}
+
 /**
- * 判断两条发文是否同文（同一转载博主的大小号转发同一条内容）：
- * 归一化后完全相同，或较短一方（≥30 字）为较长一方的前缀（列表摘要 vs 详情全文）。
+ * 判断两条发文是否同文（同一转载博主的多个号转发同一条内容）：
+ * 1) 归一化后完全相同：正文 ≥8 字直接判同；极短同文（如纯图片帖「分享图片」）需发布时间差 ≤60 分钟
+ * 2) 较短一方（≥30 字）为较长一方的前缀（列表摘要 vs 详情全文）也判同
  */
 function isSameContent(a, b) {
   const na = normalizeForDedup(a.text);
   const nb = normalizeForDedup(b.text);
   if (!na || !nb) return false;
-  if (na === nb) return true;
+  if (na === nb) {
+    if (na.length >= 8) return true;
+    return isNearTime(a, b, 60);
+  }
   const n = Math.min(na.length, nb.length);
   if (n < 30) return false;
   return na.slice(0, n) === nb.slice(0, n);
