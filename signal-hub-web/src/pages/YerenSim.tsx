@@ -1,8 +1,8 @@
-/**
+﻿/**
  * 野人规则选股 · 模拟盘页（/yeren-sim）。
  *
  * 数据全部来自 /api/yeren-sim（后端按 openspec/yeren-sim-rules.md 执行）：
- * - 热榜前100 → 规则筛选候选池；
+ * - 同花顺热股榜前100 → 按野人买点（B1/B2/B3）归类为候选池；
  * - 模拟盘（虚拟10万）按规则自动买卖，记录触发规则编号；
  * - 点击候选股弹日 K 线（复用 StockDailyDialog）。
  *
@@ -14,7 +14,7 @@ import { EmptyState, Notice } from '../components/ui';
 import { StockDailyDialog, type BsMarker } from '../components/StockDailyDialog';
 import { usePageMeta } from '../data/PageMetaProvider';
 
-type Hit = string;
+interface SignalTag { rule: string; evidence: string }
 interface Candidate {
   rank: number;
   code: string;
@@ -22,13 +22,20 @@ interface Candidate {
   price: number;
   change: number;
   pct: number;
+  prev_close?: number;
+  high?: number;
+  low?: number;
+  volume?: number;
   industry?: string;
   source?: string;
-  hits: Hit[];
-  score: number;
-  excluded: boolean;
-  limit_days: number;
-  selected: boolean;
+  boards: number;
+  sector?: string;
+  seal?: number;
+  in_zt: boolean;
+  core: boolean;
+  anomaly: boolean;
+  incremental: boolean;
+  signals: SignalTag[];
 }
 interface Position {
   code: string; name: string; qty: number; cost: number; last: number;
@@ -43,22 +50,36 @@ interface Account {
   position_pct: number; realized_pnl: number; unrealized_pnl: number; total_pnl: number;
   positions: Position[]; trades: Trade[]; updated_at: string | null;
 }
+interface Pools {
+  zt_count: number | null; lb_count: number | null; max_board: number | null;
+  promote_rate: number | null; promote_sample: number | null;
+  zt_prev_count: number | null; lb_prev_count: number | null;
+  dt_count: number; dt_prev_count: number | null;
+  broken_count: number; missing: string[];
+}
 interface Payload {
   data_state: 'ready' | 'error' | string;
   error?: string;
   as_of: string | null;
   hot_total: number;
   selected: Candidate[];
-  actions?: Array<{ side: string; name: string; qty: number; price: number; rule: string; pnl?: number }>;
+  actions?: Array<{ side: string; name: string; qty: number; price: number; rule: string; reason?: string; pnl?: number }>;
   account: Account | null;
+  trading?: boolean;
+  retreat?: boolean;
+  retreat_reasons?: string[];
+  pools?: Pools;
   rules_doc?: string;
 }
 
 const UP = '#c0392b';    // 涨红
 const DOWN = '#3a9a6a';  // 跌绿（与品牌绿一致）
-const HIT_LABELS: Record<string, string> = {
-  F1: '核心(热榜前30)', F2: '强势(≥3%)', F3: '涨停', F4: '放量', F5: '均线多头', F6: '异动回避',
-  'B-IN1': '开仓', 'B-IN2': '加仓', 'S-OUT1': '冲高减半', 'S-OUT2': '止盈', 'S-OUT3': '止损', 'S-OUT4': '走弱离场', 'S-OUT5': '异动回避',
+// 规则编号 → 展示名；每条编号都对应野人原话，详见 openspec/yeren-sim-rules.md
+const RULE_LABELS: Record<string, string> = {
+  B1: 'B1 首板试错', B2: 'B2 分歧转一致', B3: 'B3 0轴低吸', B4: 'B4 卡异动', B5: 'B5 增量资金',
+  'B-IN1': 'B-IN1 试仓', 'B-IN2': 'B-IN2 加仓',
+  S1: 'S1 冲高降成本', S2: 'S2 异动离场', S3: 'S3 利润装口袋', S5: 'S5 体面离场',
+  S6: 'S6 退潮空仓', S7: 'S7 模式止损',
 };
 
 function fmtMoney(n: number | undefined): string {
@@ -112,7 +133,7 @@ function StatCard({ label, value, sub, color }: { label: string; value: string; 
 }
 
 export function YerenSim() {
-  usePageMeta({ subtitle: '热榜前100按野人规则筛选 · 虚拟10万模拟盘自动买卖' });
+  usePageMeta({ subtitle: '同花顺热股榜前100 · 野人买卖点（B/S）筛选 · 虚拟10万模拟盘' });
   const [data, setData] = useState<Payload | null>(null);
   const [loading, setLoading] = useState(false);
   const [intervalMin, setIntervalMin] = useState(2);
@@ -164,7 +185,7 @@ export function YerenSim() {
         <div>
           <h1 className="text-2xl font-semibold text-slate-800">野人规则选股 · 模拟盘</h1>
           <p className="mt-1 text-sm text-slate-500">
-            热榜前100按野人规则筛选 · 虚拟10万模拟盘自动买卖 · 仅用已发生数据（禁未来函数）
+            同花顺热股榜前100 → 按野人买卖点（B1-B6 / S1-S7）筛选与自动买卖 · 虚拟10万模拟盘 · 仅用已发生数据
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -202,14 +223,42 @@ export function YerenSim() {
             <StatCard label="总资产" value={`¥${fmtMoney(account.total_assets)}`} sub={`初始 ¥${fmtMoney(account.initial_cash)}`} />
             <StatCard label="可用现金" value={`¥${fmtMoney(account.cash)}`} />
             <StatCard label="持仓市值" value={`¥${fmtMoney(account.market_value)}`} />
-            <StatCard label="总仓位" value={`${account.position_pct.toFixed(1)}%`} color="#3a9a6a" sub="可满仓 · 最多5只" />
+            <StatCard label="总仓位" value={`${account.position_pct.toFixed(1)}%`} color="#3a9a6a" sub="试仓30%→加满（野人常备20~30%）" />
             <StatCard label="累计盈亏" value={`${account.total_pnl >= 0 ? '+' : ''}¥${fmtMoney(account.total_pnl)}`} color={pnlColor(account.total_pnl)} sub={`已实现 ${fmtMoney(account.realized_pnl)}`} />
             <StatCard label="持仓浮盈" value={`${account.unrealized_pnl >= 0 ? '+' : ''}¥${fmtMoney(account.unrealized_pnl)}`} color={pnlColor(account.unrealized_pnl)} />
           </div>
           <div className="mt-2 shrink-0 text-xs text-slate-400">
-            账户更新：{fmtTime(account.updated_at)} · 数据源：同花顺热榜·热股·大家都在看 前100（限流时降级东财人气榜）· 规则详见 openspec/yeren-sim-rules.md
+            账户更新：{fmtTime(account.updated_at)} · 数据源：同花顺热榜·热股·大家都在看 前100（限流时降级东财人气榜）· 规则全部来自野人原话（见 openspec/yeren-sim-rules.md）
           </div>
         </>
+      )}
+
+      {/* 四问 / 退潮开关：野人 3.2「四问」与 3.3「分歧 vs 弱势」的客观读数 */}
+      {data?.pools && (
+        <div className={`mt-3 shrink-0 rounded-xl border px-4 py-3 ${data.retreat ? 'border-rose-100 bg-rose-50/60' : 'border-slate-100 bg-slate-50/60'}`}>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+            <span className={`font-medium ${data.retreat ? 'text-rose-700' : 'text-slate-600'}`}>
+              {data.retreat ? '退潮期：只卖不买（S6 退潮空仓）' : '非退潮期：可开仓'}
+            </span>
+            {data.trading === false && (
+              <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-medium text-slate-600">非交易时段：只读不成交</span>
+            )}
+            <span className="text-slate-500">涨停 {data.pools.zt_count ?? '—'} 家（昨日 {data.pools.zt_prev_count ?? '—'}）</span>
+            <span className="text-slate-500">连板 {data.pools.lb_count ?? '—'} 家（昨日 {data.pools.lb_prev_count ?? '—'}）</span>
+            <span className="text-slate-500">最高板 {data.pools.max_board ?? '—'}</span>
+            <span className="text-slate-500">炸板 {data.pools.broken_count} 家</span>
+            <span className="text-slate-500">跌停 {data.pools.dt_count} 家（昨日 {data.pools.dt_prev_count ?? '—'}）</span>
+            <span className="text-slate-500">
+              晋级率 {data.pools.promote_rate ?? '—'}%（样本 {data.pools.promote_sample ?? '—'}，野人「个位数即退潮」）
+            </span>
+          </div>
+          {data.retreat && data.retreat_reasons && data.retreat_reasons.length > 0 && (
+            <div className="mt-1 text-[11px] text-rose-700">{data.retreat_reasons.join('；')}</div>
+          )}
+          {data.pools.missing.length > 0 && (
+            <div className="mt-1 text-[11px] text-amber-700">股池缺失：{data.pools.missing.join('、')}（不补 0、不插值）</div>
+          )}
+        </div>
       )}
 
       {/* 本轮成交提示 */}
@@ -219,7 +268,7 @@ export function YerenSim() {
           <div className="mt-1.5 flex flex-wrap gap-2">
             {data.actions.map((a, i) => (
               <span key={i} className={`rounded-md px-2 py-1 text-xs ${a.side === 'BUY' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>
-                {a.side === 'BUY' ? '买入' : '卖出'} {a.name} {a.qty}股 @{a.price}（{HIT_LABELS[a.rule] ?? a.rule}）
+                {a.side === 'BUY' ? '买入' : '卖出'} {a.name} {a.qty}股 @{a.price}（{RULE_LABELS[a.rule] ?? a.rule}）
               </span>
             ))}
           </div>
@@ -235,19 +284,21 @@ export function YerenSim() {
               {data ? `${candidates.length} / ${data.hot_total} 只 · ${fmtTime(data.as_of)}` : '加载中…'}
             </span>
           </div>
-          <p className="mt-1 shrink-0 text-xs text-slate-400">点击个股查看日 K 线（含该股模拟盘 B/S 点）；标签为命中的野人规则</p>
+          <p className="mt-1 shrink-0 text-xs text-slate-400">
+            候选 = 野人买点命中（B2 分歧转一致 / B1 首板 / B3 0轴低吸）· 已按野人优先级排序 · 点击看日K与B/S点
+          </p>
           <div className="mt-3 min-h-0 flex-1 overflow-y-auto">
             {candidates.length === 0 ? (
-              <EmptyState text="暂无符合规则的个股" />
+              <EmptyState text="暂无命中野人买点的个股" />
             ) : (
               <table className="w-full text-sm">
                 <thead className="sticky top-0 bg-white text-xs text-slate-400">
                   <tr className="border-b border-slate-100">
                     <th className="py-2 text-left font-medium">排名/名称</th>
+                    <th className="py-2 text-right font-medium">连板</th>
                     <th className="py-2 text-right font-medium">现价</th>
                     <th className="py-2 text-right font-medium">涨跌幅</th>
-                    <th className="py-2 text-right font-medium">评分</th>
-                    <th className="py-2 text-left font-medium">命中规则</th>
+                    <th className="py-2 text-left font-medium">命中买点</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -259,20 +310,27 @@ export function YerenSim() {
                     >
                       <td className="py-2">
                         <div className="font-medium text-slate-700">#{s.rank} {s.name}</div>
-                        <div className="text-[11px] text-slate-400 tabular-nums">{s.code}{s.industry ? ` · ${s.industry}` : ''}</div>
+                        <div className="text-[11px] text-slate-400 tabular-nums">{s.code}{s.sector ? ` · ${s.sector}` : (s.industry ? ` · ${s.industry}` : '')}</div>
                       </td>
+                      <td className="py-2 text-right tabular-nums text-slate-600">{s.boards || '—'}</td>
                       <td className="py-2 text-right tabular-nums text-slate-600">{s.price.toFixed(2)}</td>
                       <td className="py-2 text-right tabular-nums font-medium" style={{ color: pnlColor(s.pct) }}>
                         {s.pct >= 0 ? '+' : ''}{s.pct.toFixed(2)}%
                       </td>
-                      <td className="py-2 text-right">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-700">{s.score}</span>
-                      </td>
                       <td className="py-2">
                         <div className="flex flex-wrap gap-1">
-                          {s.hits.map((h) => (
-                            <span key={h} className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">{HIT_LABELS[h] ?? h}</span>
+                          {s.signals.map((sg, i) => (
+                            <span
+                              key={`${sg.rule}-${i}`}
+                              title={sg.evidence}
+                              className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] text-emerald-700"
+                            >
+                              {RULE_LABELS[sg.rule] ?? sg.rule} · {sg.evidence}
+                            </span>
                           ))}
+                          {s.incremental && (
+                            <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[10px] text-sky-700">B5 增量</span>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -310,7 +368,7 @@ export function YerenSim() {
                       >
                         <td className="py-2">
                           <div className="font-medium text-slate-700">{p.name}</div>
-                          <div className="text-[11px] text-slate-400 tabular-nums">{p.code} · {HIT_LABELS[p.entry_rule ?? ''] ?? p.entry_rule}</div>
+                          <div className="text-[11px] text-slate-400 tabular-nums">{p.code} · {RULE_LABELS[p.entry_rule ?? ''] ?? p.entry_rule}</div>
                         </td>
                         <td className="py-2 text-right tabular-nums text-slate-600">{p.qty}</td>
                         <td className="py-2 text-right tabular-nums text-slate-500">{p.cost.toFixed(2)}/{p.last.toFixed(2)}</td>
@@ -358,7 +416,7 @@ export function YerenSim() {
                               {t.side === 'BUY' ? '买入' : '卖出'}{today && <span className="ml-1 rounded bg-amber-100 px-1 py-0.5 text-[10px] text-amber-700">今日</span>}
                             </div>
                             <div className="text-[11px] text-slate-400 tabular-nums">{fmtTime(t.time)}</div>
-                            <div className="text-[10px] text-slate-400">{HIT_LABELS[t.rule] ?? t.rule}</div>
+                            <div className="text-[10px] text-slate-400">{RULE_LABELS[t.rule] ?? t.rule}</div>
                           </td>
                           <td className="py-2 text-slate-700">{t.name}<div className="text-[11px] text-slate-400 tabular-nums">{t.code}</div></td>
                           <td className="py-2 text-right tabular-nums text-slate-500">{t.price.toFixed(2)}×{t.qty}</td>
@@ -379,7 +437,7 @@ export function YerenSim() {
 
       <div className="mt-4 shrink-0 rounded-xl border border-amber-100 bg-amber-50/50 px-4 py-3 text-xs text-amber-800">
         模拟盘仅为规则学习演示，不构成投资建议；真实下单无授权、不可行。所有买卖按现价模拟、忽略滑点，手续费按万三计。
-        盘中判断使用现价而非未收盘收盘价，规避未来函数；规则参数为工程默认值，未经独立样本回测。
+        盘中判断使用现价而非未收盘收盘价，规避未来函数；所有规则均取自野人原话（B1-B9/S1-S7），未做自造指标或阈值。
       </div>
 
       {dialog && (
