@@ -207,7 +207,7 @@ export function YerenSim() {
             <StatCard label="持仓浮盈" value={`${account.unrealized_pnl >= 0 ? '+' : ''}¥${fmtMoney(account.unrealized_pnl)}`} color={pnlColor(account.unrealized_pnl)} />
           </div>
           <div className="mt-2 shrink-0 text-xs text-slate-400">
-            账户更新：{fmtTime(account.updated_at)} · 数据源：同花顺持续放量榜（限流时降级东财人气榜）· 规则详见 openspec/yeren-sim-rules.md
+            账户更新：{fmtTime(account.updated_at)} · 数据源：同花顺热榜·热股·大家都在看 前100（限流时降级东财人气榜）· 规则详见 openspec/yeren-sim-rules.md
           </div>
         </>
       )}

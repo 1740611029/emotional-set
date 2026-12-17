@@ -93,12 +93,139 @@ def _code6(raw: str) -> str:
 
 
 # ---------------- 数据抓取 ----------------
+# 同花顺 App「热榜 → 热股 → 大家都在看」前100（用户 2026-12-17 指定口径，
+# 与 App 内榜单逐名一致：order=名次、rate=热度值、tag.concept_tag=概念标签）。
+THS_HOT_URL = "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock"
+THS_HOT_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36"),
+    "Referer": "https://eq.10jqka.com.cn/",
+}
+TENCENT_QUOTE_URL = "https://qt.gtimg.cn/q="
+
+
+def _to_float(raw: Any) -> float | None:
+    """宽松转 float：None/空串/非法 → None（热度值个别行可能缺失）。"""
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def _tencent_symbol(code: str) -> str:
+    """6 位代码 → 腾讯行情前缀代码（沪 sh / 深 sz / 北 bj）。"""
+    if code.startswith(("6", "9", "5")):
+        return "sh" + code
+    if code.startswith(("4", "8")):
+        return "bj" + code
+    return "sz" + code
+
+
+def _fill_realtime(rows: list[dict[str, Any]]) -> None:
+    """用腾讯实时行情补现价/涨跌幅。
+
+    同花顺热股榜只给热度值与涨跌幅，没有现价，故补这一层（现价只用于 F5 与成交价，
+    涨跌幅以腾讯为准并覆盖热榜值，避免两个来源盘中时点差）。逐批 50 只请求；
+    补齐失败的股票 price=0：F5 不命中、不参与买入，但保留热榜涨跌幅不影响排名口径。
+    """
+    import requests
+
+    codes = [r["code"] for r in rows]
+    for i in range(0, len(codes), 50):
+        chunk = codes[i:i + 50]
+        try:
+            resp = requests.get(
+                TENCENT_QUOTE_URL + ",".join(_tencent_symbol(c) for c in chunk), timeout=10)
+            resp.raise_for_status()
+            resp.encoding = "gbk"
+        except Exception:  # noqa: BLE001  现价补齐失败不影响热榜排名口径
+            continue
+        by_code = {r["code"]: r for r in rows}
+        for line in resp.text.strip().split(";"):
+            fields = line.strip().split("~")
+            if len(fields) < 33:
+                continue
+            target = by_code.get(_code6(fields[2]))
+            if target is None:
+                continue
+            try:
+                price = float(fields[3] or 0)
+                pct = float(fields[32] or 0)
+            except ValueError:
+                continue
+            if price > 0:
+                target["price"] = price
+                target["pct"] = pct
+                target["change"] = round(price - price / (1 + pct / 100), 3)
+
+
+def _fetch_ths_hot() -> list[dict[str, Any]]:
+    """同花顺「大家都在看」热股榜前100（App 默认 1 小时榜，YEREN_HOT_TYPE=day 可切 24 小时榜）。"""
+    import os
+    import requests
+
+    hot_type = os.environ.get("YEREN_HOT_TYPE", "hour").strip().lower()
+    resp = requests.get(
+        THS_HOT_URL,
+        params={"stock_type": "a", "type": hot_type, "list_type": "normal"},
+        headers=THS_HOT_HEADERS, timeout=10,
+    )
+    resp.raise_for_status()
+    data = resp.json().get("data") or {}
+    items = data.get("stock_list") or []
+    rows: list[dict[str, Any]] = []
+    for idx, it in enumerate(items, 1):
+        code = _code6(it.get("code"))
+        if not code:
+            continue
+        tag = it.get("tag") or {}
+        concepts = [str(c) for c in (tag.get("concept_tag") or []) if c]
+        rows.append({
+            "rank": int(it.get("order") or idx),
+            "code": code,
+            "name": str(it.get("name") or ""),
+            "price": 0.0,
+            "change": 0.0,
+            "pct": _to_float(it.get("rise_and_fall")) or 0.0,
+            "heat": _to_float(it.get("rate")),   # 热度值（同花顺 App 展示的「万热度」原值）
+            "industry": " · ".join(concepts[:2]),
+            "source": "ths-hot",
+        })
+    rows.sort(key=lambda r: r["rank"])
+    _fill_realtime(rows)
+    return rows
+
+
+def _fetch_em_hot() -> list[dict[str, Any]]:
+    """东财人气榜（降级源；本机 push2 常限流）。"""
+    import akshare as ak
+
+    df = ak.stock_hot_rank_em()
+    rows: list[dict[str, Any]] = []
+    for _, r in df.iterrows():
+        try:
+            rows.append({
+                "rank": int(r["当前排名"]),
+                "code": _code6(str(r["代码"])),
+                "name": str(r["股票名称"]),
+                "price": float(r["最新价"]),
+                "change": float(r["涨跌额"]),
+                "pct": float(r["涨跌幅"]),
+                "heat": None,
+                "industry": "",
+                "source": "em",
+            })
+        except (TypeError, ValueError):
+            continue
+    return rows
+
+
 def _fetch_hot_rank() -> list[dict[str, Any]]:
     """热榜前100。
 
-    主源：同花顺持续放量榜 stock_rank_cxfl_ths（本机稳定，带现价/涨跌幅/成交量/行业，
-          语义=当日热度/活跃度排名，贴合「同花顺热榜」）。
-    降级：东财人气榜 stock_hot_rank_em（真正的"人气排名"，但本机 push2 常限流）；
+    主源：同花顺「热榜 → 热股 → 大家都在看」前100（dq.10jqka.com.cn，与 App 榜单逐名一致），
+          现价用腾讯实时行情补齐。
+    降级：东财人气榜 stock_hot_rank_em（同为"人气排名"语义，但本机 push2 常限流）；
           设环境变量 YEREN_HOT_SOURCE=em 可强制走东财。
     两源都失败才抛异常。榜单排名即 F1「聚焦核心」用的 rank。
     45 秒短缓存，避免手动+自动刷新重叠时重复请求。
@@ -108,7 +235,6 @@ def _fetch_hot_rank() -> list[dict[str, Any]]:
     if _hot_cache and now - _hot_cache[0] < _HOT_TTL:
         return _hot_cache[1]
     import os
-    import akshare as ak
 
     source = os.environ.get("YEREN_HOT_SOURCE", "ths").strip().lower()
     order = ("em", "ths") if source == "em" else ("ths", "em")
@@ -116,51 +242,13 @@ def _fetch_hot_rank() -> list[dict[str, Any]]:
 
     for src in order:
         try:
-            if src == "ths":
-                df = ak.stock_rank_cxfl_ths()  # 同花顺持续放量榜
-                rows: list[dict[str, Any]] = []
-                for _, r in df.iterrows():
-                    try:
-                        price = float(r["最新价"])
-                        pct = float(r["涨跌幅"])
-                        rows.append({
-                            "rank": int(r["序号"]),
-                            "code": _code6(str(r["股票代码"])),
-                            "name": str(r["股票简称"]),
-                            "price": price,
-                            "change": round(price - price / (1 + pct / 100), 3),
-                            "pct": pct,
-                            "industry": str(r.get("所属行业", "")),
-                            "source": "ths",
-                        })
-                    except (TypeError, ValueError):
-                        continue
-                if rows:
-                    _hot_cache = (now, rows[:100])
-                    return rows[:100]
-            else:
-                df = ak.stock_hot_rank_em()
-                rows: list[dict[str, Any]] = []
-                for _, r in df.iterrows():
-                    try:
-                        rows.append({
-                            "rank": int(r["当前排名"]),
-                            "code": _code6(str(r["代码"])),
-                            "name": str(r["股票名称"]),
-                            "price": float(r["最新价"]),
-                            "change": float(r["涨跌额"]),
-                            "pct": float(r["涨跌幅"]),
-                            "industry": "",
-                            "source": "em",
-                        })
-                    except (TypeError, ValueError):
-                        continue
-                if rows:
-                    _hot_cache = (now, rows[:100])
-                    return rows[:100]
-        except Exception as exc:  # 换源继续
+            rows = _fetch_ths_hot() if src == "ths" else _fetch_em_hot()
+        except Exception as exc:  # noqa: BLE001  换源继续
             last_err = exc
             continue
+        if rows:
+            _hot_cache = (now, rows[:100])
+            return rows[:100]
     raise RuntimeError(f"热榜所有数据源均失败：{type(last_err).__name__}: {last_err}")
 
 
@@ -251,14 +339,23 @@ def screen_candidates() -> dict[str, Any]:
     need_daily = [row for row in hot if row["pct"] >= STRONG_PCT or row["rank"] <= CANDIDATE_TOP_N]
     daily_map: dict[str, list[dict[str, Any]]] = {}
     if need_daily:
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            futures = {pool.submit(_fetch_daily, row["code"]): row["code"] for row in need_daily}
-            for fut in as_completed(futures):
-                code = futures[fut]
-                try:
-                    daily_map[code] = fut.result()
-                except Exception:
-                    daily_map[code] = []
+        # 预热：新浪日线解密用 py_mini_racer，8 线程同时首次初始化 V8 会 FATAL 崩溃
+        # （process abort，非可捕获异常）。先串行抓一只完成初始化，再并发（2026-12-17 实测稳定）。
+        first = need_daily[0]["code"]
+        try:
+            daily_map[first] = _fetch_daily(first)
+        except Exception:
+            daily_map[first] = []
+        rest = need_daily[1:]
+        if rest:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                futures = {pool.submit(_fetch_daily, row["code"]): row["code"] for row in rest}
+                for fut in as_completed(futures):
+                    code = futures[fut]
+                    try:
+                        daily_map[code] = fut.result()
+                    except Exception:
+                        daily_map[code] = []
     scored: list[dict[str, Any]] = []
     for row in hot:
         daily = daily_map.get(row["code"], [])
