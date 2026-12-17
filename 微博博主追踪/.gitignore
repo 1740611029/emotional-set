@@ -1,0 +1,7 @@
+# 运行时状态：含采集运行标记与日志，不入库
+data/state.json
+logs/
+
+# 采集产出：每 10 分钟滚动更新的活数据，不入库。
+# 原因同「同花顺博主追踪/.gitignore」：纳入 git 后 reset --hard 会把它打回旧版本。
+data/posts.json

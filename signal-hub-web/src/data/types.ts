@@ -144,6 +144,8 @@ export interface BloggerPost {
   /** 配图直链（同花顺 u.thsi.cn CDN，浏览器直接热链加载；历史旧数据可能为空） */
   image_urls: string[];
   url: string;
+  /** 数据来源：ths=同花顺本源，weibo=微博转录稿（旧数据缺省时按 ths 处理） */
+  source?: 'ths' | 'weibo';
 }
 
 /** 同花顺博主动态：落盘数据只读视图 */

@@ -1,0 +1,108 @@
+{
+  "data_state": "ready",
+  "as_of": null,
+  "updated_at": "2026-12-17T14:48:35+08:00",
+  "cash": 34326.303799999994,
+  "initial_cash": 100000.0,
+  "positions": {
+    "603829": {
+      "name": "洛凯股份",
+      "qty": 1500,
+      "cost": 13.173950999999999,
+      "last": 13.17,
+      "entry_rule": "B-IN1",
+      "entry_score": 4
+    },
+    "688678": {
+      "name": "福立旺",
+      "qty": 700,
+      "cost": 20.796236999999998,
+      "last": 20.79,
+      "entry_rule": "B-IN1",
+      "entry_score": 4
+    },
+    "300608": {
+      "name": "思特奇",
+      "qty": 1000,
+      "cost": 12.90387,
+      "last": 12.9,
+      "entry_rule": "B-IN1",
+      "entry_score": 4
+    },
+    "301491": {
+      "name": "汉桑科技",
+      "qty": 300,
+      "cost": 34.360305,
+      "last": 34.35,
+      "entry_rule": "B-IN1",
+      "entry_score": 4
+    },
+    "000885": {
+      "name": "城发环境",
+      "qty": 700,
+      "cost": 11.633489,
+      "last": 11.63,
+      "entry_rule": "B-IN1",
+      "entry_score": 3
+    }
+  },
+  "trades": [
+    {
+      "time": "2026-12-17T14:19:32+08:00",
+      "side": "BUY",
+      "code": "603829",
+      "name": "洛凯股份",
+      "price": 13.17,
+      "qty": 1500,
+      "amount": 19755.0,
+      "rule": "B-IN1",
+      "pnl": 0.0
+    },
+    {
+      "time": "2026-12-17T14:19:32+08:00",
+      "side": "BUY",
+      "code": "688678",
+      "name": "福立旺",
+      "price": 20.79,
+      "qty": 700,
+      "amount": 14553.0,
+      "rule": "B-IN1",
+      "pnl": 0.0
+    },
+    {
+      "time": "2026-12-17T14:19:32+08:00",
+      "side": "BUY",
+      "code": "300608",
+      "name": "思特奇",
+      "price": 12.9,
+      "qty": 1000,
+      "amount": 12900.0,
+      "rule": "B-IN1",
+      "pnl": 0.0
+    },
+    {
+      "time": "2026-12-17T14:19:32+08:00",
+      "side": "BUY",
+      "code": "301491",
+      "name": "汉桑科技",
+      "price": 34.35,
+      "qty": 300,
+      "amount": 10305.0,
+      "rule": "B-IN1",
+      "pnl": 0.0
+    },
+    {
+      "time": "2026-12-17T14:19:32+08:00",
+      "side": "BUY",
+      "code": "000885",
+      "name": "城发环境",
+      "price": 11.63,
+      "qty": 700,
+      "amount": 8141.0,
+      "rule": "B-IN1",
+      "pnl": 0.0
+    }
+  ],
+  "realized_pnl": 0.0,
+  "session_date": null
+}

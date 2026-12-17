@@ -3,7 +3,7 @@
 面向量化交易者的辅助数据展示站点。**原核心功能「指数顶底信号可视化 + 板块趋势」**
 （多因子评分 + 价格/动量/量能三层确认、板块四态判据）**已于 2026-11-20 关闭前端页面，
 2026-12-03 停止信号产物自动生成**（index-signals.json / sector-trends.json 不再写入）。
-当前在服役页面：ETF 放量、机构多空单、龙虎榜知名游资、连板周期、博主动态。
+当前在服役页面：ETF 放量、机构多空单、龙虎榜知名游资、连板周期、博主动态、野人规则选股·模拟盘（`/yeren-sim`，2026-12-17 新增，规则见 `openspec/yeren-sim-rules.md`，为模拟盘非真实下单）。
 顶底信号相关代码与研究文档完整保留，供后续研究/回归比对使用。
 
 前端为 React + Vite，后端为 Python + FastAPI。
@@ -154,6 +154,7 @@ signal-hub-web/      前端（React + Vite + Tailwind）
 | `GET /api/blogger/posts` | 【全能的野人】发文列表 |
 | `GET /api/lhb/overview` 等 | 龙虎榜知名游资总览/详情 |
 | `GET /api/limit-cycle` | 连板周期只读数据 |
+| `GET /api/yeren-sim?refresh=0\|1` | 野人规则选股 + 模拟盘：热榜前100筛股、账户/持仓/仓位/交易记录；`refresh=1` 才执行一轮模拟买卖（前端盘中定时调用） |
 
 > 2026-11-20 下线「指数总览」与「板块趋势」两页，及其专用的
 > `/api/snapshot`、`/api/indices/{code}/history`、`/api/sectors/{code}/history`、

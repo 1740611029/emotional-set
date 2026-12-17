@@ -228,7 +228,7 @@ export function BloggerPosts() {
   usePageMeta({
     icon: PostIcon,
     gradientClass: 'from-brand-400 to-mint-400',
-    subtitle: '同花顺博主「全能的野人」动态自动采集，只收录最近一个月的公开发文',
+    subtitle: '「全能的野人」发文：同花顺本源 + 微博转录稿，全部历史永久保存',
     asOf: data?.updated_at ? { text: data.updated_at } : null,
     stats: data ? [{ label: '累计收录', value: `${data.total} 条` }] : undefined,
     refresh: { label: '手动刷新', busyLabel: '采集中…', busy: isRefreshing, onRefresh: refresh },
@@ -239,8 +239,8 @@ export function BloggerPosts() {
 
       <div className="mb-5">
         <Notice>
-          数据由本机计划任务抓取：工作日 00:00-09:00 每 30 分钟、09:00-15:30 每 1 分钟、15:30-24:00 每 3 分钟，周末每 15 分钟一次，只记录发布时间、关联个股标签与正文原文，
-          超过一个月的内容自动清理。页面仅做展示，不构成任何投资建议。
+          两个来源合并展示：<strong>【同花顺】</strong>为本人发文（工作日盘中每 1 分钟抓取），<strong>【微博】</strong>为把本人抖音口播转成文字的转录稿（每 10 分钟抓取），按发布时间混排。
+          只记录发布时间、关联个股标签与正文原文，全部历史永久保存、不自动清理。页面仅做展示，不构成任何投资建议。
         </Notice>
       </div>
 
@@ -349,8 +349,15 @@ export function BloggerPosts() {
             <div className="space-y-3">
               {list.map((post) => (
                 <article key={post.id} className="glass-card glass-card-hover rounded-2xl p-5 transition-all">
-                  <div className="flex items-start gap-4">
-                    <div className="w-16 shrink-0 text-right">
+                  <div className="flex items-start gap-3">
+                    <span className={`self-center inline-flex w-14 shrink-0 justify-center rounded px-1 py-0.5 text-[11px] font-medium ${
+                      post.source === 'weibo'
+                        ? 'bg-ocean-50 text-ocean-700'
+                        : 'bg-brand-50 text-brand-700'
+                    }`}>
+                      {post.source === 'weibo' ? '微博' : '同花顺'}
+                    </span>
+                    <div className="w-14 shrink-0 text-right">
                       <div className="text-lg font-bold text-slate-800 tabular-nums">{post.time}</div>
                       <div className="mt-0.5 text-[11px] text-slate-400">
                         {post.stocks.length ? `${post.stocks.length} 只标的` : '无标签'}
@@ -391,28 +398,31 @@ export function BloggerPosts() {
                         </div>
                       )}
 
-                      <div className="mt-3 flex flex-wrap items-center gap-2">
-                        {post.stocks.map((stock) => (
-                          <span
-                            key={`${post.id}-${stock.code}`}
-                            className="inline-flex items-center rounded-full bg-ocean-50 px-2.5 py-0.5 text-xs font-medium text-ocean-700"
-                          >
-                            {stock.name}
-                            {stock.code && <span className="ml-1 text-ocean-400 tabular-nums">{stock.code}</span>}
-                          </span>
-                        ))}
-                        {post.url && (
-                          <a
-                            href={post.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="ml-auto text-xs font-medium text-brand-600 hover:text-brand-700 hover:underline"
-                          >
-                            查看原帖 ↗
-                          </a>
-                        )}
-                      </div>
+                      {post.stocks.length > 0 && (
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {post.stocks.map((stock) => (
+                            <span
+                              key={`${post.id}-${stock.code}`}
+                              className="inline-flex items-center rounded-full bg-ocean-50 px-2.5 py-0.5 text-xs font-medium text-ocean-700"
+                            >
+                              {stock.name}
+                              {stock.code && <span className="ml-1 text-ocean-400 tabular-nums">{stock.code}</span>}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
+
+                    {post.url && (
+                      <a
+                        href={post.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="self-center shrink-0 whitespace-nowrap text-xs font-medium text-brand-600 hover:text-brand-700 hover:underline"
+                      >
+                        查看原帖 ↗
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}

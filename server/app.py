@@ -37,6 +37,8 @@ from .news_radar import load as news_radar_load
 from .scheduler import MarketScheduler
 from .stock_daily import load_daily as stock_daily_load
 from .support_resistance import load_support_resistance
+from .yeren_sim import build_payload as yeren_sim_payload
+from .yeren_sim import stock_trades as yeren_sim_stock_trades
 from .snapshot import SnapshotStore, now_iso
 
 STORE = SnapshotStore()
@@ -236,6 +238,20 @@ def support_resistance_api():
 def stock_daily_api(code: str):
     """个股日线（连板个股弹窗展示用）：东财不复权近 60 交易日；失败返回 error 结构。"""
     return stock_daily_load(code)
+
+
+@app.get("/api/yeren-sim")
+def yeren_sim_api(refresh: bool = Query(False, description="为 true 时按规则执行一轮模拟买卖")):
+    """野人规则选股 + 模拟盘：热榜前100筛股、账户持仓/仓位/交易记录。
+    refresh=true 才写模拟盘状态（盘中由前端定时调用）；false 只读。
+    """
+    return yeren_sim_payload(refresh=refresh)
+
+
+@app.get("/api/yeren-sim/trades/{code}")
+def yeren_sim_trades_api(code: str):
+    """单只个股全部历史买卖记录（含当前持仓）：供K线 B/S 点标注与弹窗展示，只读。"""
+    return yeren_sim_stock_trades(code)
 
 
 @app.get("/{full_path:path}")

@@ -37,10 +37,11 @@ const API = 'https://t.10jqka.com.cn/user_center/open/api/content/v2/get_by_uid'
 const REFERER = 'https://t.10jqka.com.cn/lgt/user_page/?fid=305529';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36';
 
-/** 只保留最近 N 天（含今天）的发文，超出部分自动清理 */
-const RETENTION_DAYS = 30;
-/** 文件格式指纹：命中说明是当前格式，可安全追加；未命中则整篇重建 */
-const MD_FORMAT_MARK = '- 保留范围：最近一个月（超过的内容自动清理）';
+/** 永久保存（2026-12-17 用户确认）：不再按天数清理。retention_days=0 仅为兼容旧前端字段，不代表清理 */
+const RETENTION_DAYS = 0;
+/** 文件格式指纹：命中说明是当前格式，可安全追加；未命中则整篇重建
+ *  2026-12-17 改为「永久保存」标记，会触发一次整篇重建以更新 md 头部旧文案 */
+const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）';
 
 const CHROME_CANDIDATES = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -528,13 +529,11 @@ async function main() {
     if (fresh.length) posts.push(...fresh);
     posts.sort((a, b) => a.ctime - b.ctime);
 
-    // 只保留最近半个月：超出保留期的记录从数据与文件中一并清理
-    const cutoff = cutoffDateCN();
-    const kept = posts.filter((p) => p.date >= cutoff);
-    const removed = posts.length - kept.length;
-    const freshKept = fresh.filter((p) => p.date >= cutoff);
+    // 永久保存：不再按天数清理，全部历史记录原样保留
+    const kept = posts;
+    const freshKept = fresh;
 
-    // 有新增、有清理、或文件格式不符需要重建时才写盘；其余情况内部自动 noop
+    // 有新增、或文件格式不符需要重建时才写盘；其余情况内部自动 noop
     const mode = writeMarkdown(kept, freshKept);
     if (mode !== 'noop') log(`Markdown 写入方式：${mode === 'append' ? '末尾追加' : '整篇重建'}`);
 
@@ -559,7 +558,6 @@ async function main() {
       log(`无新发文（当前已收录 ${kept.length} 条）`);
     }
     if (backfilled) log(`回填历史发文图片 URL ${backfilled} 条`);
-    if (removed > 0) log(`清理超期发文 ${removed} 条（保留 ${cutoff} 及之后）`);
   } catch (e) {
     log(`执行失败：${e.message}`);
     process.exitCode = 1;

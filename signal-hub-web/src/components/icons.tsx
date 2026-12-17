@@ -81,3 +81,12 @@ export const LevelsIcon = (p: P) => (
     <circle cx="12" cy="12.5" r="1.2" />
   </Svg>
 );
+
+/** 规则选股模拟盘：K线柱 + 买入箭头 */
+export const SimTradeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 18h16" />
+    <path d="M7 18v-5M11 18V9M15 18v-7M19 18v-4" />
+    <path d="M11 5l2-2 2 2" />
+  </Svg>
+);
