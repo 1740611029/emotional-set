@@ -35,9 +35,14 @@ const LOCK_FILE = path.join(DATA_DIR, 'run.lock');
 const TOAST_APP_ID = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe';
 
 const AUTHOR = '全能的野人_';
-const UID = '2789835703';
+// 同一转载博主的大小号两个微博源：合并采集，正文相同的发文去重只留一条（主号优先）
+const SOURCES = [
+  { uid: '2789835703', name: '全能的野人_' },
+  { uid: '2994547984', name: '炒饭加火腿_' },
+];
+const UID = SOURCES[0].uid;
 const HOMEPAGE = `https://www.sina.cn/media/${UID}`;
-const PAGE_URL = HOMEPAGE;
+const PAGE_URL = (uid) => `https://www.sina.cn/media/${uid}`;
 const DETAIL_URL = (mid) => `https://www.sina.cn/news/detail/${mid}.html`;
 /** 详情页抓取间隔（毫秒）：逐条串行 + 节流，避免触发 432 反爬 */
 const DETAIL_DELAY_MS = 1000;
@@ -49,7 +54,7 @@ const BACKFILL = process.argv.includes('--backfill');
 /** 永久保存（2026-12-17 用户确认）：不再按天数清理。retention_days=0 仅为兼容旧前端字段，不代表清理 */
 const RETENTION_DAYS = 0;
 /** 2026-12-17 改为「永久保存」标记，会触发一次整篇重建以更新 md 头部旧文案 */
-const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）';
+const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）；大小号同文去重';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -124,7 +129,7 @@ function htmlDecode(s) {
  * 解析聚合页 HTML。
  * 卡片： <a class="post-link" href="/news/detail/{mid}.html"> ... <div class="time">2026-12-17 13:03<span...> ... <div class="post-text">正文</div> ... </a>
  */
-function parsePage(html) {
+function parsePage(html, uid) {
   const out = [];
   // 用 post-link 的 href 分块，mid 即原生唯一 ID
   const re = /<a class="post-link" href="\/news\/detail\/(\d+)\.html">([\s\S]*?)<\/a>/g;
@@ -151,6 +156,7 @@ function parsePage(html) {
       images: 0,
       image_urls: [],
       url: `https://www.sina.cn/news/detail/${mid}.html`,
+      uid: uid || '',
     });
   }
   return out;
@@ -204,8 +210,8 @@ async function fetchDetailText(mid, attempts = 2, timeoutMs = 15000) {
 }
 
 // ---------- 抓取 ----------
-async function fetchPageOnce(timeoutMs) {
-  const res = await fetch(PAGE_URL, {
+async function fetchPageOnce(uid, timeoutMs) {
+  const res = await fetch(PAGE_URL(uid), {
     headers: { 'user-agent': UA, referer: 'https://www.sina.cn/' },
     redirect: 'follow', // 实测偶发 302，跟随重定向
     signal: AbortSignal.timeout(timeoutMs),
@@ -217,23 +223,23 @@ async function fetchPageOnce(timeoutMs) {
 }
 
 /** 带重试的抓取 */
-async function fetchPage(attempts = 3, timeoutMs = 15000) {
+async function fetchPage(uid, attempts = 3, timeoutMs = 15000) {
   let lastErr = null;
   for (let i = 1; i <= attempts; i++) {
     try {
-      const r = await fetchPageOnce(timeoutMs);
+      const r = await fetchPageOnce(uid, timeoutMs);
       if (r.blocked) {
-        log(`第 ${i}/${attempts} 次被限流（432）`);
+        log(`聚合页 ${uid} 第 ${i}/${attempts} 次被限流（432）`);
       } else {
         return r;
       }
     } catch (e) {
       lastErr = e;
-      log(`第 ${i}/${attempts} 次请求失败：${e.message}`);
+      log(`聚合页 ${uid} 第 ${i}/${attempts} 次请求失败：${e.message}`);
     }
     if (i < attempts) await sleep(1500);
   }
-  throw lastErr || new Error('聚合页连续被限流（432）');
+  throw lastErr || new Error(`聚合页 ${uid} 连续被限流（432）`);
 }
 
 // ---------- Markdown 渲染 ----------
@@ -241,12 +247,12 @@ function renderHeader() {
   return [
     `# 【${AUTHOR}】微博转录发文`,
     '',
-    `- 博主账号：${AUTHOR}（UID：${UID}）`,
-    `- 聚合页：${HOMEPAGE}`,
+    `- 转载账号（同一博主的两个微博号，同文去重）：${SOURCES.map((s) => `${s.name}（UID：${s.uid}）`).join('、')}`,
+    `- 聚合页：${SOURCES.map((s) => PAGE_URL(s.uid)).join(' ｜ ')}`,
     '- 内容性质：把博主抖音口播转成文字发微博的转录稿（按项目约定视为本人原声来源）',
     '- 记录内容：发布时间（北京时间，精确到分）｜正文原文',
     MD_FORMAT_MARK,
-    '- 数据来源：新浪新闻聚合页自动采集；每 10 分钟一次，只记录发布时间与正文原文',
+    '- 数据来源：新浪新闻聚合页自动采集（大小号两个聚合页）；每 10 分钟一次，只记录发布时间与正文原文',
     '',
     '> 本文件由脚本自动生成与维护，新发文直接追加在末尾，请勿手工编辑。',
     '',
@@ -385,6 +391,26 @@ process.on('uncaughtException', (e) => {
   process.exit(1);
 });
 
+// ---------- 去重（大小号同文） ----------
+/** 归一化：去掉全部空白与零宽字符 */
+function normalizeForDedup(text) {
+  return String(text || '').replace(/[\s\u200b]+/g, '');
+}
+
+/**
+ * 判断两条发文是否同文（同一转载博主的大小号转发同一条内容）：
+ * 归一化后完全相同，或较短一方（≥30 字）为较长一方的前缀（列表摘要 vs 详情全文）。
+ */
+function isSameContent(a, b) {
+  const na = normalizeForDedup(a.text);
+  const nb = normalizeForDedup(b.text);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const n = Math.min(na.length, nb.length);
+  if (n < 30) return false;
+  return na.slice(0, n) === nb.slice(0, n);
+}
+
 // ---------- 回填：重抓已收录发文的详情页全文 ----------
 async function runBackfill(posts) {
   const todo = [...posts].sort((a, b) => a.ctime - b.ctime);
@@ -436,25 +462,42 @@ async function main() {
       return;
     }
 
-    const { html } = await fetchPage(3);
-    if (!html) throw new Error('聚合页返回空内容');
-
-    const parsed = parsePage(html);
+    // 两个转载号聚合页逐个抓（单源失败不拖垮另一源）
+    const parsed = [];
+    for (const src of SOURCES) {
+      try {
+        const { html } = await fetchPage(src.uid, 3);
+        if (!html) throw new Error('返回空内容');
+        const list = parsePage(html, src.uid);
+        log(`聚合页[${src.name}] 解析到 ${list.length} 条`);
+        parsed.push(...list);
+      } catch (e) {
+        log(`聚合页[${src.name}] 抓取失败：${e.message}`);
+      }
+      await sleep(500);
+    }
     if (!parsed.length) {
-      log('解析到 0 条，页面结构可能已变更，本轮不改动数据');
+      log('所有聚合页解析到 0 条，可能被限流或页面结构变更，本轮不改动数据');
       process.exitCode = 1;
       return;
     }
-    log(`聚合页解析到 ${parsed.length} 条`);
 
     const fresh = [];
+    let deduped = 0;
     for (const item of parsed) {
       if (!item.id || !item.text) continue;
-      if (!known.has(item.id)) {
-        known.add(item.id);
-        fresh.push(item);
+      if (known.has(item.id)) continue;
+      known.add(item.id);
+      // 大小号去重：与已收录/本轮已收正文相同（含摘要前缀匹配）则跳过，主号先入优先
+      const dup = posts.find((p) => isSameContent(p, item)) || fresh.find((p) => isSameContent(p, item));
+      if (dup) {
+        deduped++;
+        log(`去重跳过（与 ${dup.id} 同文）：${item.date} ${item.time}[${item.id}]`);
+        continue;
       }
+      fresh.push(item);
     }
+    if (deduped) log(`本轮去重跳过 ${deduped} 条`);
 
     // 列表页 post-text 只是摘要（约 140 字截断），新发文逐条抓详情页取全文
     for (const item of fresh) {
