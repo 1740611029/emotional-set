@@ -69,7 +69,7 @@ export const titleByPath = new Map<string, string>(
 
 export function Sidebar() {
   return (
-    <aside className="sidebar w-56 flex-shrink-0 border-r border-slate-100 flex flex-col">
+    <aside className="sidebar w-52 flex-shrink-0 border-r border-slate-100 flex flex-col">
       <div className="p-6 border-b border-slate-100">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-mint-400 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-200/50">
