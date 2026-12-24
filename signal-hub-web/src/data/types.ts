@@ -161,6 +161,46 @@ export interface BloggerPosts {
   posts: BloggerPost[];
 }
 
+/** 野人交易心法：书稿正文的排版块（忠实原文，仅做分段）
+ *  marks：需要突出显示的原文片段（必须是 text/items/cells 的子串，纯样式标记，不改文字）
+ *  heading.level：3=节标题（默认样式），4=小节标题（次级样式） */
+export type BookBlock =
+  | { type: 'heading'; text: string; level?: 3 | 4; marks?: string[] }
+  | { type: 'paragraph'; text: string; marks?: string[] }
+  | { type: 'formula'; text: string; marks?: string[] }
+  | { type: 'tip'; label?: string; text: string; marks?: string[] }
+  | { type: 'list'; items: string[]; marks?: string[] }
+  | { type: 'table'; caption?: string; headers: string[]; rows: string[][]; marks?: string[] }
+  | { type: 'image'; src: string; caption?: string };
+
+/** 野人交易心法：单节（1.1 / 1.2 / 1.3 …，可跨多篇微博头条文章） */
+export interface BookSection {
+  index: string;
+  title: string;
+  published_at?: string;
+  source_url?: string;
+  /** 文章头图（仅该来源文章的首节带，避免同图重复展示） */
+  cover?: string;
+  blocks: BookBlock[];
+}
+
+/** 野人交易心法：章（如「第一章」，下辖多个小节） */
+export interface BookChapter {
+  index: number;
+  title: string;
+  sections: BookSection[];
+}
+
+/** 野人交易心法：整本书稿（只读落盘产物） */
+export interface YerenBook {
+  title: string;
+  author: string;
+  subtitle: string;
+  source_note: string;
+  updated_at: string | null;
+  chapters: BookChapter[];
+}
+
 /** 龙虎榜知名游资：席位（公开资料整理，非官方认证） */
 export interface LhbSeat {
   full: string;

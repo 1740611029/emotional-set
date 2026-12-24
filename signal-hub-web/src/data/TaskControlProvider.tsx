@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
-export type TaskId = 'blogger_notify' | 'close_rebuild' | 'lhb_daily';
+export type TaskId = 'blogger_notify' | 'close_rebuild' | 'lhb_daily' | 'yeren_sim';
 
 export interface TaskDef {
   id: TaskId;
@@ -26,6 +26,10 @@ export const TASKS: TaskDef[] = [
     id: 'lhb_daily', name: '龙虎榜游资日更', scope: 'server', cadence: '20:00 / 22:00',
     detail: '更新 lhb-traders.json 展示产物',
   },
+  {
+    id: 'yeren_sim', name: '野人模拟盘自动买卖', scope: 'server', cadence: '盘中每 2 分钟',
+    detail: '服务端常驻执行买卖规则检查，仅交易时段运行；关掉网页不影响，每轮不一定成交',
+  },
 ];
 
 export const TASK_BY_ID = Object.fromEntries(
@@ -45,6 +49,7 @@ export const PAGE_TASKS: Record<string, TaskId[]> = {
   '/blogger': ['blogger_notify'],
   '/lhb': ['lhb_daily'],
   '/limit-cycle': ['close_rebuild'],
+  '/yeren-sim': ['yeren_sim'],
 };
 
 interface TaskControlValue {

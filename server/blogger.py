@@ -101,10 +101,94 @@ def _read_source(file: Path, source: str) -> list[dict]:
     return items
 
 
+def _norm_text(text: str) -> str:
+    """归一化正文用于同文比对：去所有空白与零宽字符（与采集脚本口径一致）。"""
+    import re
+    return re.sub(r"[\s\u200b]+", "", text or "")
+
+
+def _post_minute(row: dict) -> int | None:
+    """date+time → 分钟时间戳，解析失败返回 None。"""
+    import re
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", row.get("date", ""))
+    t = re.match(r"^(\d{2}):(\d{2})$", row.get("time", ""))
+    if not m or not t:
+        return None
+    from datetime import datetime as _dt
+    try:
+        return int(_dt(int(m[1]), int(m[2]), int(m[3]), int(t[1]), int(t[2])).timestamp()) // 60
+    except ValueError:
+        return None
+
+
+def _same_weibo_post(a: dict, b: dict) -> bool:
+    """判断两条微博转录是否为同文（三个转载号转发同一条内容）。
+
+    口径与采集脚本原 isSameContent 一致：
+    1) 归一化后完全相同：正文 ≥8 字直接判同；极短同文（<8 字）需发布时间差 ≤60 分钟
+    2) 较短一方（≥30 字）为较长一方前缀（列表摘要 vs 详情全文）也判同
+    """
+    na, nb = _norm_text(a.get("text", "")), _norm_text(b.get("text", ""))
+    if not na or not nb:
+        return False
+    if na == nb:
+        if len(na) >= 8:
+            return True
+        ma, mb = _post_minute(a), _post_minute(b)
+        return ma is not None and mb is not None and abs(ma - mb) <= 60
+    n = min(len(na), len(nb))
+    if n < 30:
+        return False
+    return na[:n] == nb[:n]
+
+
+def _merge_weibo_posts(items: list[dict]) -> list[dict]:
+    """把三个转载号的同文微博合并为一条卡片：正文取最长、配图取并集、账号列全。
+
+    采集脚本自 2026-12-18 起不再丢弃同文（各号全部入库），合并只在读取展示时发生，
+    既能看到「哪些号都发了」，又不会在时间线上刷出多张相同卡片。
+    输入须已按时间倒序、主号在前，保证主号账号排在最前、id 稳定。
+    """
+    merged: list[dict] = []
+    for row in items:
+        hit = next((g for g in merged if _same_weibo_post(g["row"], row)), None)
+        if hit is None:
+            merged.append({
+                "row": dict(row),
+                "accounts": [row.get("account") or "微博"],
+            })
+            continue
+        rep = hit["row"]
+        acc = row.get("account") or "微博"
+        if acc not in hit["accounts"]:
+            hit["accounts"].append(acc)
+        # 正文取更长者（详情全文优先于列表摘要）
+        if len(row.get("text") or "") > len(rep.get("text") or ""):
+            rep["text"] = row["text"]
+        # 配图并集，保持顺序稳定
+        seen = set(rep.get("image_urls") or [])
+        for url in row.get("image_urls") or []:
+            if url not in seen:
+                seen.add(url)
+                rep["image_urls"].append(url)
+        rep["images"] = len(rep["image_urls"])
+        # URL 取主号（representative）的，保持不变
+    # 来源账号按固定顺序输出（主号排最前），避免同组账号在不同卡片上出现两种先后顺序
+    account_order = {name: i for i, name in enumerate(WEIBO_ACCOUNTS.values())}
+    for h in merged:
+        h["row"]["account"] = " + ".join(sorted(h["accounts"], key=lambda a: account_order.get(a, 99)))
+    return [h["row"] for h in merged]
+
+
 def load_posts() -> dict:
     """读取两个数据源并合并为一条按时间排序的时间线；文件缺失/损坏时跳过该源，不伪造内容。"""
     payload = _empty_payload()
-    items = _read_source(POSTS_FILE, "ths") + _read_source(WEIBO_POSTS_FILE, "weibo")
+    ths_items = _read_source(POSTS_FILE, "ths")
+    weibo_items = _read_source(WEIBO_POSTS_FILE, "weibo")
+
+    # 微博同文合并（三个转载号各发一条 → 一张卡片，来源账号列全）
+    weibo_items = _merge_weibo_posts(weibo_items)
+    items = ths_items + weibo_items
 
     # 展示口径：最新在前；同一分钟按 source 稳定排序（reverse=True 下 ths 给更大值以排在前）
     items.sort(key=lambda row: (row["date"], row["time"], 1 if row["source"] == "ths" else 0), reverse=True)

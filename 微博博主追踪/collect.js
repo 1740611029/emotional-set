@@ -55,7 +55,7 @@ const BACKFILL = process.argv.includes('--backfill');
 /** 永久保存（2026-12-17 用户确认）：不再按天数清理。retention_days=0 仅为兼容旧前端字段，不代表清理 */
 const RETENTION_DAYS = 0;
 /** 2026-12-17 改为「永久保存」标记，会触发一次整篇重建以更新 md 头部旧文案 */
-const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）；三个转载号同文去重';
+const MD_FORMAT_MARK = '- 记录范围：全部历史（永久保存，不自动清理）；三个转载号全部入库（同文不丢弃，页面展示时合并标注来源）';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -166,6 +166,7 @@ function parsePage(html, uid) {
 // ---------- 详情页全文 ----------
 // 聚合页列表的 post-text 只是摘要（约 140 字后截断），全文在详情页
 // <article class="article-content"><p>…</p></article> 内（2026-12-17 实测）。
+/** 从详情页 article-content 提取正文段落 */
 function extractDetailText(html) {
   const am = /<article[^>]*class="article-content"[^>]*>([\s\S]*?)<\/article>/.exec(html);
   if (!am) return '';
@@ -184,8 +185,30 @@ function extractDetailText(html) {
   return paras.join('\n');
 }
 
-/** 抓一条详情页全文；失败返回空串（调用方保留列表摘要，不丢数据） */
-async function fetchDetailText(mid, attempts = 2, timeoutMs = 15000) {
+/**
+ * 提取详情页正文里的配图直链（2026-12-18 新增）。
+ * 详情页结构：<div class="image-grid"><img src="http://wx4.sinaimg.cn/...jpg" alt=""></div>
+ * 正文可能是「分享图片」这类纯图片帖，图片同样来自 article-content 内。
+ */
+function extractDetailImages(html) {
+  const am = /<article[^>]*class="article-content"[^>]*>([\s\S]*?)<\/article>/.exec(html);
+  if (!am) return [];
+  const urls = [];
+  const im = /<img[^>]*\bsrc="(https?:\/\/[^"]+)"/gi;
+  let m;
+  while ((m = im.exec(am[1])) !== null) {
+    const url = m[1].replace(/&amp;/g, '&').trim();
+    if (!/\.(?:jpe?g|png|gif|webp)(?:\?|$)/i.test(url)) continue; // 跳过头像、图标等非正文图片
+    if (!urls.includes(url)) urls.push(url);
+  }
+  return urls;
+}
+
+/**
+ * 抓一条详情页的正文与配图；失败返回 null（调用方保留列表摘要，不丢数据）。
+ * 返回 { text, image_urls }。正文为空但有图时也算成功（纯图片帖）。
+ */
+async function fetchDetail(mid, attempts = 2, timeoutMs = 15000) {
   for (let i = 1; i <= attempts; i++) {
     try {
       const res = await fetch(DETAIL_URL(mid), {
@@ -198,16 +221,18 @@ async function fetchDetailText(mid, attempts = 2, timeoutMs = 15000) {
       } else if (!res.ok) {
         log(`详情页 ${mid} 第 ${i}/${attempts} 次 HTTP ${res.status}`);
       } else {
-        const text = extractDetailText(await res.text());
-        if (text) return text;
-        log(`详情页 ${mid} 第 ${i}/${attempts} 次未解析到正文`);
+        const html = await res.text();
+        const text = extractDetailText(html);
+        const image_urls = extractDetailImages(html);
+        if (text || image_urls.length) return { text, image_urls };
+        log(`详情页 ${mid} 第 ${i}/${attempts} 次未解析到正文或配图`);
       }
     } catch (e) {
       log(`详情页 ${mid} 第 ${i}/${attempts} 次请求失败：${e.message}`);
     }
     if (i < attempts) await sleep(1500);
   }
-  return '';
+  return null;
 }
 
 // ---------- 抓取 ----------
@@ -248,12 +273,12 @@ function renderHeader() {
   return [
     `# 【${AUTHOR}】微博转录发文`,
     '',
-    `- 转载账号（同一博主的两个微博号，同文去重）：${SOURCES.map((s) => `${s.name}（UID：${s.uid}）`).join('、')}`,
+    `- 转载账号（同一博主的三个微博号，全部入库）：${SOURCES.map((s) => `${s.name}（UID：${s.uid}）`).join('、')}`,
     `- 聚合页：${SOURCES.map((s) => PAGE_URL(s.uid)).join(' ｜ ')}`,
     '- 内容性质：把博主抖音口播转成文字发微博的转录稿（按项目约定视为本人原声来源）',
-    '- 记录内容：发布时间（北京时间，精确到分）｜正文原文',
+    '- 记录内容：发布时间（北京时间，精确到分）｜正文原文｜配图直链（如有）',
     MD_FORMAT_MARK,
-    '- 数据来源：新浪新闻聚合页自动采集（大小号两个聚合页）；每 10 分钟一次，只记录发布时间与正文原文',
+    '- 数据来源：新浪新闻聚合页自动采集（三个转载号聚合页）；每 10 分钟一次，新发文逐条抓详情页取全文与配图',
     '',
     '> 本文件由脚本自动生成与维护，新发文直接追加在末尾，请勿手工编辑。',
     '',
@@ -264,7 +289,9 @@ function renderHeader() {
 }
 
 function renderPostBlock(p) {
-  return `### ${p.time} ｜ 微博转载\n${p.text || '（正文为空）'}\n\n`;
+  const body = p.text || '（正文为空）';
+  const imgs = (p.image_urls || []).length ? `\n\n配图：${p.image_urls.join(' ｜ ')}` : '';
+  return `### ${p.time} ｜ 微博转载\n${body}${imgs}\n\n`;
 }
 
 function renderFull(posts) {
@@ -441,11 +468,13 @@ async function runBackfill(posts) {
   for (const p of todo) {
     const mid = String(p.id || '').replace(/^wb_/, '');
     if (!mid) continue;
-    const full = await fetchDetailText(mid);
+    const detail = await fetchDetail(mid);
     checked++;
-    if (full) {
-      if (full !== p.text) updated++;
-      p.text = full;
+    if (detail) {
+      if (detail.text !== p.text || detail.image_urls.length !== (p.image_urls || []).length) updated++;
+      p.text = detail.text;
+      p.image_urls = detail.image_urls;
+      p.images = detail.image_urls.length;
       p.full_text = true;
     } else {
       failed++;
@@ -502,32 +531,27 @@ async function main() {
       return;
     }
 
+    // 按 mid 去重（微博原生唯一 ID）；同文不再丢弃——三个转载号各自独立入库，
+    // 展示层由 blogger.py 合并为一张卡片并标出所有来源号（2026-12-18 用户确认）
     const fresh = [];
-    let deduped = 0;
     for (const item of parsed) {
       if (!item.id || !item.text) continue;
       if (known.has(item.id)) continue;
       known.add(item.id);
-      // 大小号去重：与已收录/本轮已收正文相同（含摘要前缀匹配）则跳过，主号先入优先
-      const dup = posts.find((p) => isSameContent(p, item)) || fresh.find((p) => isSameContent(p, item));
-      if (dup) {
-        deduped++;
-        log(`去重跳过（与 ${dup.id} 同文）：${item.date} ${item.time}[${item.id}]`);
-        continue;
-      }
       fresh.push(item);
     }
-    if (deduped) log(`本轮去重跳过 ${deduped} 条`);
 
-    // 列表页 post-text 只是摘要（约 140 字截断），新发文逐条抓详情页取全文
+    // 列表页 post-text 只是摘要（约 140 字截断），新发文逐条抓详情页取全文与配图
     for (const item of fresh) {
       const mid = item.id.replace(/^wb_/, '');
-      const full = await fetchDetailText(mid);
-      if (full) {
-        item.text = full;
+      const detail = await fetchDetail(mid);
+      if (detail) {
+        item.text = detail.text;
+        item.image_urls = detail.image_urls;
+        item.images = detail.image_urls.length;
         item.full_text = true;
       } else {
-        log(`新发文详情页全文获取失败，暂存列表摘要：${item.ctime_str}[${item.id}]`);
+        log(`新发文详情页获取失败，暂存列表摘要：${item.ctime_str}[${item.id}]`);
       }
       await sleep(DETAIL_DELAY_MS);
     }
@@ -543,10 +567,12 @@ async function main() {
       .slice(0, 3);
     for (const p of retryList) {
       const mid = String(p.id || '').replace(/^wb_/, '');
-      const full = mid ? await fetchDetailText(mid) : '';
+      const detail = mid ? await fetchDetail(mid) : null;
       p.full_text_attempts = (p.full_text_attempts || 0) + 1;
-      if (full) {
-        p.text = full;
+      if (detail) {
+        p.text = detail.text;
+        p.image_urls = detail.image_urls;
+        p.images = detail.image_urls.length;
         p.full_text = true;
         delete p.full_text_attempts;
         retryUpdated = true;

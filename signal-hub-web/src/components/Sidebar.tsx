@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import type { ComponentType, SVGProps } from 'react';
-import { InstitutionIcon, VolumeIcon, PostIcon, LhbIcon, LimitCycleIcon, RadarIcon, LevelsIcon, SimTradeIcon } from './icons';
+import { InstitutionIcon, VolumeIcon, PostIcon, LhbIcon, LimitCycleIcon, RadarIcon, LevelsIcon, SimTradeIcon, BookIcon } from './icons';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -28,6 +28,7 @@ export const navGroups: NavGroup[] = [
     section: '博主动态',
     items: [
       { key: 'blogger', label: '【全能的野人】发文', to: '/blogger', icon: PostIcon },
+      { key: 'yeren-book', label: '野人交易心法', to: '/yeren-book', icon: BookIcon },
       { key: 'yeren-sim', label: '野人规则选股·模拟盘', to: '/yeren-sim', icon: SimTradeIcon },
     ],
   },

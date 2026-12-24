@@ -54,6 +54,19 @@ function renderText(text: string) {
   ));
 }
 
+/** 新浪图床会校验 Referer（本机页面直连返回 403），统一经本机后端代理转发 */
+function proxyImageUrl(src: string): string {
+  try {
+    const host = new URL(src).hostname.toLowerCase();
+    if (host === 'sinaimg.cn' || host.endsWith('.sinaimg.cn')) {
+      return `/api/blogger/image?url=${encodeURIComponent(src)}`;
+    }
+  } catch {
+    // 非法 URL 原样返回，交给 img onError 降级
+  }
+  return src;
+}
+
 /** 配图（CDN 直链热链加载）：加载失败降级为占位提示，不撑破布局 */
 function PostImage({ src, alt, className }: { src: string; alt: string; className: string }) {
   const [failed, setFailed] = useState(false);
@@ -66,11 +79,10 @@ function PostImage({ src, alt, className }: { src: string; alt: string; classNam
   }
   return (
     <img
-      src={src}
+      src={proxyImageUrl(src)}
       alt={alt}
       className={className}
       loading="lazy"
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
     />
   );
@@ -157,10 +169,9 @@ function ImageViewer({
           </div>
         ) : (
           <img
-            src={images[index]}
+            src={proxyImageUrl(images[index])}
             alt={`发文配图 ${index + 1}`}
             className="max-h-[82vh] max-w-[88vw] rounded-xl object-contain shadow-2xl"
-            referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
           />
         )}
@@ -350,15 +361,20 @@ export function BloggerPosts() {
               {list.map((post) => (
                 <article key={post.id} className="glass-card glass-card-hover rounded-2xl p-5 transition-all">
                   <div className="flex items-start gap-3">
-                    <span
-                      title={post.source === 'weibo' ? `微博·${post.account || '微博'}` : '同花顺'}
-                      className={`self-center inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium ${
-                        post.source === 'weibo'
-                          ? 'bg-ocean-50 text-ocean-700'
-                          : 'bg-brand-50 text-brand-700'
-                      }`}>
-                      {post.source === 'weibo' ? (post.account || '微博') : '同花顺'}
-                    </span>
+                    <div className="flex w-32 shrink-0 flex-col items-center justify-center gap-1 self-center">
+                      {(post.source === 'weibo' ? (post.account || '微博').split(' + ') : ['同花顺']).map((account) => (
+                        <span
+                          key={account}
+                          title={post.source === 'weibo' ? `微博·${account}` : '同花顺'}
+                          className={`inline-flex max-w-full items-center justify-center whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                            post.source === 'weibo'
+                              ? 'bg-ocean-50 text-ocean-700'
+                              : 'bg-brand-50 text-brand-700'
+                          }`}>
+                          {account}
+                        </span>
+                      ))}
+                    </div>
                     <div className="w-14 shrink-0 text-right">
                       <div className="text-lg font-bold text-slate-800 tabular-nums">{post.time}</div>
                       <div className="mt-0.5 text-[11px] text-slate-400">

@@ -1,7 +1,7 @@
 /** 各页数据接口客户端：超时、结构校验与错误归一化。 */
 import type {
   BloggerPosts, EtfShareFlow, EtfVolumeSeries, InstitutionPositions,
-  InstitutionPositionsParams, LhbDaily, LhbOverview, LhbTraderDetail,
+  InstitutionPositionsParams, LhbDaily, LhbOverview, LhbTraderDetail, YerenBook,
 } from './types';
 import type { BroadInflow6y } from '../lib/broadInflow6y';
 
@@ -207,6 +207,46 @@ export async function fetchBloggerPosts(signal?: AbortSignal): Promise<BloggerPo
     if (error instanceof ApiError) throw error;
     if ((error as Error)?.name === 'AbortError') throw new ApiError('博主动态请求超时或已取消');
     throw new ApiError((error as Error)?.message || '博主动态请求失败');
+  } finally {
+    window.clearTimeout(timer);
+    signal?.removeEventListener('abort', forwardAbort);
+  }
+}
+
+function normalizeYerenBook(payload: unknown): YerenBook {
+  if (!isRecord(payload) || !Array.isArray(payload.chapters)) {
+    throw new ApiError('野人交易心法书稿响应缺少 chapters');
+  }
+  return payload as unknown as YerenBook;
+}
+
+/** 野人交易心法书稿：只读落盘 JSON，纯展示，无自动刷新。 */
+export async function fetchYerenBook(signal?: AbortSignal): Promise<YerenBook> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const forwardAbort = () => controller.abort();
+  signal?.addEventListener('abort', forwardAbort);
+  try {
+    const response = await fetch('/api/yeren-book', {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      let detail = `书稿接口返回 ${response.status}`;
+      try {
+        const body = await response.json();
+        if (isRecord(body) && typeof body.detail === 'string') detail = body.detail;
+      } catch {
+        /* 响应体非 JSON 时保留状态码文案 */
+      }
+      throw new ApiError(detail, response.status);
+    }
+    return normalizeYerenBook(await response.json());
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    if ((error as Error)?.name === 'AbortError') throw new ApiError('书稿请求超时或已取消');
+    throw new ApiError((error as Error)?.message || '书稿请求失败');
   } finally {
     window.clearTimeout(timer);
     signal?.removeEventListener('abort', forwardAbort);

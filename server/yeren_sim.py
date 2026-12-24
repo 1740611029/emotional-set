@@ -41,6 +41,16 @@ STATE_FILE = paths.DATA / "yeren-sim.json"
 LIMIT_CYCLE_FILE = paths.DATA / "limit-cycle.json"
 CALENDAR_FILE = paths.DATA / "raw" / "trade-calendar.json"
 
+# ---------------- 阶段状态机（2026-12-22，见 openspec/yeren-sim-rules.md 第 9 节）----------------
+# 野人 2026-09-29 口播：「试错、加仓、推仓、锁仓……这种行为交易系统」。
+STAGE_PROBE = "PROBE"   # 轻仓试错（不知是否一日游）
+STAGE_PUSH = "PUSH"     # 确认后推仓
+STAGE_LOCK = "LOCK"     # 锁仓：持有不动，锁仓期不做T、不因分歧断板止损
+STAGE_SWING = "SWING"   # 波段/中军套利：吃一波套利再空仓，不格局
+LEADER_MIN_BOARDS = 5   # 「龙头要走到五板之后，市场才承认」（野人原话数字，非自造阈值）
+_index_cache: tuple[float, dict[str, float]] | None = None
+_INDEX_TTL = 60
+
 _lock = threading.RLock()
 _daily_cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
 _DAILY_TTL = 300  # 日线缓存 5 分钟
@@ -75,6 +85,12 @@ def _load_state() -> dict[str, Any]:
             return default
         for key, val in default.items():
             data.setdefault(key, val)
+        # 2026-12-22 阶段状态机迁移：旧持仓无阶段字段，按「试错 + 短线核心账」补齐
+        for pos in (data.get("positions") or {}).values():
+            pos.setdefault("stage", STAGE_PROBE)
+            pos.setdefault("sleeve", "core")
+            pos.setdefault("lock_reason", None)
+            pos.setdefault("lock_since", None)
         return data
     except (OSError, ValueError):
         return default
@@ -114,6 +130,45 @@ def _prev_trading_day(today: str) -> str | None:
         return None
     eligible = [str(d)[:10] for d in dates if str(d)[:10] < today]
     return eligible[-1] if eligible else None
+
+
+def _index_snapshot() -> dict[str, float]:
+    """大盘指数实时涨跌幅（腾讯简表行情，与既有腾讯个股行情同源）。
+
+    用途（openspec/yeren-sim-rules.md 9.3/9.4）：
+      L-B「大盘大跌时横盘不跌 = 高锁仓、多头维护」（12-14 原话）；
+      S8「大盘大涨时标的不涨 = 筹码松散/主力压盘派发」（12-14 原话）。
+    只取当日实时涨跌幅，不用未收盘收盘价；失败返回 {}，按缺失处理（不触发、不当作 0）。
+    """
+    global _index_cache
+    now = time.time()
+    if _index_cache and now - _index_cache[0] < _INDEX_TTL:
+        return _index_cache[1]
+    import requests
+
+    out: dict[str, float] = {}
+    try:
+        resp = requests.get(TENCENT_QUOTE_URL + "s_sh000001,s_sz399001", timeout=8)
+        resp.raise_for_status()
+        resp.encoding = "gbk"
+        for line in resp.text.strip().split(";"):
+            if "~" not in line:
+                continue
+            head, _, body = line.partition("=")
+            fields = body.strip().strip('"').split("~")
+            if len(fields) < 6:
+                continue
+            code = "sh000001" if "sh000001" in head else ("sz399001" if "sz399001" in head else None)
+            if code is None:
+                continue
+            try:
+                out[code] = float(fields[5])  # 简表字段：市场~名称~代码~现价~涨跌~涨跌幅
+            except ValueError:
+                continue
+    except Exception:  # noqa: BLE001  指数失败不影响个股规则，仅禁用 L-B/S8
+        out = {}
+    _index_cache = (now, out)
+    return out
 
 
 # ---------------- 数据抓取：热榜 ----------------
@@ -473,6 +528,97 @@ def _near_anomaly(row: dict[str, Any], daily: list[dict[str, Any]], code: str) -
     return False
 
 
+def _divergence_absorbed(code: str, pools: dict[str, Any]) -> str | None:
+    """分歧承接（客观事实）：昨日炸板今日回封，或当日盘中炸板后回封。
+
+    野人：「一致转分歧再转一致，明天才能走加速」「分歧转一致。昨天典型的洗盘动作」。
+    仍在涨停池是前提；一字未开板不属于分歧承接。
+    """
+    zt = pools["zt"].get(code)
+    if not zt:
+        return None
+    if zt["open_times"] > 0:
+        return "盘中炸板后回封"
+    if code in pools["zb_prev"]:
+        return "昨日炸板→今日回封"
+    return None
+
+
+def _sector_support(code: str, pools: dict[str, Any]) -> int:
+    """同题材助攻家数：东财涨停池内同 sector 的其他涨停股数量（「小弟中军助攻」客观事实）。"""
+    sector = (pools["zt"].get(code) or {}).get("sector") or ""
+    if not sector:
+        return 0
+    return sum(1 for c, v in pools["zt"].items() if c != code and (v.get("sector") or "") == sector)
+
+
+def _leader_confirmed(code: str, pools: dict[str, Any]) -> str | None:
+    """L-A 龙头承认：连板 ≥5（原话数字）+ 同题材助攻 ≥1 家 + 当日分歧承接。
+
+    野人 9-29：「龙头要走到五板之后，市场才承认……五板后分歧转一致被市场承接、
+    底下有小弟中军助攻」。返回证据串，未确认返回 None。
+    """
+    zt = pools["zt"].get(code)
+    if not zt or zt["boards"] < LEADER_MIN_BOARDS:
+        return None
+    absorbed = _divergence_absorbed(code, pools)
+    if not absorbed:
+        return None
+    support = _sector_support(code, pools)
+    if support < 1:
+        return None
+    return f"{zt['boards']}板市场承认 + 同题材助攻{support}家 + {absorbed}"
+
+
+def _one_word_accel(code: str, pools: dict[str, Any], row: dict[str, Any] | None = None) -> bool:
+    """一字加速（目送，不开新仓）：≥2 板 + 首次封板 09:25 + 0 炸板 + 当日最低价=涨停价。
+
+    野人 12-01：「全部都是一字，和场外的人有什么关系。加速我去接加速吗？」
+    2026-12-24 收紧：最低价=现价（涨停价）= 全天未打开的真一字；「高开秒板」盘中
+    有换手（low < 涨停价），是 B2「明天才能走加速，高开秒板」的买点，不再误判目送。
+    缺少当日最低价时按「无法确认一字」处理，保守不目送。
+    """
+    zt = pools["zt"].get(code)
+    if not zt or zt["boards"] < 2:
+        return False
+    if zt["open_times"] != 0 or (zt.get("first_seal") or "") != "09:25":
+        return False
+    if row is None:
+        return False
+    low = _to_float(row.get("low")) or 0
+    price = _to_float(row.get("price")) or _to_float(zt.get("price")) or 0
+    if low <= 0 or price <= 0 or abs(low - price) > 0.001:
+        return False
+    return True
+
+
+def _market_leader(pools: dict[str, Any]) -> str | None:
+    """当前市场满足 L-A 的最高板龙头（swing「龙头确认后才做波段」的前提）。"""
+    best: str | None = None
+    for code, info in pools["zt"].items():
+        if not _leader_confirmed(code, pools):
+            continue
+        if best is None or info["boards"] > pools["zt"][best]["boards"]:
+            best = code
+    return best
+
+
+def _lock_entry_reason(code: str, pools: dict[str, Any], row: dict[str, Any],
+                       indices: dict[str, float]) -> str | None:
+    """锁仓进入理由（L-A 或 L-B），非退潮非异动由调用方保证。"""
+    leader = _leader_confirmed(code, pools)
+    if leader:
+        return "L-A 龙头承认：" + leader
+    pct = _to_float(row.get("pct"))
+    if pct is not None and indices:
+        # L-B：大盘大跌时横盘不跌 = 半筹码高锁仓、存在多头维护（12-14 原话）
+        down = {k: v for k, v in indices.items() if v < 0}
+        if down and pct >= 0:
+            idx_txt = "、".join(f"{k} {v:+.2f}%" for k, v in down.items())
+            return f"L-B 相对强弱：大盘下跌（{idx_txt}）而该股 {pct:+.2f}% 不跌，存在多头维护"
+    return None
+
+
 def _classify(row: dict[str, Any], pools: dict[str, Any], daily: list[dict[str, Any]]) -> dict[str, Any]:
     """按野人买点给单只热榜股归类（不评分、不设人为阈值）。
 
@@ -501,6 +647,7 @@ def _classify(row: dict[str, Any], pools: dict[str, Any], daily: list[dict[str, 
         "anomaly": False,
         "incremental": False,
         "signals": [],     # [{"rule": "...", "evidence": "野人原话依据"}]
+        "watch": None,     # 目送原因（一字加速不接），非 None 时不开新仓
     }
     if not is_core:
         return item
@@ -515,6 +662,10 @@ def _classify(row: dict[str, Any], pools: dict[str, Any], daily: list[dict[str, 
     if _near_anomaly(row, daily, code):
         item["anomaly"] = True
         return item
+
+    # 目送：一字加速不接（野人 12-01「全部都是一字，和场外的人有什么关系。加速我去接加速吗」）
+    if _one_word_accel(code, pools, row):
+        item["watch"] = "一字加速不接（目送）"
 
     price = float(row.get("price") or 0)
     zero_axis = float(row.get("prev_close") or 0) or (price / (1 + row["pct"] / 100) if row["pct"] != -100 else 0)
@@ -612,6 +763,31 @@ def _record_trade(state: dict[str, Any], *, side: str, code: str, name: str,
     })
 
 
+def _unlock_sellable(state: dict[str, Any], today: str) -> None:
+    """跨交易日解锁底仓（A股 T+1 制度，客观交易规则，非自造指标）。
+
+    当日买入的股份当日不可卖，隔夜后才成为「底仓」可卖。用 session_date 判断是否跨日：
+      - 同一交易日重复刷新：直接返回，当日买入/加仓保持锁仓；
+      - 跨日（含首次运行存量数据）：按成交记录反推「昨日收盘持仓」作为可卖底仓。
+
+    底仓 = 当前持仓 − 当日买入量。当日的卖出已从持仓中扣减、且按 T+1 只能卖底仓，
+    故不再回加卖出量；剩余持仓里凡当日买入的部分一律锁仓。
+    对隔夜持仓而言当日无买入，底仓即全部当前持仓，全部解锁；
+    对存量错误数据（当日买当日卖）则当日买入部分继续锁仓，不可再卖。
+    """
+    if state.get("session_date") == today:
+        return
+    trades = state.get("trades", [])
+    for code, pos in state["positions"].items():
+        bought_today = sum(
+            int(t.get("qty") or 0) for t in trades
+            if t.get("code") == code and t.get("side") == "BUY"
+            and str(t.get("time") or "")[:10] == today
+        )
+        pos["sellable"] = max(0, int(pos["qty"]) - bought_today)
+    state["session_date"] = today
+
+
 def execute_trades(selected: list[dict[str, Any]], ctx: dict[str, dict[str, Any]],
                    pools: dict[str, Any], retreat: bool, retreat_reasons: list[str]) -> list[dict[str, Any]]:
     """按野人卖点/买点执行模拟买卖；返回本轮成交列表。
@@ -619,25 +795,36 @@ def execute_trades(selected: list[dict[str, Any]], ctx: dict[str, dict[str, Any]
     ctx: code -> 当日实时快照（price/high/low/volume/prev_close），用于持仓与候选的现价判断。
     卖出优先级（野人原话）：
       S6 退潮空仓 > S2 异动离场 > S3 利润装口袋 > S1 冲高降成本 > S5 体面离场 > S7 模式止损
-    买入：B-IN1 试仓「常备仓位 20%~30%」→ 仍在涨停池则 B-IN2 用剩余现金加仓（可满仓单吊）
+    买入：B-IN1 试仓「常备仓位 20%~30%」→ 确认后 B-IN2 推仓（可满仓单吊）→ LOCK 锁仓不动。
+    T+1（A股交易制度）：当日买入/加仓的部分锁仓不可卖，只有底仓可卖；跨日由 _unlock_sellable 解锁。
+    阶段状态机（2026-12-22，openspec/yeren-sim-rules.md 第 9 节）：
+      PROBE 试错 → PUSH 推仓（需「分歧承接或增量」确认）→ LOCK 锁仓（L-A/L-B 进入）；
+      LOCK 期不做T、不因分歧断板止损，仅 S6/S2/S5(双条件)/S8 可解除；
+      SWING 波段中军套利单独账本，吃套利再空仓，不进入 LOCK。
     """
     state = _load_state()
+    indices = _index_snapshot()
     actions: list[dict[str, Any]] = []
     zt = pools["zt"]
     zb = pools["zb"]
     sold: set[str] = set()  # 本轮卖出的票不再买回：「卖飞也认」S4，不追高接回
     prices = {code: float(row.get("price") or 0) for code, row in ctx.items()}
 
-    def sell(pos: dict[str, Any], code: str, qty: int, price: float, rule: str, reason: str) -> None:
-        qty = min(qty, pos["qty"]) // 100 * 100
+    today = datetime.now(CN).date().isoformat()
+    _unlock_sellable(state, today)
+
+    def sell(pos: dict[str, Any], code: str, qty: int, price: float, rule: str, reason: str) -> int:
+        # T+1：可卖量不得超过底仓（底仓解锁前为 0 → 当日买入当日卖不出）
+        qty = min(qty, pos["qty"], int(pos.get("sellable", 0))) // 100 * 100
         if qty <= 0:
-            return
+            return 0
         sold.add(code)
         proceeds = price * qty * (1 - FEE_RATE)
         pnl = proceeds - pos["cost"] * qty
         state["cash"] += proceeds
         state["realized_pnl"] += pnl
         pos["qty"] -= qty
+        pos["sellable"] = max(0, int(pos.get("sellable", 0)) - qty)
         pos["last"] = price
         _record_trade(state, side="SELL", code=code, name=pos["name"],
                       price=price, qty=qty, rule=rule, reason=reason, pnl=pnl)
@@ -646,69 +833,129 @@ def execute_trades(selected: list[dict[str, Any]], ctx: dict[str, dict[str, Any]
                         "pnl": round(pnl, 2)})
         if pos["qty"] <= 0:
             state["positions"].pop(code, None)
+        return qty
 
     def _incremental(code: str, row: dict[str, Any]) -> bool:
-        """B5 增量资金：今日成交量 > 昨日成交量（单位统一成股）。"""
+        """B5/S3「已确认放量」：今日当前累计量 > 昨日全天量（单位统一成股）。
+
+        2026-12-24 明确语义：盘中只用严格大于作「放量已确认」，未超过表示「尚未确认」，
+        不等于缩量；不引入时间进度折算等自造模型，避免早盘误判。
+        """
         daily = _fetch_daily(code)
         prev_vol = _to_float(daily[-1].get("volume")) if daily else None
         today_vol = _to_float(row.get("volume"))
         return bool(prev_vol and today_vol and today_vol * 100 > prev_vol)
+
+    def _snapshot(pos: dict[str, Any], price: float, seal: Any, vol: Any) -> None:
+        """记录本轮行情快照，供下轮「封单缩水 + 成交放大」同口径比较。"""
+        if seal is not None:
+            pos["last_seal"] = seal
+        if vol is not None:
+            pos["last_volume"] = vol
+        pos["last"] = price
 
     for code, pos in list(state["positions"].items()):
         row = ctx.get(code) or {}
         price = float(row.get("price") or zt.get(code, {}).get("price") or pos.get("last") or pos["cost"])
         if price <= 0:
             continue
-        entry = pos.get("entry_rule") or ""
+        stage = pos.get("stage") or STAGE_PROBE
+        sleeve = pos.get("sleeve") or "core"
+        zt_info = zt.get(code)
+        seal_now = (zt_info or {}).get("seal")
+        seal_prev = _to_float(pos.get("last_seal"))
+        vol_now = _to_float(row.get("volume"))
+        vol_prev = _to_float(pos.get("last_volume"))
+        vol_up = _incremental(code, row)  # 已确认放量（今日当前量 > 昨日全天量）
+        # 「成交放大」与「封单缩水」同口径：相邻两次刷新快照的累计成交量增加，
+        # 对应野人 3.2「封单 7.47亿→1.97亿、成交放大四倍多」的盘中同步观察，
+        # 不再拿盘中未收盘量比昨日全天量（消除早盘不可比）。
+        vol_expanding = bool(vol_now and vol_prev and vol_now > vol_prev)
 
         # S6 退潮期空仓：「退潮期管住手管住脚，光看不做，看空不做空」
         if retreat:
             sell(pos, code, pos["qty"], price, "S6", "退潮期空仓：" + "；".join(retreat_reasons))
             continue
 
-        # S2 异动离场：「进了异动就是三个地板」
+        # S2 异动离场：「进了异动就是三个地板」「龙头不怕分歧也不怕加速，只怕天道」
         if _near_anomaly({"price": price}, _fetch_daily(code), code):
             sell(pos, code, pos["qty"], price, "S2", "触及交易所异常波动红线")
             continue
 
-        if code in zt:
-            # S5 体面离场：「封单骤减……板在，钱在走」（任何缩水即走，不用自造倍数）
-            seal_now = zt[code]["seal"]
-            seal_prev = _to_float(pos.get("last_seal"))
-            if seal_prev and seal_now < seal_prev:
-                sell(pos, code, pos["qty"], price, "S5",
-                     f"封单 {seal_prev / 1e8:.2f}亿→{seal_now / 1e8:.2f}亿 缩水")
+        # 锁仓进入（core 且仍在试错/推仓）：L-A 龙头承认 或 L-B 大盘大跌它不跌
+        if sleeve == "core" and stage in (STAGE_PROBE, STAGE_PUSH):
+            lock_reason = _lock_entry_reason(code, pools, row, indices)
+            if lock_reason:
+                pos["stage"] = STAGE_LOCK
+                pos["lock_reason"] = lock_reason
+                pos["lock_since"] = _now_iso()
+                stage = STAGE_LOCK
+
+        if stage == STAGE_LOCK:
+            # S8 派发：「大盘大涨时标的不涨，说明筹码极其松散或主力正在压盘派发」（12-14）
+            pct = _to_float(row.get("pct"))
+            if pct is not None and pct <= 0 and any(v > 0 for v in indices.values()):
+                sell(pos, code, pos["qty"], price, "S8",
+                     f"解除锁仓：大盘上涨而该股 {pct:+.2f}% 不涨，主力压盘派发")
                 continue
-            pos["last_seal"] = seal_now
-            pos["last"] = price
+            # S5 双条件：封单缩水 且 成交放大 =「板在，钱在走」（同口径相邻快照）
+            if zt_info and seal_prev and seal_now is not None and seal_now < seal_prev and vol_expanding:
+                sell(pos, code, pos["qty"], price, "S5",
+                     f"解除锁仓：封单 {seal_prev / 1e8:.2f}亿→{seal_now / 1e8:.2f}亿 缩水且成交放大")
+                continue
+            # 锁仓维持：不做T（11-27「t都不做」）、不因分歧断板止损（11-24 扛过天地/地天/-7%）
+            _snapshot(pos, price, seal_now, vol_now)
+            continue
+
+        if zt_info:
+            # S5 体面离场：封单缩水 + 成交放大（同口径相邻快照，原话双条件）
+            if seal_prev and seal_now is not None and seal_now < seal_prev and vol_expanding:
+                sell(pos, code, pos["qty"], price, "S5",
+                     f"封单 {seal_prev / 1e8:.2f}亿→{seal_now / 1e8:.2f}亿 缩水且成交放大，板在钱在走")
+                continue
+            _snapshot(pos, price, seal_now, vol_now)
             continue  # 仍封板：持有
 
         if code in zb:
-            # S3 把利润装口袋：「高位放量滞涨、情绪转弱 → 减仓兑现」
-            if _incremental(code, row):
-                sell(pos, code, pos["qty"], price, "S3", "高位放量滞涨（炸板 + 量增）")
-                continue
-            # S1 冲高降成本：「冲高就要降低成本」→ 卖出金额 = 投入本金，剩余成本归零
-            cost_total = pos["cost"] * pos["qty"]
-            day_high = _to_float(row.get("high")) or 0
-            if price > pos["cost"] and day_high > price:
-                qty = int(cost_total / price / 100) * 100
-                if qty >= 100:
-                    sell(pos, code, qty, price, "S1", "冲高回落，卖出本金部分，剩余成本归零")
+            # S3 把利润装口袋：「高位放量滞涨、情绪转弱 → 减仓兑现」（只卖浮盈部分，不清仓）
+            # 「高位」客观化为有浮盈（price > cost）：无利润可装则不触发，交 S1/S7 处理。
+            if vol_up and pos["cost"] > 0 and price > pos["cost"]:
+                profit_qty = int((price - pos["cost"]) * pos["qty"] / price / 100) * 100
+                if profit_qty >= 100:
+                    sell(pos, code, profit_qty, price, "S3",
+                         f"高位放量滞涨（炸板 + 已确认放量），卖出浮盈对应 {profit_qty} 股落袋")
+                    _snapshot(pos, price, seal_now, vol_now)
                     continue
-            pos["last"] = price
+            _snapshot(pos, price, seal_now, vol_now)
             continue
 
-        # S7 跌破模式止损位无条件走：买入依据失效即走
-        if entry in ("B1", "B2"):
-            sell(pos, code, pos["qty"], price, "S7", "买入依据失效：不再涨停")
+        # S1 冲高降成本（原话「不是反转，是反弹，补了之后冲高就要降低成本」）
+        # 2026-12-24：不再绑定「炸板池」，脱离涨停语境，适用 core 持仓「有浮盈 + 冲高回落」的
+        # 客观反弹形态；卖出金额 = 投入本金，剩余成本归零（用户 2026-12-17 确认口径）。
+        if sleeve == "core" and pos["cost"] > 0 and price > pos["cost"]:
+            day_high = _to_float(row.get("high")) or 0
+            if day_high > price:
+                cost_total = pos["cost"] * pos["qty"]
+                qty = int(cost_total / price / 100) * 100
+                if qty >= 100:
+                    done = sell(pos, code, qty, price, "S1", "反弹冲高回落，卖出投入本金部分，剩余成本归零")
+                    if done > 0 and code in state["positions"]:
+                        state["positions"][code]["cost"] = 0.0  # 剩余持仓成本归零
+                    _snapshot(pos, price, seal_now, vol_now)
+                    continue
+
+        # S7 跌破模式止损位无条件走（仅 PROBE/PUSH/SWING；LOCK 已由「承接失效」接管）
+        # 2026-12-24 口径：core 统一按「跌破买入日最低价」止损，不再用「当日不再涨停」代偿
+        # （野人原话只说「跌破模式止损位」，没有「断板即卖」）。T+1 由 sell() 按 sellable 限制：
+        # 当日买入/加仓部分卖不出，只有隔夜底仓会被止损卖出。
+        if sleeve == "swing":
+            sell(pos, code, pos["qty"], price, "S7", "波段套利：不再涨停，兑现后空仓（吃一波套利再空仓）")
             continue
-        if entry == "B3":
-            floor = _to_float(pos.get("entry_low")) or 0
-            if floor and price < floor:
-                sell(pos, code, pos["qty"], price, "S7", "买入依据失效：跌破买入日地板")
-                continue
-        pos["last"] = price
+        floor = _to_float(pos.get("entry_low")) or 0
+        if floor and price < floor:
+            sell(pos, code, pos["qty"], price, "S7", "跌破买入日最低价：模式止损位无条件走")
+            continue
+        _snapshot(pos, price, seal_now, vol_now)
 
     # ---------------- 买入 ----------------
     if retreat:
@@ -724,28 +971,42 @@ def execute_trades(selected: list[dict[str, Any]], ctx: dict[str, dict[str, Any]
         existing = state["positions"].get(code)
         if not existing:
             continue  # 新开仓统一在下面「只做一只核心」处理
-        # B-IN2 加仓：「第二波才是资金真金白银投票」「增量有就拿」——仍在涨停池即加至满仓
-        if code in zt and state["cash"] > price * 100:
-            qty = int(state["cash"] / (price * (1 + FEE_RATE)) / 100) * 100
-            if qty >= 100:
-                cost_total = price * qty * (1 + FEE_RATE)
-                old_cost = existing["cost"] * existing["qty"]
-                state["cash"] -= cost_total
-                existing["qty"] += qty
-                existing["cost"] = (old_cost + cost_total) / existing["qty"]
-                existing["last"] = price
-                existing["last_seal"] = zt[code]["seal"]
-                _record_trade(state, side="BUY", code=code, name=s["name"],
-                              price=price, qty=qty, rule="B-IN2", reason="仍在涨停池，增量加仓")
-                actions.append({"side": "BUY", "code": code, "name": s["name"], "qty": qty,
-                                "price": round(price, 3), "rule": "B-IN2",
-                                "reason": "仍在涨停池，增量加仓"})
+        if (existing.get("sleeve") or "core") != "core":
+            continue
+        # B-IN2 推仓：「第二波才是资金真金白银投票」「增量有就拿」——确认才推，不是还在涨停就梭哈
+        if (existing.get("stage") or STAGE_PROBE) not in (STAGE_PROBE, STAGE_PUSH):
+            continue  # LOCK 锁仓期「不动」，不加仓
+        if code not in zt or state["cash"] <= price * 100:
+            continue
+        absorbed = _divergence_absorbed(code, pools)
+        vol_up = _incremental(code, s)
+        if not (absorbed or vol_up):
+            continue  # 无确认信号：持有不加（试错 → 确认 → 推仓）
+        qty = int(state["cash"] / (price * (1 + FEE_RATE)) / 100) * 100
+        if qty >= 100:
+            cost_total = price * qty * (1 + FEE_RATE)
+            old_cost = existing["cost"] * existing["qty"]
+            state["cash"] -= cost_total
+            existing["qty"] += qty
+            existing["cost"] = (old_cost + cost_total) / existing["qty"]
+            existing["last"] = price
+            existing["last_seal"] = zt[code]["seal"]
+            existing["last_volume"] = float(s.get("volume") or 0)
+            existing["stage"] = STAGE_PUSH
+            reason = f"推仓确认：{absorbed or '增量资金'}"
+            _record_trade(state, side="BUY", code=code, name=s["name"],
+                          price=price, qty=qty, rule="B-IN2", reason=reason)
+            actions.append({"side": "BUY", "code": code, "name": s["name"], "qty": qty,
+                            "price": round(price, 3), "rule": "B-IN2", "reason": reason})
 
     # B-IN1 新开仓：野人「聚焦核心不能玩杂毛」——一次只做候选排序第一的核心，不做分散买入；
-    # 空仓时才开新仓，持仓期间只加仓/卖出（卖出后自然轮换到下一只核心）。
-    # 试仓额取「常备仓位 20%~30%」的 30%，后续由 B-IN2 加至满仓。
-    if not state["positions"]:
-        pick = next((s for s in selected if s["code"] not in state["positions"] and s["code"] not in sold), None)
+    # 无 core 持仓时才开新仓；「目送」的一字加速不接（12-01「加速我去接加速吗」）。
+    # 试仓额取「常备仓位 20%~30%」的 30%，确认后由 B-IN2 推仓，再进入 LOCK。
+    has_core = any((p.get("sleeve") or "core") == "core" for p in state["positions"].values())
+    if not has_core:
+        pick = next((s for s in selected
+                     if s["code"] not in state["positions"] and s["code"] not in sold
+                     and not s.get("watch")), None)
         if pick and float(pick["price"] or 0) > 0:
             code, price = pick["code"], float(pick["price"])
             total = _total_assets(state, prices)
@@ -758,16 +1019,68 @@ def execute_trades(selected: list[dict[str, Any]], ctx: dict[str, dict[str, Any]
                     rule = pick["signals"][0]["rule"]
                     state["positions"][code] = {
                         "name": pick["name"], "qty": qty,
+                        "sellable": 0,  # T+1：当日买入全部锁仓，跨日后由 _unlock_sellable 解锁
                         "cost": price * (1 + FEE_RATE), "last": price,
                         "entry_rule": rule,
                         "entry_low": float(pick.get("low") or 0),
                         "last_seal": zt.get(code, {}).get("seal") or 0.0,
+                        "last_volume": float(pick.get("volume") or 0),
+                        "stage": STAGE_PROBE, "sleeve": "core",
+                        "lock_reason": None, "lock_since": None,
                     }
                     _record_trade(state, side="BUY", code=code, name=pick["name"],
                                   price=price, qty=qty, rule="B-IN1", reason=f"试仓（依据 {rule}，只做最强核心）")
                     actions.append({"side": "BUY", "code": code, "name": pick["name"], "qty": qty,
                                     "price": round(price, 3), "rule": "B-IN1",
                                     "reason": f"试仓（依据 {rule}，只做最强核心）"})
+
+    # SWING 波段/中军套利：龙头被市场承认后才做（9-29「这个时候你就可以做波段了……吃一波套利，再继续空仓」）
+    # 中军客观化：同 sector 涨停梯队内、连板低于龙头、非一字加速；不进入 LOCK，与 core 分账。
+    has_swing = any((p.get("sleeve") or "core") == "swing" for p in state["positions"].values())
+    leader = _market_leader(pools)
+    if leader and not has_swing and state["cash"] > 0:
+        leader_sector = zt[leader]["sector"]
+        leader_boards = zt[leader]["boards"]
+        swings: list[tuple[int, int, str, float]] = []
+        for code, row in ctx.items():
+            info = zt.get(code)
+            if not info or code == leader or (info.get("sector") or "") != leader_sector:
+                continue
+            if info["boards"] >= leader_boards or _one_word_accel(code, pools, ctx[code]):
+                continue
+            if code in state["positions"] or code in sold:
+                continue
+            price = float(row.get("price") or info.get("price") or 0)
+            if price <= 0:
+                continue
+            swings.append((info["boards"], int(row.get("rank") or 999), code, price))
+        if swings:
+            swings.sort(key=lambda x: (-x[0], x[1]))
+            boards, _, code, price = swings[0]
+            total = _total_assets(state, prices)
+            budget = min(state["cash"], total * TRY_POS_PCT)
+            qty = int(budget / (price * (1 + FEE_RATE)) / 100) * 100
+            if qty >= 100:
+                cost_total = price * qty * (1 + FEE_RATE)
+                if cost_total <= state["cash"]:
+                    state["cash"] -= cost_total
+                    name = str(ctx[code].get("name") or zt[code]["name"])
+                    state["positions"][code] = {
+                        "name": name, "qty": qty,
+                        "sellable": 0,  # T+1：当日买入锁仓，跨日解锁
+                        "cost": price * (1 + FEE_RATE), "last": price,
+                        "entry_rule": "SWING",
+                        "entry_low": float(ctx[code].get("low") or 0),
+                        "last_seal": zt[code]["seal"],
+                        "last_volume": float(ctx[code].get("volume") or 0),
+                        "stage": STAGE_SWING, "sleeve": "swing",
+                        "lock_reason": None, "lock_since": None,
+                    }
+                    reason = f"波段中军套利：龙头 {leader} {leader_boards}板确认，同题材 {boards}板（吃一波套利再空仓）"
+                    _record_trade(state, side="BUY", code=code, name=name,
+                                  price=price, qty=qty, rule="B-SWING", reason=reason)
+                    actions.append({"side": "BUY", "code": code, "name": name, "qty": qty,
+                                    "price": round(price, 3), "rule": "B-SWING", "reason": reason})
 
     state["updated_at"] = _now_iso()
     _save_state(state)
@@ -820,6 +1133,7 @@ def build_payload(*, refresh: bool = False) -> dict[str, Any]:
             "trading": trading,
             "retreat": retreat,
             "retreat_reasons": screen["retreat_reasons"],
+            "indices": _index_snapshot(),
             "pools": {
                 "zt_count": pools["zt_count"], "lb_count": pools["lb_count"],
                 "max_board": pools["max_board"], "promote_rate": pools["promote_rate"],
@@ -874,10 +1188,23 @@ def account_snapshot(state: dict[str, Any], prices: dict[str, float]) -> dict[st
             "pnl": round(pnl, 2),
             "pnl_pct": round((price / pos["cost"] - 1) * 100, 2),
             "entry_rule": pos.get("entry_rule"),
+            "stage": pos.get("stage") or STAGE_PROBE,
+            "sleeve": pos.get("sleeve") or "core",
+            "sellable": int(pos.get("sellable", 0)),
+            "locked_qty": max(0, int(pos["qty"]) - int(pos.get("sellable", 0))),
+            "lock_reason": pos.get("lock_reason"),
+            "lock_since": pos.get("lock_since"),
         })
     positions.sort(key=lambda p: -p["market_value"])
     position_pct = (market_value / total_assets * 100) if total_assets > 0 else 0.0
     trades = list(reversed(state["trades"][-500:]))  # 最近 500 笔，新的在前
+    sleeves: dict[str, dict[str, float]] = {}
+    for p in positions:
+        name = p["sleeve"]
+        agg = sleeves.setdefault(name, {"market_value": 0.0, "pnl": 0.0, "count": 0})
+        agg["market_value"] = round(agg["market_value"] + p["market_value"], 2)
+        agg["pnl"] = round(agg["pnl"] + p["pnl"], 2)
+        agg["count"] += 1
     return {
         "initial_cash": state["initial_cash"],
         "cash": round(state["cash"], 2),
@@ -888,6 +1215,7 @@ def account_snapshot(state: dict[str, Any], prices: dict[str, float]) -> dict[st
         "unrealized_pnl": round(sum(p.get("pnl", 0) for p in positions), 2),
         "total_pnl": round(total_assets - state["initial_cash"], 2),
         "positions": positions,
+        "sleeves": sleeves,
         "trades": trades,
         "updated_at": state.get("updated_at"),
     }

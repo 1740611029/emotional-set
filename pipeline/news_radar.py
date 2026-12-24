@@ -542,10 +542,101 @@ def fetch_source(source: dict[str, Any], proxy_ok: bool) -> tuple[list[dict[str,
 
 
 # ---- 筛选与排序 -----------------------------------------------------------
+# 噪音过滤（2026-12-18 用户确认四类消息不再出现）。这些消息能过既有筛选，
+# 是因为字面撞上政策主体词（"日本央行"含"央行"、"美商务部长"含"商务部"、
+# "federal funding"含"fed"），内容却与A股无关。按内容特征精确排除，先于放行判断。
+# 每类都只用客观文本特征，不用自造评分/阈值；保留条件不变。
+# 1) 纯涨跌行情播报：只有点位/涨跌幅，没有事件（页面口径本就"不含涨跌播报"）
+_QUOTE_TERMS = (
+    "指数", "股指", "期货", "国债收益率", "报", "点，", "涨幅", "跌幅", "上涨", "下跌",
+    "index", "futures", "yields", "rise", "fall", "gain", "drop",
+)
+# 2) 非上市主体监管函：证监局对私募/基金/个人/新三板出具警示函（处罚对象非沪深A股）
+_WARNING_LETTER = (
+    "证监局", "警示函", "监管措施", "出具警示函",
+)
+# 3) 评论社论与回顾：观点/纪念文章，不是新发生的事件
+_COMMENTARY_TERMS = (
+    "锐评", "习言道", "社评", "社论", "评论员", "深刻启示", "带来启示", "一条主线",
+    "五年后", "十年后", "周年", "回望", "observatory", "opinion", "editorial", "commentary",
+)
+# 4) 海外地方琐事与花边：地方民生/社会/体育/人事，与A股无关
+_LOCAL_TRIVIA_TERMS = (
+    "食物盒", "部落", "治安官", " treatment plant", "treatment plant", "food box",
+    "tribal", "sheriff", "county", "纽北", "圈速", "lap record", "nürburgring",
+    "退休规则", "retirement rule", "未来蒙上阴影", "clouds", "local 5", "本地5", "蒙特雷",
+    # 海外地方基建/政府资金往来（他国给别国的项目拨款，与A股无关）
+    "pipeline", "输油管道", "向美国汇款", "拨款", "fed funding", "feds approve",
+)
+
+
+# 7) 补充噪音（2026-12-18 用户第二批截图，44 条确认全部拦截）。
+# 用精确短语而非宽泛单词，避免误伤同类硬消息（如"英伟达H200可对华出售"、
+# "市场监管总局处罚快手"、"摩根大通下调美光目标价"均保留）。分组仅为审计可读。
+_BORING_PHRASES: tuple[str, ...] = (
+    # 价格走势预测研判（只有价格猜测，无事件）
+    "价格预测", "银价预测", "预计连续第二周下跌", "难以获得认可", "从两周低点回升",
+    "印尼卢比因美元下跌", "反弹消退", "xag/usd", "黄金预计",
+    # 政治人物八卦与听证会（非政策动作）
+    "泰勒·格林", "纳塔莉·哈普", "沃什", "听证会五大看点", "参议院银行委员会听证会",
+    "议员被曝持有", "国会议员持有多少英伟达", "爱泼斯坦法案", "特朗普戏剧", "走私密控",
+    "芯片丑闻", "作证时关于英伟达", "为自己对英伟达的做法辩护", "芯片卡车被偷",
+    # 媒体简报/综述栏目（非单条事件）
+    "财经早餐", "商务午餐", "正午商务午餐", "记者观察", "朝闻天下",
+    # 海外社会/司法个案（与A股无关）
+    "袭击移民与海关执法局", "南洛杉矶男子", "数据专利败诉", "版权诉讼中寻求集体认证",
+    "hugging face 黑客事件", "干预选举尝试而被封禁", "安德鲁·杰克逊为什么",
+    # 观点研判/无事件陈述
+    "目标价下调36%", "期权出现了一些有趣的动向", "资产负债表规模的处理方式",
+    "10%信用卡上限", "比特币将在2027年", "第十区制造业活动", "白手起家的女性",
+    "增强版 venmo", "联邦人工智能监管机构", "是否过于关注联邦基金利率", "政策失误风险",
+    # 公司产能/份额/订单陈述（无盈利事件）
+    "有机硅业务总产能", "未来不会继续扩产", "装机量达", "智算液冷组件", "配套订单落地",
+    "智驾芯片份额", "收入分成条款", "维持贷款利率不变", "不会继续扩产",
+    # 用户本轮明确要求拦下的宏观硬消息
+    "加息速度创1989年",
+)
+
+
+def _is_noise(title: str, summary: str) -> bool:
+    """内容噪音：命中即丢弃。用精确短语/内容特征，不用宽泛关键词，避免误伤政策/业绩硬消息。"""
+    text = f"{title} {summary}".lower()
+    # 1) 纯涨跌播报：短句（<=60字）+ 行情词 + 数字涨跌 + 无硬事件/政策主体
+    if (
+        len(text) <= 120
+        and any(t in text for t in _QUOTE_TERMS)
+        and re.search(r"\d+(\.\d+)?\s*(点|%|％|个基点|bp)", text)
+        and not any(t in text for t in HARD_EVENTS)
+        and not any(t in text for t in PERF_EVENTS)
+    ):
+        return True
+    # 2) 非上市主体监管函：证监局 + 警示函（沪深交易所/证监会的处罚是硬事件，不在排除范围）
+    if any(t in text for t in _WARNING_LETTER) and ("警示函" in text or "证监局" in text):
+        return True
+    # 3) 评论社论与回顾
+    if any(t in text for t in _COMMENTARY_TERMS):
+        return True
+    # 4) 海外地方琐事与花边
+    if any(t in text for t in _LOCAL_TRIVIA_TERMS):
+        return True
+    # 5) 个人法律八卦（"预计某人因丑闻被起诉"）：非公司/政策事件，只是人物传闻
+    if "丑闻" in text and any(t in text for t in ("起诉", "听证", "被曝")):
+        return True
+    # 6) 交易所行政通知（吸收会员、入会）：不影响A股交易的新闻价值
+    if any(t in text for t in ("交易所", "上金所")) and any(t in text for t in ("入会", "国际会员", "吸收")):
+        return True
+    # 7) 用户第二批截图确认的补充噪音（精确短语）
+    if any(p in text for p in _BORING_PHRASES):
+        return True
+    return False
+
+
 def market_relevant(title: str, summary: str) -> bool:
     """唯一筛选标准：这条消息是否可能影响股市（命中任一保留条件即收）。"""
     text = f"{title} {summary}".lower()
     if any(term in text for term in NOISE_TERMS):
+        return False
+    if _is_noise(title, summary):
         return False
     has_sector = any(term in text for term in SECTOR_TERMS)
     has_global = any(term in text for term in GLOBAL_ACTORS)
@@ -672,6 +763,9 @@ class BingTranslator:
 
     def __init__(self) -> None:
         self.session = requests.Session()
+        # cn.bing.com 国内直连可用；忽略 HTTP_PROXY/HTTPS_PROXY 环境变量，
+        # 避免被其他程序临时设置的代理（如 127.0.0.1:61370）劫持导致 ProxyError。
+        self.session.trust_env = False
         self.session.headers.update({"User-Agent": BING_UA})
         self._key = ""
         self._token = ""
@@ -802,8 +896,11 @@ def translate_items(items: list[dict[str, Any]], *, budget_sec: int = TRANSLATE_
                 if field == "title":
                     still_pending += 1
 
-    # 缓存只保留当前产物用得到的文本，避免无限膨胀
-    used = {text for text in seen if text in cache}
+    # 缓存只保留当前产物用得到的文本，避免无限膨胀。
+    # 关键：要按「本轮产物里所有需要翻译的文本」(ordered) 裁剪，而不是只看本轮
+    # 新翻的 seen——否则上一轮翻好、本轮仍在产物里的译文会被误删，导致 pending
+    # 越滚越多、预算永远不够（2026-12-18 部分英文无译文的根因）。
+    used = {text for _row, _field, text in ordered if text in cache}
     if used != set(cache):
         cache = {text: zh for text, zh in cache.items() if text in used}
     _save_translate_cache(cache)

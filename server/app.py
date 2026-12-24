@@ -7,12 +7,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 from . import paths
 from .blogger import load_posts as blogger_posts
 from .blogger import mark_presence as blogger_presence
 from .blogger import trigger_refresh as blogger_trigger_refresh
+from .book import image_path as book_image_path
+from .book import load as book_load
 from .broad_inflow_6y import BroadInflow6yStore
 from .etf_share_flow import EtfShareFlowStore
 from .etf_volume import EtfVolumeStore
@@ -74,6 +76,23 @@ app.add_middleware(
 )
 
 
+@app.get("/api/yeren-book")
+def yeren_book_api():
+    """野人交易心法书稿：只读落盘 JSON（按 mtime 缓存），纯展示不参与信号计算。"""
+    return book_load()
+
+
+@app.get("/yeren-book/images/{name}")
+def yeren_book_image(name: str):
+    """书稿配图静态服务：图片已下载到本地，仅允许书稿图片目录内文件，防目录穿越。"""
+    from fastapi.responses import FileResponse as _FileResponse
+
+    file = book_image_path(name)
+    if file is None:
+        raise HTTPException(status_code=404, detail="图片不存在")
+    return _FileResponse(file, headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/api/news-radar")
 def news_radar_api(
     limit: int = Query(100, ge=1, le=200),
@@ -94,13 +113,13 @@ def health() -> dict:
 
 @app.get("/api/tasks")
 def task_list() -> dict:
-    """服务端 2 个定时调度分支的开关状态；网页侧轮询开关由前端自行管理。"""
+    """服务端 3 个定时调度分支的开关状态；网页侧轮询开关由前端自行管理。"""
     return {"tasks": SCHEDULER.task_states()}
 
 
 @app.post("/api/tasks")
 def task_switch(payload: dict = Body(default={})):
-    """启停单个或全部定时任务：{"task": "close_rebuild" | "lhb_daily" | "all", "enabled": bool}。
+    """启停单个或全部定时任务：{"task": "close_rebuild" | "lhb_daily" | "yeren_sim" | "all", "enabled": bool}。
 
     只切换调度分支的开关，不触发任何抓取、重算或信号计算。
     """
@@ -176,6 +195,41 @@ def etf_broad_inflow_6y():
 def blogger_post_list():
     """同花顺博主【全能的野人】发文列表（只读落盘数据，保留近一个月）。"""
     return blogger_posts()
+
+
+@app.get("/api/blogger/image")
+def blogger_image_proxy(url: str = Query(..., min_length=1)):
+    """微博配图代理：新浪图床校验 Referer（本机页面直连 403），由服务端带 weibo referer 转发。
+
+    仅允许新浪图床域名，避免被当作任意 URL 代理；只读转发，不落盘、不参与信号计算。
+    """
+    import requests
+    from urllib.parse import urlparse
+
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or not (host == "sinaimg.cn" or host.endswith(".sinaimg.cn")):
+        raise HTTPException(status_code=400, detail="仅支持新浪图床图片")
+    target = "https://" + url.split("://", 1)[1]
+    try:
+        upstream = requests.get(
+            target,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Referer": "https://weibo.com/",
+            },
+            timeout=12,
+        )
+    except requests.RequestException:
+        raise HTTPException(status_code=502, detail="图片源请求失败")
+    if upstream.status_code != 200:
+        raise HTTPException(status_code=502, detail=f"图片源返回 {upstream.status_code}")
+    return Response(
+        content=upstream.content,
+        media_type=upstream.headers.get("content-type", "image/jpeg"),
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @app.post("/api/blogger/present")

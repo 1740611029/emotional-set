@@ -1,6 +1,6 @@
 {
-  "version": "lhb-seat-map-v1.0",
-  "updated_at": "2026-11-12",
+  "version": "lhb-seat-map-v1.1",
+  "updated_at": "2026-12-18",
   "note": "席位为公开资料交叉整理，非官方认证；同一营业部可能被多类资金混用。匹配规则：营业部全名归一化精确匹配，未命中且带 addr/broker 的席位按「券商名前缀+地址核心词」二级匹配。低置信席位命中后页面需标注存疑。",
   "traders": [
     {
@@ -213,10 +213,11 @@
       "tier": "极活跃",
       "style": "妖股锁仓（巅峰 2017-2018，近年活跃度下降）",
       "confidence": "medium",
-      "note": "第二席为关联席位，低置信",
+      "note": "后两席为关联席位（益田路荣超商务中心市场多归为欢乐海岸、亦有徐留胜旧席位一说），低置信",
       "seats": [
         {"full": "中泰证券深圳欢乐海岸证券营业部", "broker": "中泰证券", "addr": "欢乐海岸", "confidence": "high"},
-        {"full": "华鑫证券深圳益田路证券营业部", "broker": "华鑫", "addr": "益田路", "confidence": "low"}
+        {"full": "华鑫证券深圳益田路证券营业部", "broker": "华鑫", "addr": "益田路", "confidence": "low"},
+        {"full": "华泰证券深圳益田路荣超商务中心证券营业部", "broker": "华泰证券", "addr": "荣超商务中心", "confidence": "low"}
       ]
     },
     {
@@ -383,6 +384,92 @@
         {"full": "华泰证券成都蜀金路证券营业部", "broker": "华泰证券", "addr": "蜀金路", "confidence": "medium"},
         {"full": "国联证券成都锦城大道证券营业部", "broker": "国联证券", "addr": "锦城大道", "confidence": "low"},
         {"full": "华泰证券德阳长江西路钻石广场证券营业部", "broker": "华泰证券", "addr": "长江西路", "confidence": "low"}
+      ]
+    },
+    {
+      "id": "caitian-lu",
+      "name": "彩田路",
+      "full_name": "彩田路（羊王）",
+      "tier": "极活跃",
+      "style": "波段格局资金，分歧低吸、锁仓滚动，不喜隔日砸盘（2026 下半年人气席位）",
+      "confidence": "high",
+      "note": "2026 下半年出圈的人气席位，圈内别称「羊王」；市场默认正主为华泰证券深圳彩田路；同街申万宏源/联储/广发/财达的彩田路为不同资金，不收录。长沙湘江中路为市场公认联动席位，亦有「按独立席位各算」的审慎口径，标注中置信。公开资料整理，非官方认证",
+      "seats": [
+        {"full": "华泰证券深圳彩田路证券营业部", "broker": "华泰证券", "addr": "彩田路", "confidence": "high"},
+        {"full": "华泰证券长沙湘江中路证券营业部", "broker": "华泰证券", "addr": "湘江中路", "confidence": "medium"}
+      ]
+    },
+    {
+      "id": "n-erzhou",
+      "name": "N周二",
+      "full_name": "N周二（凤起路）",
+      "tier": "极活跃",
+      "style": "波段趋势，看长做短，格局较大",
+      "confidence": "high",
+      "note": "同花顺游资追踪长期标注席位，公认知名游资",
+      "seats": [
+        {"full": "中信证券杭州凤起路证券营业部", "broker": "中信证券", "addr": "凤起路", "confidence": "high"}
+      ]
+    },
+    {
+      "id": "yihua-canjiyi",
+      "name": "武定路",
+      "full_name": "武定路（一花一残忆/炒新一族）",
+      "tier": "极活跃",
+      "style": "反核低吸，龙头接力，一字板排单，题材轮动",
+      "confidence": "medium",
+      "note": "武定路席位被「一花一残忆」「炒新一族」两个名号同时引用，归属存在混用，公开资料交叉整理",
+      "seats": [
+        {"full": "华泰证券上海武定路证券营业部", "broker": "华泰证券", "addr": "武定路", "confidence": "medium"},
+        {"full": "华泰证券上海静安区武定路证券营业部", "broker": "华泰证券", "addr": "武定路", "confidence": "medium"}
+      ]
+    },
+    {
+      "id": "shanghai-chaoduanbang",
+      "name": "上海超短帮",
+      "full_name": "上海超短帮（新闸路）",
+      "tier": "极活跃",
+      "style": "一线短线打板，题材接力",
+      "confidence": "medium",
+      "note": "多家席位科普将国泰海通上海新闸路列为「上海超短帮」席位，公开资料整理",
+      "seats": [
+        {"full": "国泰海通证券上海静安区新闸路证券营业部", "broker": "国泰海通", "addr": "新闸路", "confidence": "medium"}
+      ]
+    },
+    {
+      "id": "hongling-zhonglu",
+      "name": "红岭中路",
+      "full_name": "红岭中路（红岭敢死队）",
+      "tier": "极活跃",
+      "style": "老牌短线打板，狼群战术（早年）",
+      "confidence": "medium",
+      "note": "老牌私募大本营，早年「红岭敢死队」；现已非当年那批资金，多账户共用的混合席位，信号强度下降，勿按单点游资看待",
+      "seats": [
+        {"full": "国信证券深圳红岭中路证券营业部", "broker": "国信证券", "addr": "红岭中路", "confidence": "medium"}
+      ]
+    },
+    {
+      "id": "dongfang-jintianlu",
+      "name": "东方金田路",
+      "full_name": "东方金田路（老牌打板席位）",
+      "tier": "极活跃",
+      "style": "老牌打板，打造龙头溢价，高位接力，快速止损",
+      "confidence": "medium",
+      "note": "市场俗称「东方金田路」的老牌打板游资；注意与「深南哥/金田哥」（光大、申万宏源深圳金田路）不是同一路资金，勿混",
+      "seats": [
+        {"full": "东方证券深圳金田路证券营业部", "broker": "东方证券", "addr": "金田路", "confidence": "medium"}
+      ]
+    },
+    {
+      "id": "xiangmihu",
+      "name": "香蜜湖",
+      "full_name": "香蜜湖（深圳二线游资）",
+      "tier": "极活跃",
+      "style": "华南短线资金，趋势加速、打板",
+      "confidence": "medium",
+      "note": "华南地区短线游资、大户聚集地，二线游资席位，非单一固定账户",
+      "seats": [
+        {"full": "平安证券深圳香蜜湖证券营业部", "broker": "平安证券", "addr": "香蜜湖", "confidence": "medium"}
       ]
     }
   ]

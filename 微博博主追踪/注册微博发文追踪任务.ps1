@@ -12,10 +12,16 @@ if (-not (Test-Path -LiteralPath $VbsPath)) {
 
 $Action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('"' + $VbsPath + '"')
 
-# 全天每 10 分钟一次，从今天 00:00 起，持续 24 小时（每天自动重新触发）
-$Trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date `
-             -RepetitionInterval (New-TimeSpan -Minutes 10) `
-             -RepetitionDuration (New-TimeSpan -Hours 24)
+# 全天每 10 分钟一次：每日 00:00 由 Daily 触发器重新起算，持续 24 小时覆盖全天。
+# 注意 1：不能用 -Once + 24h 重复，那只在注册当天有效，跨天后 StopAtDurationEnd 会永久停摆
+#         （2026-12-18 事故：注册于 12-17，12-18 00:00 后任务再未运行，漏抓当日发文）。
+# 注意 2：PowerShell 5.1 的 -Daily 参数集不接受 -RepetitionInterval/-RepetitionDuration，
+#         需先由 -Once 生成 Repetition 对象再挂到 Daily 触发器上（实测有效）。
+$Repetition = (New-ScheduledTaskTrigger -Once -At (Get-Date).Date `
+                 -RepetitionInterval (New-TimeSpan -Minutes 10) `
+                 -RepetitionDuration (New-TimeSpan -Hours 24)).Repetition
+$Trigger = New-ScheduledTaskTrigger -Daily -At (Get-Date).Date
+$Trigger.Repetition = $Repetition
 
 $Settings = New-ScheduledTaskSettingsSet `
     -MultipleInstances IgnoreNew `

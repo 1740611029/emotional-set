@@ -82,6 +82,14 @@ export const LevelsIcon = (p: P) => (
   </Svg>
 );
 
+/** 野人交易心法：翻开的书本 */
+export const BookIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 6.5c-1.8-1.3-4-1.8-7-1.6v13c3-.2 5.2.3 7 1.6 1.8-1.3 4-1.8 7-1.6v-13c-3-.2-5.2.3-7 1.6z" />
+    <path d="M12 6.5v13" />
+  </Svg>
+);
+
 /** 规则选股模拟盘：K线柱 + 买入箭头 */
 export const SimTradeIcon = (p: P) => (
   <Svg {...p}>

@@ -11,6 +11,7 @@ import { BloggerNotificationProvider } from './data/BloggerNotificationProvider'
 const InstitutionPositions = lazy(() => import('./pages/InstitutionPositions').then((module) => ({ default: module.InstitutionPositions })));
 const EtfVolume = lazy(() => import('./pages/EtfVolume').then((module) => ({ default: module.EtfVolume })));
 const BloggerPosts = lazy(() => import('./pages/BloggerPosts').then((module) => ({ default: module.BloggerPosts })));
+const YerenBook = lazy(() => import('./pages/YerenBook').then((module) => ({ default: module.YerenBook })));
 const LhbTraders = lazy(() => import('./pages/LhbTraders').then((module) => ({ default: module.LhbTraders })));
 const LimitCycle = lazy(() => import('./pages/LimitCycle').then((module) => ({ default: module.LimitCycle })));
 const NewsRadar = lazy(() => import('./pages/NewsRadar').then((module) => ({ default: module.NewsRadar })));
@@ -42,6 +43,7 @@ export default function App() {
                       <Route path="/institutions" element={<InstitutionPositions />} />
                       <Route path="/etf-volume" element={<EtfVolume />} />
                       <Route path="/blogger" element={<BloggerPosts />} />
+                      <Route path="/yeren-book" element={<YerenBook />} />
                       <Route path="/yeren-sim" element={<YerenSim />} />
                       <Route path="/lhb" element={<LhbTraders />} />
                       <Route path="/institution" element={<Navigate to="/institutions" replace />} />

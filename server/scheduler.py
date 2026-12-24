@@ -5,6 +5,8 @@
 2026-11-24：宽基 ETF 申购净流入纳入四条数据线，与其他页面同机制刷新（只读展示层）。
 2026-12-03：index-signals.json / sector-trends.json 顶底信号产物停止生成；
               snapshot.py 不再强依赖它们，缺失时降级为不含信号数据的空快照。
+2026-12-18：新增 yeren_sim 服务端定时任务（盘中每 2 分钟执行一轮野人模拟盘买卖检查）；
+             此前买卖由浏览器页面定时器触发，关掉网页即停止，改为服务进程常驻执行。
 """
 
 from __future__ import annotations
@@ -36,7 +38,10 @@ DEFAULT_INTERVAL = 30
 # sched-v5.4：2026-12-03 移除【妖股】页及其独立日更任务（妖股产物与前端入口一并下线）
 # sched-v5.5：2026-12-03 index-signals / sector-trends 顶底信号产物停止生成；
 #              调度器不再检查它们的 mtime，snapshot 降级为空结构
-SCHEDULER_VERSION = "sched-v5.5"
+# sched-v6.0：2026-12-18 新增 yeren_sim 盘中每 2 分钟模拟盘买卖检查（服务端常驻，不依赖网页打开）
+SCHEDULER_VERSION = "sched-v6.0"
+# 野人模拟盘买卖检查间隔（分钟）：盘中每轮只检查是否触发规则，不一定成交
+YEREN_INTERVAL_MINUTES = 2
 # 收盘重算时刻声明：指数/ETF 源为新浪（全量 1 请求，定稿较早）。
 # 17:00 首试；未真的覆盖到最近已完成交易日（源未发布）不算完成，
 # 按 CLOSE_RETRY_MINUTES 间隔持续重试，直到补齐或进入下一个交易日。
@@ -57,7 +62,7 @@ LHB_SLOTS = (("20:00", 20 * 60), ("22:00", 22 * 60))
 # 可由页面单独启停的服务端调度分支；网页侧轮询开关由前端自行管理，不在此登记。
 # 2026-11-20：指数总览/板块趋势页下线后，live_quote（盘中快照）与 evening_backfill
 # （板块日线补齐→信号）已无消费页面，连同快照接口一并移除；仅保留收盘数据刷新与龙虎榜日更。
-SERVER_TASKS = ("close_rebuild", "lhb_daily")
+SERVER_TASKS = ("close_rebuild", "lhb_daily", "yeren_sim")
 
 
 def _limiter_snapshot() -> dict:
@@ -89,6 +94,9 @@ class MarketScheduler:
         # 龙虎榜知名游资日更状态（展示层数据，失败不影响信号链路）
         self._lhb_day: str | None = None
         self._lhb_done_slots: set[str] = set()
+        # 野人模拟盘：盘中每 YEREN_INTERVAL_MINUTES 分钟检查一轮；与页面是否打开无关
+        self._yeren_last_at: datetime | None = None
+        self._yeren_runs = 0
         self._task: asyncio.Task | None = None
         # 启动补齐在后台线程跑：服务先监听端口，补齐完成后失效缓存让页面换新数据
         self._bootstrap_task: asyncio.Task | None = None
@@ -238,6 +246,8 @@ class MarketScheduler:
         await self._tick_close(now)
         if self.task_enabled["lhb_daily"]:
             await self._tick_lhb(now)
+        if self.task_enabled["yeren_sim"]:
+            await self._tick_yeren(now)
 
     async def _tick_fresh(self, now: datetime) -> None:
         """盘中与盘后一律检查数据缺口，落后就增量补齐。
@@ -424,6 +434,46 @@ class MarketScheduler:
             self.last_error = f"龙虎榜游资日更失败：{type(exc).__name__}: {exc}"
             print(f"[scheduler] {self.last_error}", flush=True)
 
+    async def _tick_yeren(self, now: datetime) -> None:
+        """野人模拟盘盘中每 2 分钟检查一轮买卖规则（服务端常驻，不依赖网页打开）。
+
+        每轮 = 抓热榜/股池/日K → 按野人买点筛候选 → 检查持仓卖点与空仓买点；
+        只是"检查"，是否成交由规则命中、退潮开关、现金与 T+1 底仓共同决定，多数轮次无成交。
+        build_payload(refresh=True) 内部已用 trading_session() 二次把关：
+        非交易时段（含午休/盘后/节假日）只返回只读快照，不会下单，故这里也先用同一口径跳过，
+        避免盘后每 2 分钟做无谓的重抓取。
+        """
+        from .realtime import trading_session  # noqa: PLC0415
+
+        if not trading_session(now):
+            return
+        if (
+            self._yeren_last_at is not None
+            and now - self._yeren_last_at < timedelta(minutes=YEREN_INTERVAL_MINUTES)
+        ):
+            return
+        self._yeren_last_at = now
+
+        from .yeren_sim import build_payload  # noqa: PLC0415
+
+        try:
+            payload = await asyncio.to_thread(build_payload, refresh=True)
+        except Exception as exc:  # noqa: BLE001  # 模拟盘独立，失败不影响其他数据链
+            self.last_error = f"野人模拟盘检查失败：{type(exc).__name__}: {exc}"
+            print(f"[scheduler] {self.last_error}", flush=True)
+            return
+        self._yeren_runs += 1
+        if payload.get("data_state") == "error":
+            self.last_error = f"野人模拟盘检查失败：{payload.get('error')}"
+            print(f"[scheduler] {self.last_error}", flush=True)
+            return
+        actions = payload.get("actions") or []
+        if actions:
+            detail = "；".join(
+                f"{a.get('side')} {a.get('name')} {a.get('qty')}股（{a.get('rule')}）" for a in actions
+            )
+            print(f"[scheduler] 野人模拟盘成交 {len(actions)} 笔：{detail}", flush=True)
+
     # ---------- 观测 ----------
 
     @staticmethod
@@ -531,6 +581,14 @@ class MarketScheduler:
                 "close_attempts": self._close_attempts,
                 "close_done_on": self._close_date,
                 "close_time_declared": "17:00",
+            },
+            # 野人模拟盘：服务端定时检查的可观测状态
+            "yeren_sim": {
+                "interval_minutes": YEREN_INTERVAL_MINUTES,
+                "last_run_at": self._yeren_last_at.isoformat(timespec="seconds")
+                if self._yeren_last_at
+                else None,
+                "runs": self._yeren_runs,
             },
             "last_error": self.last_error,
             "interval_seconds": self.interval,

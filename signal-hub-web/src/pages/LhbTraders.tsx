@@ -676,7 +676,7 @@ export function LhbTraders() {
   usePageMeta({
     icon: LhbIcon,
     gradientClass: 'from-brand-400 to-mint-400',
-    subtitle: '26 位游资每日龙虎榜操作追踪 · 席位来自公开资料整理 · 数据每日晚间自动更新',
+    subtitle: `${rawTraders.length} 位游资每日龙虎榜操作追踪 · 席位来自公开资料整理 · 数据每日晚间自动更新`,
     asOf: { text: data?.as_of ?? '—' },
     refresh: { label: '刷新', busyLabel: '刷新中', busy: isLoading, onRefresh: refresh },
   });
