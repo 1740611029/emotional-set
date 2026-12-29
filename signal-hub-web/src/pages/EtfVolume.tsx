@@ -8,7 +8,9 @@ import { useEtfShareFlow } from '../hooks/useEtfShareFlow';
 import { usePageMeta } from '../data/PageMetaProvider';
 import { formatTimestamp } from '../lib/formatTimestamp';
 import { sliceEtfSeriesToView } from '../lib/etfVolumeSeries';
-import { buildShareFlowView, formatSignedYi, sumRecent } from '../lib/etfShareFlow';
+import {
+  buildShareFlowView, formatHoldingYi, formatPctOfPeak, formatSignedYi, holdingStats, sumRecent,
+} from '../lib/etfShareFlow';
 import { BroadInflow6yChart } from '../components/BroadInflow6yChart';
 import { useBroadInflow6y } from '../hooks/useBroadInflow6y';
 import {
@@ -29,6 +31,7 @@ export function EtfVolume() {
     () => (flow && flow.data_state !== 'preparing' ? buildShareFlowView(flow) : null),
     [flow],
   );
+  const holding = useMemo(() => (flow ? holdingStats(flow) : null), [flow]);
   // 页尾 6 年折线图：独立数据线与独立产物，与上方柱状图互不依赖
   const { data: broad6y, error: broad6yError, isLoading: broad6yLoading } = useBroadInflow6y();
   const broad6yView = useMemo(
@@ -104,9 +107,9 @@ export function EtfVolume() {
         <div className="glass-card rounded-2xl p-6 mb-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
-              <h3 className="text-lg font-bold text-slate-800 mb-1">宽基 ETF 申购净流入</h3>
+              <h3 className="text-lg font-bold text-slate-800 mb-1">宽基 ETF 申购净流入·近 5 年</h3>
               <p className="text-xs text-slate-400">
-                左轴净流入（亿元，红=净流入/绿=净流出），右轴上证指数点位；拖动图表下方横向滑块筛选时间范围
+                左轴净流入（亿元，红=净流入/绿=净流出），右轴上证指数点位；默认展示近一年半，拖动图表下方横向滑块可查看全部近 5 年或任意区间
               </p>
             </div>
             <div className="flex flex-wrap justify-end gap-x-6 gap-y-2">
@@ -135,11 +138,46 @@ export function EtfVolume() {
               </div>
             </div>
           </div>
+          {/* 总持仓是存量、上方净流入是流量，单独一行展示，避免两类口径混读 */}
+          {holding && (
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-4 rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-2.5 text-xs text-slate-500">
+              <span className="font-medium text-slate-600">宽基总持仓（Σ当日份额×单位净值）</span>
+              <span>
+                历史最高{' '}
+                <strong className="text-sm font-bold text-slate-800">
+                  {holding.peakYi === null ? '—' : formatHoldingYi(holding.peakYi)}
+                </strong>
+                {holding.peakDate && <span className="ml-1 text-slate-400">({holding.peakDate})</span>}
+              </span>
+              <span>
+                目前{' '}
+                <strong className="text-sm font-bold text-slate-800">
+                  {holding.currentYi === null ? '—' : formatHoldingYi(holding.currentYi)}
+                </strong>
+              </span>
+              <span title="目前总持仓 ÷ 历史最高总持仓 × 100%">
+                占历史最高{' '}
+                <strong className="text-sm font-bold text-slate-800">
+                  {holding.pctOfPeak === null ? '—' : formatPctOfPeak(holding.pctOfPeak)}
+                </strong>
+              </span>
+            </div>
+          )}
           <EtfShareFlowChart view={flowView} loading={flowLoading && !flow} />
-          <p className="text-xs text-slate-400 mt-2">
-            口径：Σ(份额变化×单位净值)，覆盖 {flow.coverage.etf_count} 只宽基 ETF（沪深300/中证A500/中证500/中证1000/上证50/科创50/创业板等）；
-            唯一统计区间 {flow.coverage.start} ~ {flow.coverage.end}（{flow.coverage.trading_days} 个交易日）。
-          </p>
+          <div className="mt-2 space-y-1 text-xs text-slate-400">
+            <p>
+              口径：Σ(份额变化×单位净值)，覆盖 {flow.coverage.etf_count} 只宽基 ETF（沪深300/中证A500/中证500/中证1000/上证50/科创50/创业板等）；
+              唯一统计区间 {flow.coverage.start} ~ {flow.coverage.end}（{flow.coverage.trading_days} 个交易日）。
+            </p>
+            <p>
+              总持仓 = Σ(当日份额×单位净值)，沿用同一 {flow.coverage.etf_count} 只固化宽基池；
+              占历史最高 = 目前总持仓 ÷ 历史最高总持仓 × 100%（全区间口径，不随下方时间滑块变化）。
+            </p>
+            <p>
+              宽基池固化于 2026-11-19（≥5 亿规模门槛）；回算至 {flow.coverage.start} 时早期仅部分标的已上市
+              （2021-12 约 58 只参与、2025-01 约 108 只），早期净流入相对近期系统性偏低，曲线高低位不可直接比较。
+            </p>
+          </div>
         </div>
       )}
 

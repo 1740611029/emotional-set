@@ -23,6 +23,7 @@ def _failed(reason: str) -> dict:
         "coverage": dict.fromkeys(TRADING_DAY_FIELDS, 0),
         "dates": [],
         "net_inflow_yi": [],
+        "total_holding_yi": [],
         "index_close": [],
         "stats": {"last_day_yi": None, "last_60d_yi": 0.0, "last_60d_days": 0},
         "universe": [],

@@ -109,16 +109,6 @@ export function Sidebar() {
           </div>
         ))}
       </nav>
-
-      <div className="p-4 border-t border-slate-100">
-        <div className="glass-card rounded-xl p-3">
-          <div className="flex items-center gap-2 mb-1">
-            <div className="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></div>
-            <span className="text-xs font-medium text-slate-600">系统状态</span>
-          </div>
-          <p className="text-xs text-slate-400">数据实时同步中</p>
-        </div>
-      </div>
     </aside>
   );
 }

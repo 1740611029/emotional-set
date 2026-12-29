@@ -3,7 +3,7 @@
  * 全部只读、确定性；时间范围由 ECharts dataZoom slider 在前端裁切，不改变任何原始数值。
  */
 import type { EtfShareFlow } from '../data/types';
-import { thisYearStartPercent } from './chartTimeRange.ts';
+import { recentMonthsStartPercent } from './chartTimeRange.ts';
 
 export interface ShareFlowView {
   dates: string[];
@@ -33,6 +33,45 @@ export function formatSignedYi(value: number): string {
   return `${sign}${value.toFixed(2)}`;
 }
 
+export interface HoldingStats {
+  /** 历史最高总持仓，亿元 */
+  peakYi: number | null;
+  /** 历史最高对应日期 */
+  peakDate: string | null;
+  /** 最新一日总持仓，亿元 */
+  currentYi: number | null;
+  /** 目前总持仓占历史最高的百分比 = 目前 / 历史最高 × 100% */
+  pctOfPeak: number | null;
+}
+
+/** 从逐日总持仓序列算历史最高、目前与「目前占历史最高百分比」；字段缺失或长度不匹配时返回 null，不猜测。 */
+export function holdingStats(series: EtfShareFlow): HoldingStats {
+  const values = series.total_holding_yi;
+  if (!values || values.length === 0 || values.length !== series.dates.length) {
+    return { peakYi: null, peakDate: null, currentYi: null, pctOfPeak: null };
+  }
+  let peakIndex = 0;
+  for (let i = 1; i < values.length; i += 1) {
+    if (values[i] > values[peakIndex]) peakIndex = i;
+  }
+  const peakYi = values[peakIndex];
+  const currentYi = values[values.length - 1];
+  const pctOfPeak = peakYi > 0
+    ? Math.round((currentYi / peakYi) * 10000) / 100
+    : null;
+  return { peakYi, peakDate: series.dates[peakIndex] ?? null, currentYi, pctOfPeak };
+}
+
+/** 总持仓亿元文本：千分位、两位小数，存量不带正负号。 */
+export function formatHoldingYi(value: number): string {
+  return `${value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 亿`;
+}
+
+/** 百分比文本：两位小数，不带正负号。 */
+export function formatPctOfPeak(value: number): string {
+  return `${value.toFixed(2)}%`;
+}
+
 export interface ShareFlowPalette {
   /** 净流入（正）红，遵循 A 股涨红跌绿 */
   inflow: string;
@@ -48,7 +87,9 @@ export interface ShareFlowPalette {
  * 柱色按每根自身正负逐点着色（红正绿负），指数缺失保持 null 断点。
  */
 export function buildShareFlowOption(view: ShareFlowView, palette: ShareFlowPalette) {
-  const zoomStart = thisYearStartPercent(view.dates);
+  // 2026-12-25 用户改定：默认展示近一年半（18 个自然月，按末日日期回推），
+  // 可拖动滑块向左查看全部近 5 年或任意区间；不裁切原始数据、不改变统计值
+  const zoomStart = recentMonthsStartPercent(view.dates, 18);
   const bars = view.inflowYi.map((value) => ({
     value,
     itemStyle: { color: value >= 0 ? palette.inflow : palette.outflow },

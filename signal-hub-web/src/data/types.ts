@@ -48,6 +48,8 @@ export interface EtfShareFlow {
   };
   dates: string[];
   net_inflow_yi: number[];
+  /** 同池逐日总持仓（Σ当日份额×单位净值，亿元）；旧产物可能缺此字段 */
+  total_holding_yi?: number[];
   index_close: (number | null)[];
   stats: { last_day_yi: number | null; last_60d_yi: number; last_60d_days: number };
   universe: EtfShareFlowUniverseEntry[];

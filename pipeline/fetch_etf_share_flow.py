@@ -43,8 +43,11 @@ INDEX_CSV = RAW / "indices-ths" / "sh000001.csv"
 
 SHARE_SOURCE = "上交所ETF份额(dated快照)+深交所ETF份额(日频区间)"
 NAV_SOURCE = "同花顺ETF每日单位净值快照(fund_etf_spot_ths, date参数)"
-# 建库历史起点，与 main 的 --start 默认值一致；增量刷新只读此口径，不随交易日漂移
-HISTORY_START = "2025-01-01"
+# 建库历史起点（近 5 年，2026-12-25 回推至 2021-12-27 后首个交易日），
+# 与 main 的 --start 默认值一致；增量刷新只读此口径，不随交易日漂移。
+# 2026-12-25 扩历史：沿用 2026-11-19 固化的 124 只宽基池，早期仅部分标的已上市，
+# 历史缓存由 broad-inflow-6y 全市场份额/净值离线回补，2025 起既有数值逐日不变。
+HISTORY_START = "2021-12-27"
 
 # 宽基白名单 / 排除名单（与 spec 一致）。名称匹配用「包含」语义。
 BROAD_KEYWORDS = (
@@ -278,6 +281,7 @@ def compute(start: str | None = None, end: str | None = None) -> dict:
     last_share: dict[str, tuple[str, float]] = {}
     dates: list[str] = []
     inflow_yuan: list[float] = []
+    holding_yuan: list[float] = []
     coverage: list[int] = []
     for position, day in enumerate(calendar):
         current: dict[str, float] = {}
@@ -286,6 +290,7 @@ def compute(start: str | None = None, end: str | None = None) -> dict:
         day_nav = nav[day]
         prev_day = calendar[position - 1] if position > 0 else None
         total = 0.0
+        holding_total = 0.0
         counted = 0
         for item in universe:
             code = item["code"]
@@ -300,9 +305,12 @@ def compute(start: str | None = None, end: str | None = None) -> dict:
             if previous is not None and previous[0] == prev_day:
                 total += (share - previous[1]) * nav_value
                 counted += 1
+            # 总持仓（存量）：当日份额 × 单位净值，不依赖前一日份额，覆盖当日全部有有效份额与净值的池内标的
+            holding_total += share * nav_value
             last_share[code] = (day, share)
         dates.append(day)
         inflow_yuan.append(round(total, 2))
+        holding_yuan.append(round(holding_total, 2))
         coverage.append(counted)
 
     index_frame = pd.read_csv(INDEX_CSV, dtype={"date": str})
@@ -311,6 +319,7 @@ def compute(start: str | None = None, end: str | None = None) -> dict:
     index_close = [index_closes.get(day) for day in dates]
 
     inflow_yi = [round(value / 1e8, 2) for value in inflow_yuan]
+    total_holding_yi = [round(value / 1e8, 2) for value in holding_yuan]
     recent60 = inflow_yi[-60:]
     payload = {
         "data_state": "ready",
@@ -324,6 +333,7 @@ def compute(start: str | None = None, end: str | None = None) -> dict:
         },
         "dates": dates,
         "net_inflow_yi": inflow_yi,
+        "total_holding_yi": total_holding_yi,
         "index_close": index_close,
         "stats": {
             "last_day_yi": inflow_yi[-1] if inflow_yi else None,
@@ -345,7 +355,7 @@ def failed(reason: str) -> dict:
         "data_state": "preparing", "as_of": None, "generated_at": now_iso(),
         "coverage": {"start": None, "end": None, "trading_days": 0,
                      "etf_count": 0, "min_counted": 0, "max_counted": 0},
-        "dates": [], "net_inflow_yi": [], "index_close": [],
+        "dates": [], "net_inflow_yi": [], "total_holding_yi": [], "index_close": [],
         "stats": {"last_day_yi": None, "last_60d_yi": 0.0, "last_60d_days": 0},
         "universe": [], "sources": {}, "stale": True, "stale_reason": reason,
     }

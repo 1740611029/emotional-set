@@ -131,5 +131,55 @@ class IncrementalUpdateTest(unittest.TestCase):
         self.assertEqual(result["status"], "uninitialized")
 
 
+class ComputeTotalHoldingTest(unittest.TestCase):
+    """总持仓存量口径：Σ(当日份额×单位净值)，与净流入共用同一份额/净值缓存，不改净流入数值。"""
+
+    def test_compute_outputs_holding_and_keeps_inflow(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        manifest = root / "universe.json"
+        output = root / "flow.json"
+        raw = root / "raw"
+        index_csv = root / "sh000001.csv"
+        manifest.write_text(json.dumps({"universe": [
+            {"code": "510300", "name": "沪深300ETF", "exchange": "sse"},
+            {"code": "159919", "name": "嘉实沪深300ETF", "exchange": "szse"},
+        ]}), encoding="utf-8")
+        index_csv.write_text("date,close\n2026-11-19,3900\n2026-11-20,3920\n", encoding="utf-8")
+        days = ["2026-11-19", "2026-11-20"]
+        shares = {
+            "sse": {"2026-11-19": 2_000_000_000, "2026-11-20": 2_100_000_000},
+            "szse": {"2026-11-19": 1_000_000_000, "2026-11-20": 1_000_000_000},
+        }
+        nav = {
+            "2026-11-19": {"510300": 2.0, "159919": 1.0},
+            "2026-11-20": {"510300": 2.0, "159919": 1.1},
+        }
+        for exchange, code in (("sse", "510300"), ("szse", "159919")):
+            folder = raw / "shares" / exchange
+            folder.mkdir(parents=True)
+            for day, share in shares[exchange].items():
+                (folder / f"{day}.csv").write_text(f"code,share\n{code},{share}\n", encoding="utf-8")
+        (raw / "nav").mkdir(parents=True)
+        for patches in (
+            patch.object(module, "MANIFEST", manifest),
+            patch.object(module, "OUTPUT", output),
+            patch.object(module, "SHARE_FLOW_RAW", raw),
+            patch.object(module, "INDEX_CSV", index_csv),
+            patch.object(module, "_read_index_calendar", return_value=days),
+            patch.object(module, "_nav_snapshot", side_effect=lambda day, **_: nav[day]),
+        ):
+            patches.start()
+            self.addCleanup(patches.stop)
+
+        payload = module.compute()
+        # 首日无前值；次日仅 510300 份额 +1 亿份 × 净值 2.0 = +2 亿元
+        self.assertEqual(payload["net_inflow_yi"], [0.0, 2.0])
+        # 总持仓 = Σ(份额×单位净值)：首日 40+10=50 亿，次日 42+11=53 亿
+        self.assertEqual(payload["total_holding_yi"], [50.0, 53.0])
+        self.assertEqual(payload["dates"], days)
+
+
 if __name__ == "__main__":
     unittest.main()
