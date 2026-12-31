@@ -1,10 +1,41 @@
 {
   "data_state": "ready",
   "as_of": null,
-  "updated_at": "2026-12-29T14:59:31+08:00",
-  "cash": 82837.47829999978,
+  "updated_at": "2026-12-30T14:59:59+08:00",
+  "cash": 35325.22889999978,
   "initial_cash": 100000.0,
-  "positions": {},
+  "positions": {
+    "002520": {
+      "name": "日发精机",
+      "qty": 2900,
+      "sellable": 0,
+      "cost": 8.50255,
+      "last": 8.43,
+      "entry_rule": "B3",
+      "entry_low": 8.4,
+      "last_seal": 0.0,
+      "last_volume": 2046480.0,
+      "stage": "PROBE",
+      "sleeve": "core",
+      "lock_reason": null,
+      "lock_since": null
+    },
+    "003029": {
+      "name": "吉大正元",
+      "qty": 800,
+      "sellable": 0,
+      "cost": 28.568568,
+      "last": 28.56,
+      "entry_rule": "SWING",
+      "entry_low": 27.48,
+      "last_seal": 456946662.0,
+      "last_volume": 99264.0,
+      "stage": "SWING",
+      "sleeve": "swing",
+      "lock_reason": null,
+      "lock_since": null
+    }
+  },
   "trades": [
     {
       "time": "2026-12-18T09:36:31+08:00",
@@ -1169,8 +1200,32 @@
       "rule": "S6",
       "reason": "退潮期空仓：晋级率个位数 0.0%（<10%，样本 5）",
       "pnl": -7611.62
+    },
+    {
+      "time": "2026-12-30T09:31:10+08:00",
+      "side": "BUY",
+      "code": "002520",
+      "name": "日发精机",
+      "price": 8.5,
+      "qty": 2900,
+      "amount": 24650.0,
+      "rule": "B-IN1",
+      "reason": "试仓（依据 B3，只做最强核心）",
+      "pnl": 0.0
+    },
+    {
+      "time": "2026-12-30T09:37:04+08:00",
+      "side": "BUY",
+      "code": "003029",
+      "name": "吉大正元",
+      "price": 28.56,
+      "qty": 800,
+      "amount": 22848.0,
+      "rule": "B-SWING",
+      "reason": "波段中军套利：龙头 002212 5板确认，同题材 2板（吃一波套利再空仓）",
+      "pnl": 0.0
     }
   ],
   "realized_pnl": -17162.52169999988,
-  "session_date": "2026-12-29"
+  "session_date": "2026-12-30"
 }

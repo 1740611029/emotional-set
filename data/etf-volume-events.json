@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-29",
-  "generated_at": "2026-12-30T08:56:07",
+  "as_of": "2026-12-30",
+  "generated_at": "2026-12-31T09:02:41",
   "algorithm_version": "etf-volume-spike-v1.2",
   "threshold_amount": 10000000000.0,
   "cluster_gap_days": 2,
