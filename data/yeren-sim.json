@@ -1,39 +1,24 @@
 {
   "data_state": "ready",
   "as_of": null,
-  "updated_at": "2026-12-30T14:59:59+08:00",
-  "cash": 35325.22889999978,
+  "updated_at": "2026-12-31T14:59:05+08:00",
+  "cash": 58905.03909999979,
   "initial_cash": 100000.0,
   "positions": {
-    "002520": {
-      "name": "日发精机",
-      "qty": 2900,
+    "002987": {
+      "name": "京北方",
+      "qty": 1800,
       "sellable": 0,
-      "cost": 8.50255,
-      "last": 8.43,
-      "entry_rule": "B3",
-      "entry_low": 8.4,
-      "last_seal": 0.0,
-      "last_volume": 2046480.0,
-      "stage": "PROBE",
+      "cost": 13.994197,
+      "last": 13.99,
+      "entry_rule": "B1",
+      "entry_low": 13.99,
+      "last_seal": 1190591249.0,
+      "last_volume": 42411.0,
+      "stage": "LOCK",
       "sleeve": "core",
-      "lock_reason": null,
-      "lock_since": null
-    },
-    "003029": {
-      "name": "吉大正元",
-      "qty": 800,
-      "sellable": 0,
-      "cost": 28.568568,
-      "last": 28.56,
-      "entry_rule": "SWING",
-      "entry_low": 27.48,
-      "last_seal": 456946662.0,
-      "last_volume": 99264.0,
-      "stage": "SWING",
-      "sleeve": "swing",
-      "lock_reason": null,
-      "lock_since": null
+      "lock_reason": "L-B 相对强弱：大盘下跌（sh000001 -0.01%）而该股 +9.98% 不跌，存在多头维护",
+      "lock_since": "2026-12-31T09:42:47+08:00"
     }
   },
   "trades": [
@@ -1224,8 +1209,44 @@
       "rule": "B-SWING",
       "reason": "波段中军套利：龙头 002212 5板确认，同题材 2板（吃一波套利再空仓）",
       "pnl": 0.0
+    },
+    {
+      "time": "2026-12-31T09:31:04+08:00",
+      "side": "SELL",
+      "code": "002520",
+      "name": "日发精机",
+      "price": 8.16,
+      "qty": 2900,
+      "amount": 23664.0,
+      "rule": "S7",
+      "reason": "跌破买入日最低价：模式止损位无条件走",
+      "pnl": -1000.49
+    },
+    {
+      "time": "2026-12-31T09:31:04+08:00",
+      "side": "SELL",
+      "code": "003029",
+      "name": "吉大正元",
+      "price": 31.4,
+      "qty": 800,
+      "amount": 25120.0,
+      "rule": "S2",
+      "reason": "触及交易所异常波动红线",
+      "pnl": 2257.61
+    },
+    {
+      "time": "2026-12-31T09:31:04+08:00",
+      "side": "BUY",
+      "code": "002987",
+      "name": "京北方",
+      "price": 13.99,
+      "qty": 1800,
+      "amount": 25182.0,
+      "rule": "B-IN1",
+      "reason": "试仓（依据 B1，只做最强核心）",
+      "pnl": 0.0
     }
   ],
-  "realized_pnl": -17162.52169999988,
-  "session_date": "2026-12-30"
+  "realized_pnl": -15905.406299999879,
+  "session_date": "2026-12-31"
 }
